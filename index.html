@@ -63,6 +63,13 @@ h2{font-size:clamp(30px,3.6vw,42px);line-height:1.12}
 .card .res{margin-top:12px;font-weight:600;color:var(--ink);font-size:15px}
 .card a.more{margin-top:auto;padding-top:14px;font-weight:600;font-size:15px;text-decoration:none}
 .card a.more:hover{text-decoration:underline}
+/* claude code */
+.cc{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.cc div.col{background:var(--paper);border-radius:14px;padding:26px 28px}
+.cc h3{font-size:19px}
+.cc ul{margin:12px 0 0;padding-left:20px;color:var(--body);font-size:15.5px}
+.cc li{margin:6px 0}
+.cc code{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
 /* results */
 .results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:40px}
 .results div{background:var(--paper);border-radius:14px;padding:24px}
@@ -111,7 +118,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 <body>
 <header><div class="wrap">
   <a class="name" href="#top">Amanpreet Kaur</a>
-  <nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#reviews">Reviews</a></nav>
+  <nav aria-label="Sections"><a href="#claude-code">Claude Code</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#reviews">Reviews</a></nav>
   <a class="btn primary" href="Amanpreet-Kaur-CV.pdf" download>Download CV</a>
 </div></header>
 
@@ -135,6 +142,29 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   <div><b>15+</b><span>law firms I integrated AI workflows with at Microsoft</span></div>
   <div><b>4</b><span>client regions: US, UK, Europe and Asia-Pacific</span></div>
 </div></div>
+
+<section id="claude-code"><div class="wrap">
+  <h2>Built with Claude Code: a CRM server that lets Claude run a sales pipeline</h2>
+  <p class="intro">I built this MCP server with Claude Code, and it runs today: locally inside Claude Desktop and Claude Code, or as a hosted web endpoint. A sales rep asks Claude about their pipeline in plain English, and the server answers from live CRM data and makes approved updates. The code is open source on <a href="https://github.com/amanpreet-9120/crm-mcp-server">GitHub</a>.</p>
+  <div class="cc">
+    <div class="col"><h3>What it does</h3><ul>
+      <li>Six tools for Claude: search deals, look up an account, summarise the pipeline, flag deals that need attention (with the reason), log a call or email, and update a deal.</li>
+      <li>Shows any change as a preview first and writes it only after the rep approves. A read-only mode is available for demos.</li>
+      <li>Applies the sales team's rules in code: when a deal goes stale at each stage, priority, and a forecast weighted by stage.</li>
+      <li>Ships a written sales playbook and a ready-made weekly pipeline review for Claude, and logs every tool call with its time, size and any error.</li>
+    </ul></div>
+    <div class="col"><h3>APIs and systems it connects to</h3><ul>
+      <li><b>HubSpot CRM API (v3):</b> deals, companies, contacts, and calls, emails, meetings and notes on the deal timeline; plus pipelines, properties and owners. Reads run in parallel with caching and rate-limit retries, about 2 seconds per question.</li>
+      <li><b>Model Context Protocol:</b> local (stdio) for Claude Desktop and Claude Code, and Streamable HTTP for a hosted endpoint, with optional bearer-token access.</li>
+      <li><b>SQLite:</b> a built-in sample CRM, so anyone can try it without a HubSpot account.</li>
+    </ul></div>
+    <div class="col"><h3>How I used Claude Code</h3><ul>
+      <li>Wrote and refactored the Python server, the HubSpot data layer and the business rules with Claude Code.</li>
+      <li>Built a fake HubSpot API so the test suite (29 tests, through a real MCP client) checks both backends answer alike, and ran it on every change.</li>
+      <li>Tested end to end against a live HubSpot account, then packaged a one-command setup for the Claude desktop app.</li>
+    </ul></div>
+  </div>
+</div></section>
 
 <section id="work"><div class="wrap">
   <h2>Selected work</h2>
