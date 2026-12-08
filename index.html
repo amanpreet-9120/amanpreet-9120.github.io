@@ -59,6 +59,9 @@ h2{font-size:clamp(30px,3.6vw,42px);line-height:1.12}
 .card .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .tag{font-size:13px;font-weight:600;color:var(--teal);margin:0 0 6px}
 .card h3{font-size:20px;line-height:1.25}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--teal);text-decoration:underline}
+.card > a img{transition:opacity .2s}.card > a:hover img{opacity:.9}
 .card p{margin:8px 0 0;color:var(--body);font-size:15.5px}
 .card .conn{margin-top:10px;font-size:14px;color:var(--muted)}
 .card .conn b{color:var(--ink);font-weight:600}
@@ -120,7 +123,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 <body>
 <header><div class="wrap">
   <a class="name" href="#top">Amanpreet Kaur</a>
-  <nav aria-label="Sections"><a href="#claude-code">Closer look</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#reviews">Reviews</a></nav>
+  <nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#reviews">Reviews</a></nav>
   <a class="btn primary" href="Amanpreet-Kaur-CV.pdf" download>Download CV</a>
 </div></header>
 
@@ -145,68 +148,52 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   <div><b>4</b><span>client regions: US, UK, Europe and Asia-Pacific</span></div>
 </div></div>
 
-<section id="claude-code"><div class="wrap">
-  <h2>A closer look: a CRM integration for Claude that runs today</h2>
-  <p class="intro">One project in detail. This MCP server runs today: locally inside Claude Desktop and Claude Code, or as a hosted web endpoint. A sales rep asks Claude about their pipeline in plain English, and the server answers from live CRM data and makes approved updates. The code is open source on <a href="https://github.com/amanpreet-9120/crm-mcp-server">GitHub</a>.</p>
-  <div class="cc">
-    <div class="col"><h3>What it does</h3><ul>
-      <li>Six tools for Claude: search deals, look up an account, summarise the pipeline, flag deals that need attention (with the reason), log a call or email, and update a deal.</li>
-      <li>Shows any change as a preview first and writes it only after the rep approves. A read-only mode is available for demos.</li>
-      <li>Applies the sales team's rules in code: when a deal goes stale at each stage, priority, and a forecast weighted by stage.</li>
-      <li>Ships a written sales playbook and a ready-made weekly pipeline review for Claude, and logs every tool call with its time, size and any error.</li>
-    </ul></div>
-    <div class="col"><h3>APIs and systems it connects to</h3><ul>
-      <li><b>HubSpot CRM API (v3):</b> deals, companies, contacts, and calls, emails, meetings and notes on the deal timeline; plus pipelines, properties and owners. Reads run in parallel with caching and rate-limit retries, about 2 seconds per question.</li>
-      <li><b>Model Context Protocol:</b> local (stdio) for Claude Desktop and Claude Code, and Streamable HTTP for a hosted endpoint, with optional bearer-token access.</li>
-      <li><b>SQLite:</b> a built-in sample CRM, so anyone can try it without a HubSpot account.</li>
-    </ul></div>
-    <div class="col"><h3>How I built and tested it</h3><ul>
-      <li>Wrote the Python server, the HubSpot data layer and the business rules, using Claude Code as my coding agent.</li>
-      <li>Built a fake HubSpot API so the test suite (29 tests, through a real MCP client) checks both backends answer alike, and ran it on every change.</li>
-      <li>Tested end to end against a live HubSpot account, then packaged a one-command setup for the Claude desktop app.</li>
-    </ul></div>
-  </div>
-</div></section>
-
 <section id="work"><div class="wrap">
   <h2>Selected work</h2>
-  <p class="intro">Systems I've designed and built for clients since 2023 as an independent consultant. Client names are kept confidential; the screens use sample data.</p>
+  <p class="intro">Systems I've designed and built for clients since 2023 as an independent consultant. Client names are kept confidential; the screens use sample data. Open any project for the full case study: the problem, how it works, design decisions and results.</p>
   <div class="work">
-    <article class="card"><img src="images/vendor.jpg" alt="A negotiation round comparing hotel quotes, with the best value highlighted and one unclear quote on hold" loading="lazy">
-      <div class="in"><p class="tag">Hospitality · Agentic AI</p><h3>Automated vendor negotiations</h3>
+    <article class="card"><a href="work/vendor-negotiations.html" tabindex="-1" aria-hidden="true"><img src="images/vendor.jpg" alt="A negotiation round comparing hotel quotes, with the best value highlighted and one unclear quote on hold" loading="lazy"></a>
+      <div class="in"><p class="tag">Hospitality · Agentic AI</p><h3><a href="work/vendor-negotiations.html">Automated vendor negotiations</a></h3>
       <p>Agents that run hotel rate negotiations across 5 Outlook mailboxes, read PDF quotes and compare 10+ vendors a round. A person signs off every winner.</p>
       <p class="res">Negotiations cut from 2+ weeks to 3-5 days</p>
-      <p class="conn"><b>Connects to:</b> Microsoft Graph (5 Outlook mailboxes), Gemini or OpenAI GPT, n8n send and receive workflows, OCR for PDF quotes, the client's PHP and MySQL ops platform</p></div></article>
-    <article class="card"><img src="images/sales.jpg" alt="Claude listing deals that need attention, each with the reason it was flagged" loading="lazy">
-      <div class="in"><p class="tag">Sales · Claude + MCP</p><h3>Sales pipeline assistant</h3>
+      <p class="conn"><b>Connects to:</b> Microsoft Graph (5 Outlook mailboxes), Gemini or OpenAI GPT, n8n send and receive workflows, OCR for PDF quotes, the client's PHP and MySQL ops platform</p>
+      <a class="more" href="work/vendor-negotiations.html">Read the full case study</a></div></article>
+    <article class="card"><a href="work/sales-assistant.html" tabindex="-1" aria-hidden="true"><img src="images/sales.jpg" alt="Claude listing deals that need attention, each with the reason it was flagged" loading="lazy"></a>
+      <div class="in"><p class="tag">Sales · Claude + MCP</p><h3><a href="work/sales-assistant.html">Sales pipeline assistant</a></h3>
       <p>An MCP server that connects Claude to HubSpot: flags at-risk deals, forecasts, and updates deals only after the rep approves. <a href="https://github.com/amanpreet-9120/crm-mcp-server">Open source</a>.</p>
       <p class="res">10+ reps each save 3-5 hours a week</p>
-      <p class="conn"><b>Connects to:</b> HubSpot CRM API (deals, companies, contacts, activities, pipelines), Claude over MCP (stdio and HTTP), SQLite sample CRM</p></div></article>
-    <article class="card"><img src="images/bigquery.jpg" alt="Claude answering which regions grew fastest, using only the regions the user may see" loading="lazy">
-      <div class="in"><p class="tag">Analytics SaaS · MCP</p><h3>BigQuery analytics inside Claude</h3>
+      <p class="conn"><b>Connects to:</b> HubSpot CRM API (deals, companies, contacts, activities, pipelines), Claude over MCP (stdio and HTTP), SQLite sample CRM</p>
+      <a class="more" href="work/sales-assistant.html">Read the full case study</a></div></article>
+    <article class="card"><a href="work/mcp-bigquery.html" tabindex="-1" aria-hidden="true"><img src="images/bigquery.jpg" alt="Claude answering which regions grew fastest, using only the regions the user may see" loading="lazy"></a>
+      <div class="in"><p class="tag">Analytics SaaS · MCP</p><h3><a href="work/mcp-bigquery.html">BigQuery analytics inside Claude</a></h3>
       <p>A connector that lets platform users ask Claude about their company data, with per-user access, masked figures and cost limits on every query.</p>
       <p class="res">Answers in seconds instead of a day through an analyst</p>
-      <p class="conn"><b>Connects to:</b> Google BigQuery, Claude over MCP, LangGraph on Cloud Run, OpenAI GPT and Vertex AI Gemini, Qdrant, Postgres, LangSmith tracing</p></div></article>
-    <article class="card"><img src="images/product.jpg" alt="A product advisor refining a search when the buyer types make it red" loading="lazy">
-      <div class="in"><p class="tag">E-commerce · Conversational AI</p><h3>Conversational product discovery</h3>
+      <p class="conn"><b>Connects to:</b> Google BigQuery, Claude over MCP, LangGraph on Cloud Run, OpenAI GPT and Vertex AI Gemini, Qdrant, Postgres, LangSmith tracing</p>
+      <a class="more" href="work/mcp-bigquery.html">Read the full case study</a></div></article>
+    <article class="card"><a href="work/product-discovery.html" tabindex="-1" aria-hidden="true"><img src="images/product.jpg" alt="A product advisor refining a search when the buyer types make it red" loading="lazy"></a>
+      <div class="in"><p class="tag">E-commerce · Conversational AI</p><h3><a href="work/product-discovery.html">Conversational product discovery</a></h3>
       <p>An AI advisor across 70,000 products from 200+ suppliers. Buyers refine with a phrase like "make it red" instead of starting over.</p>
       <p class="res">Finding a product: up to 10 minutes down to under 2</p>
-      <p class="conn"><b>Connects to:</b> OpenAI GPT models and embeddings, Qdrant vector search over 70,000 products, the client's PHP / Laravel store</p></div></article>
-    <article class="card"><img src="images/creative.jpg" alt="A campaign brief turned into finished social, banner and email assets" loading="lazy">
-      <div class="in"><p class="tag">Marketing · Multi-agent AI</p><h3>Marketing creative engine</h3>
+      <p class="conn"><b>Connects to:</b> OpenAI GPT models and embeddings, Qdrant vector search over 70,000 products, the client's PHP / Laravel store</p>
+      <a class="more" href="work/product-discovery.html">Read the full case study</a></div></article>
+    <article class="card"><a href="work/creative-engine.html" tabindex="-1" aria-hidden="true"><img src="images/creative.jpg" alt="A campaign brief turned into finished social, banner and email assets" loading="lazy"></a>
+      <div class="in"><p class="tag">Marketing · Multi-agent AI</p><h3><a href="work/creative-engine.html">Marketing creative engine</a></h3>
       <p>Five agents that turn one brief into on-brand copy and images in every channel size, each checked before delivery.</p>
       <p class="res">Several days to 10-25 finished assets in under an hour</p>
-      <p class="conn"><b>Connects to:</b> CrewAI agents, Gemini for text and images, ChromaDB for past winning assets, FastAPI, OpenCV and Pillow for sizing checks</p></div></article>
-    <article class="card"><img src="images/frontdesk.jpg" alt="A faxed referral turned into a draft patient record, with an unreadable field highlighted" loading="lazy">
-      <div class="in"><p class="tag">Healthcare · Demo</p><h3>Front desk agents</h3>
+      <p class="conn"><b>Connects to:</b> CrewAI agents, Gemini for text and images, ChromaDB for past winning assets, FastAPI, OpenCV and Pillow for sizing checks</p>
+      <a class="more" href="work/creative-engine.html">Read the full case study</a></div></article>
+    <article class="card"><a href="work/front-desk-agents.html" tabindex="-1" aria-hidden="true"><img src="images/frontdesk.jpg" alt="A faxed referral turned into a draft patient record, with an unreadable field highlighted" loading="lazy"></a>
+      <div class="in"><p class="tag">Healthcare · Demo</p><h3><a href="work/front-desk-agents.html">Front desk agents</a></h3>
       <p>Agents that turn faxed referrals into draft patient records and answer routine texts, with staff approval and an audit trail. Made-up patient data.</p>
       <p class="res">93% of fax fields read correctly before any AI model</p>
-      <p class="conn"><b>Connects to:</b> OpenCV and RapidOCR for faxes, Claude, OpenAI or AWS Bedrock (pluggable), MCP tools (stdio and OAuth HTTP), FastAPI, SQLite</p></div></article>
-    <article class="card"><img src="images/voice.jpg" alt="A clinic call dashboard with the transcript of an after-hours booking" loading="lazy">
-      <div class="in"><p class="tag">Clinics · Voice AI</p><h3>AI voice receptionist</h3>
+      <p class="conn"><b>Connects to:</b> OpenCV and RapidOCR for faxes, Claude, OpenAI or AWS Bedrock (pluggable), MCP tools (stdio and OAuth HTTP), FastAPI, SQLite</p>
+      <a class="more" href="work/front-desk-agents.html">Read the full case study</a></div></article>
+    <article class="card"><a href="work/voice-receptionist.html" tabindex="-1" aria-hidden="true"><img src="images/voice.jpg" alt="A clinic call dashboard with the transcript of an after-hours booking" loading="lazy"></a>
+      <div class="in"><p class="tag">Clinics · Voice AI</p><h3><a href="work/voice-receptionist.html">AI voice receptionist</a></h3>
       <p>A voice agent that answers on the first ring, runs intake, checks urgency and books on the live calendar, handing off to staff when needed.</p>
       <p class="res">Demo product, configurable per clinic</p>
-      <p class="conn"><b>Connects to:</b> Vapi for telephony and speech, Deepgram, Claude, Google Calendar API, FastAPI, a live staff dashboard</p></div></article>
+      <p class="conn"><b>Connects to:</b> Vapi for telephony and speech, Deepgram, Claude, Google Calendar API, FastAPI, a live staff dashboard</p>
+      <a class="more" href="work/voice-receptionist.html">Read the full case study</a></div></article>
   </div>
   <p class="intro" style="margin-top:28px">I can walk you through a live demo of seven back-office agents I built for a tour operator, on sample data.</p>
 </div></section>
