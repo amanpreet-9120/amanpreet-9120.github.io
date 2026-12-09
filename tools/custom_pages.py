@@ -41,7 +41,7 @@ PROJECTS = {
          ("Agent drafts", "Claude, GPT or Gemini, with automatic fallback"),
          ("Code checks", "Records, allergens, a time solver and verbatim quotes"),
          ("A person approves", "Money, cancellations and anything uncertain")],
-  figures=[("backoffice-home.jpg", "The demo's home page: six everyday situations and the client team's measured time savings.", "The reference demo: six everyday situations, each showing what arrived, what the AI did and what came out."),
+  figures=[("backoffice-home.jpg", "The demo's home page: six everyday situations and the client team's time savings.", "The reference demo: six everyday situations, each showing what arrived, what the AI did and what came out."),
            ("backoffice-scam.jpg", "An inbox where an email containing instructions aimed at the AI, asking to mark an invoice paid and refund to a bank account, is held for review with the reasons a person needs to look.", "An email tries to trick the AI. It is held for a person, the instructions are not followed, and bank details are removed before the AI reads it."),
            ("backoffice-menu.jpg", "A group dinner menu for 24 guests including one severe nut allergy. The system caught a dessert that may contain nuts, swapped it for a safe dish, and the supplier email waits for approval.", "A severe nut allergy. The check against the restaurant's allergen list caught an unsafe dessert, and the email waits for approval.")],
   fig_note="Screens from the reference demo, on sample data.",
