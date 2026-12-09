@@ -9,3 +9,5 @@ Personal profile site for Amanpreet Kaur, AI engineer. A single static page (`in
 ## Project pages
 
 `work/` (main site) and `upwork/work/` (Upwork version, no outside links) hold one detailed page per project. They are generated from the built case studies with `python tools/build_work_pages.py <path to langkraft-website/out>`; re-run it after a case study changes.
+
+`tools/custom_pages.py` builds the pages for projects that have no company case study (back-office agents, claims extraction, retail forecasting).

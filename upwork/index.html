@@ -142,12 +142,12 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   <h2>Selected work</h2>
   <p class="intro">Systems I've designed and built for clients since 2023 as an independent consultant. Client names are kept confidential; the screens use sample data. Open any project for the full case study: the problem, how it works, design decisions and results.</p>
   <div class="work">
-    <article class="card"><img src="../images/backoffice.jpg" alt="The back-office demo: AI agents that run a tour operator's back office, with results of about 400 staff hours saved a month and six everyday situations such as a scam email caught and a severe nut allergy handled" loading="lazy">
-      <div class="in"><p class="tag">Travel · Multi-agent AI</p><h3>Back-office AI agents</h3>
+    <article class="card"><a href="work/back-office-agents.html" tabindex="-1" aria-hidden="true"><img src="../images/backoffice.jpg" alt="The back-office demo: AI agents that run a tour operator's back office, with results of about 400 staff hours saved a month and six everyday situations such as a scam email caught and a severe nut allergy handled" loading="lazy"></a>
+      <div class="in"><p class="tag">Travel · Multi-agent AI</p><h3><a href="work/back-office-agents.html">Back-office AI agents</a></h3>
       <p>Seven of the eleven agents I built to run a tour operator's back office: booking emails, itineraries, allergy-safe menus, supplier contracts, payment matching and chasing paperwork. Code checks every agent's output, and people approve anything involving money or risk.</p>
       <p class="res">About 400 staff hours saved a month; a transfer booked in 5 minutes instead of 45</p>
       <p class="conn"><b>Connects to:</b> Claude, OpenAI GPT and Gemini with automatic fallback, supplier and customer email, a job queue and worker, retrieval over reference data, a constraint solver for itineraries, redacted logging</p>
-      <p class="more" style="color:var(--teal)">Live demo available: I can walk you through it on a call</p></div></article>
+      <a class="more" href="work/back-office-agents.html">Read the full case study</a></div></article>
     <article class="card"><a href="work/vendor-negotiations.html" tabindex="-1" aria-hidden="true"><img src="../images/vendor.jpg" alt="A negotiation round comparing hotel quotes, with the best value highlighted and one unclear quote on hold" loading="lazy"></a>
       <div class="in"><p class="tag">Hospitality · Agentic AI</p><h3><a href="work/vendor-negotiations.html">Automated vendor negotiations</a></h3>
       <p>Agents that run hotel rate negotiations across 5 Outlook mailboxes, read PDF quotes and compare 10+ vendors a round. A person signs off every winner.</p>
@@ -178,17 +178,18 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
       <p class="res">Several days to 10-25 finished assets in under an hour</p>
       <p class="conn"><b>Connects to:</b> CrewAI agents, Gemini for text and images, ChromaDB for past winning assets, FastAPI, OpenCV and Pillow for sizing checks</p>
       <a class="more" href="work/creative-engine.html">Read the full case study</a></div></article>
-    <article class="card"><a href="/claims-extraction-demo/" tabindex="-1" aria-hidden="true"><img src="../images/claims.jpg" alt="The claims demo page: the claim file that arrived, what the pipeline did, and the issues it held for a person" loading="lazy"></a>
-      <div class="in"><p class="tag">Insurance · Document AI · Open source</p><h3><a href="/claims-extraction-demo/">Insurance claim extraction</a></h3>
+    <article class="card"><a href="work/claims-extraction.html" tabindex="-1" aria-hidden="true"><img src="../images/claims.jpg" alt="The claims demo page: the claim file that arrived, what the pipeline did, and the issues it held for a person" loading="lazy"></a>
+      <div class="in"><p class="tag">Insurance · Document AI · Open source</p><h3><a href="work/claims-extraction.html">Insurance claim extraction</a></h3>
       <p>Claude reads a full property claim file: estimate, policy, adjuster's report, a scanned proof of loss, photos and payments. Code checks every value against its source page, does the maths and holds anything doubtful for a reviewer.</p>
       <p class="res">354 of 360 values right, none read wrong; 6 of 7 planted mistakes caught with no false alarms</p>
       <p class="conn"><b>Connects to:</b> Claude API (PDFs, images, structured outputs), Google Drive and Gmail APIs (read-only intake), an MCP server for Claude Code, PDF and HTML claim packages</p>
-      <a class="more" href="/claims-extraction-demo/">See the live demo</a></div></article>
-    <article class="card"><img src="../images/forecasting.jpg" alt="Retail sales forecasting every 15 minutes, per location and department" loading="lazy">
-      <div class="in"><p class="tag">Retail · Machine learning · Open source</p><h3>15-minute retail sales forecasting</h3>
+      <a class="more" href="work/claims-extraction.html">Read the full case study</a></div></article>
+    <article class="card"><a href="work/retail-forecasting.html" tabindex="-1" aria-hidden="true"><img src="../images/forecasting.jpg" alt="Retail sales forecasting every 15 minutes, per location and department" loading="lazy"></a>
+      <div class="in"><p class="tag">Retail · Machine learning · Open source</p><h3><a href="work/retail-forecasting.html">15-minute retail sales forecasting</a></h3>
       <p>A LightGBM model that forecasts sales every 15 minutes for each location and department, from point-of-sale data enriched with weather, opening hours and holiday features, including the days around each holiday.</p>
       <p class="res">Benchmarked against a Prophet baseline on held-out data</p>
-      <p class="conn"><b>Connects to:</b> point-of-sale sales data, hourly weather by postal code, holiday calendars, location metadata; Python, pandas, LightGBM, Prophet</p></div></article>
+      <p class="conn"><b>Connects to:</b> point-of-sale sales data, hourly weather by postal code, holiday calendars, location metadata; Python, pandas, LightGBM, Prophet</p>
+      <a class="more" href="work/retail-forecasting.html">Read the full case study</a></div></article>
     <article class="card"><a href="work/front-desk-agents.html" tabindex="-1" aria-hidden="true"><img src="../images/frontdesk.jpg" alt="A faxed referral turned into a draft patient record, with an unreadable field highlighted" loading="lazy"></a>
       <div class="in"><p class="tag">Healthcare · Demo</p><h3><a href="work/front-desk-agents.html">Front desk agents</a></h3>
       <p>Agents that turn faxed referrals into draft patient records and answer routine texts, with staff approval and an audit trail. Made-up patient data.</p>
