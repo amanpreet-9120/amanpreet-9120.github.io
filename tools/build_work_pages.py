@@ -9,6 +9,8 @@ The pages are written as an independent consultant: no company name, no contact 
 import re, shutil, sys
 from pathlib import Path
 from bs4 import BeautifulSoup
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from summaries import render
 
 SRC = Path(sys.argv[1])
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,7 +83,9 @@ def build(slug, upwork):
             name = img["src"].split("/")[-1]
             shutil.copy(SRC / "images" / name, ROOT / "images" / "work" / name)
             img["src"] = ("../../" if upwork else "../") + "images/work/" + name
-    content = "\n".join(str(s) for s in sections)
+    parts = [str(s) for s in sections]
+    parts.insert(1, render(slug))                         # three-part summary after the intro
+    content = "\n".join(parts)
     assert not re.search("langkraft", content, re.I), slug
     title = sections[0].find("h1").get_text(strip=True)
     desc = sections[0].find("h1").find_next("p").get_text(" ", strip=True).replace('"', "'")
