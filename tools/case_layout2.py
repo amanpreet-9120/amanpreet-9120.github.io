@@ -211,7 +211,7 @@ def render(p, img, cta):
         f'<figure><a class="pf-zoom" href="{img}{f}" aria-label="Open full size: {t}"><img src="{img}{f}" alt="{alt}" loading="lazy"></a><figcaption><h3>{t}</h3><p>{cap}</p></figcaption></figure>'
         for f, alt, t, cap in p["figures"])
     safe = "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in p["safe"])
-    btn = f'<a href="{cta[2]}">{cta[3]}</a>' if cta[2] else f'<p><b>{cta[3]}</b></p>'
+    btn = f'<a href="{cta[2]}" target="_blank" rel="noopener">{cta[3]}</a>' if cta[2] else f'<p><b>{cta[3]}</b></p>'
     return f"""<div class="c3">
 <section class="c3-hero"><p class="c3-tag">{p['tag']}</p><h1>{p['title']}</h1><p class="c3-sub">{p['sub']}</p>
 <p class="c3-client"><b>Client:</b> {p['client']}</p></section>
