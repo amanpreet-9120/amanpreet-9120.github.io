@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HEAD = "'Space Grotesk', sans-serif"
+HEAD = "Inter, system-ui, sans-serif"
 H2 = f"margin:0 0 20px;font-family:{HEAD};font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em"
 SEC = "max-width:1200px;margin:0 auto;padding:48px 32px"
 LABEL = "margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#55595F"

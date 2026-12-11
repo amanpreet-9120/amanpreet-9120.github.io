@@ -90,10 +90,10 @@ def render(slug):
     def col(title, items):
         lis = "".join(f'<li style="margin:7px 0">{i}</li>' for i in items)
         return (f'<div style="background:#F3F6F4;border-radius:14px;padding:26px 28px">'
-                f'<h3 style="margin:0;font-family:\'Space Grotesk\',sans-serif;font-size:19px;letter-spacing:-0.01em">{title}</h3>'
+                f'<h3 style="margin:0;font-family:Inter,system-ui,sans-serif;font-size:19px;letter-spacing:-0.01em">{title}</h3>'
                 f'<ul style="margin:12px 0 0;padding-left:20px;color:#3D4146;font-size:15.5px;line-height:1.6">{lis}</ul></div>')
     return ('<section style="max-width:1200px;margin:0 auto;padding:24px 32px 8px">'
-            '<h2 style="margin:0;font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,38px);letter-spacing:-0.02em">At a glance</h2>'
+            '<h2 style="margin:0;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,38px);letter-spacing:-0.02em">At a glance</h2>'
             '<div style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">'
             + col("What it does", s["does"]) + col("APIs and systems it connects to", s["apis"]) + col("How I built and tested it", s["built"])
             + '</div></section>')

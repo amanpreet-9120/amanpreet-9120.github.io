@@ -41,12 +41,12 @@ PAGE = """<!DOCTYPE html>
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{css}
 .pf-top{{position:sticky;top:0;z-index:5;background:rgba(15,46,44,.96)}}
 .pf-top div{{max-width:1200px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;gap:24px}}
 .pf-top a{{color:#DDF3EC;text-decoration:none;font-size:15px;font-weight:500}}
-.pf-top a.name{{color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;margin-right:auto}}
+.pf-top a.name{{color:#fff;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:19px;margin-right:auto}}
 .pf-foot{{max-width:1200px;margin:0 auto;padding:56px 32px 48px;color:#55595F;font-size:14px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}}
 .pf-foot a{{color:#0E7C6B;font-weight:600}}
 </style>
