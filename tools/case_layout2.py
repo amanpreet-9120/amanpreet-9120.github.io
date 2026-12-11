@@ -172,7 +172,7 @@ def diagram(agents):
     W, H = 1200, 640
     out = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgt dgd" font-family="Inter,system-ui,sans-serif">',
            '<title id="dgt">Agent architecture</title>',
-           '<desc id="dgd">Email, supplier systems and staff requests go to a router, which sends each one to one of eleven specialist agents. '
+           '<desc id="dgd">Email, supplier systems and staff requests go to Oskar, the orchestrator agent, which sends each one to one of thirteen specialist agents. '
            'Their output is checked against the booking system, risky actions go to a person for approval, and the result is sent and saved. '
            'All agents run on a shared AI platform.</desc>',
            '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>']
@@ -192,7 +192,7 @@ def diagram(agents):
         out.append(f'<text x="{x}" y="{y}" font-size="13" font-weight="700" fill="#0E7C6B">{_esc(t)}</text>')
 
     # column labels
-    label(40, 34, "Comes in"); label(318, 34, "Routed"); label(486, 34, "Eleven specialist agents")
+    label(40, 34, "Comes in"); label(318, 34, "Orchestrator"); label(486, 34, "Thirteen specialist agents")
     label(910, 34, "Checked and approved")
     # inputs
     ins = [("Email", "Supplier, customer, bank"), ("Supplier systems", "APIs and websites"), ("Staff requests", "Operations chat")]
@@ -201,13 +201,16 @@ def diagram(agents):
         box(40, y, 220, 80, t, s, delay=0.0)
         line(262, y + 40, 316, 270, 0.2)
     # router
-    box(318, 215, 132, 110, "Router", "Picks the agent", fill="#13233A", stroke="#13233A", tc="#FFFFFF", delay=0.2, sc="#C7D3DD")
+    box(318, 215, 132, 110, "Oskar", "Routes each request", fill="#13233A", stroke="#13233A", tc="#FFFFFF", delay=0.2, sc="#C7D3DD")
     # agents 2 columns
-    cols = [agents[:6], agents[6:]]
+    cols = [agents[:7], agents[7:]]
     for c, col in enumerate(cols):
-        for r, name in enumerate(col):
-            x = 486 + c * 196; y = 56 + r * 76 + (38 if c else 0)
-            box(x, y, 184, 58, name, fill="#E6F2EF", stroke="#BFDCD4", bold=False, size=14, delay=0.4 + 0.04 * (r + c * 6))
+        for r, (name, job) in enumerate(col):
+            x = 486 + c * 196; y = 50 + r * 66 + (33 if c else 0)
+            d = 0.4 + 0.035 * (r + c * 7)
+            out.append(f'<g class="nd" style="animation-delay:{d}s"><rect x="{x}" y="{y}" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/>'
+                       f'<text x="{x+14}" y="{y+23}" font-size="14.5" font-weight="700" fill="#13233A">{_esc(name)}</text>'
+                       f'<text x="{x+14}" y="{y+41}" font-size="12.5" fill="#3A4757">{_esc(job)}</text></g>')
     line(452, 270, 484, 270, 0.3)
     # checks -> approval -> actions
     line(872, 270, 908, 150, 0.8)
@@ -232,7 +235,6 @@ def render(p, img, cta):
         f'<span class="n"><b>{b} → {a_}</b> min</span><span class="pc">{round((b-a_)/b*100)}% faster</span></li>'
         for t, b, a_ in p["bars"])
     flow = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["flow"])
-    agents = "".join(f"<li><b>{i+1:02d}</b>{a}</li>" for i, a in enumerate(p["agents"]))
     stack = "".join(f"<p><b>{a}</b>{b}</p>" for a, b in p["stack"])
     alist = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["agent_jobs"])
     figs = "".join(
@@ -251,8 +253,8 @@ def render(p, img, cta):
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2>{''.join(f'<p class="c3-lead">{x}</p>' for x in p['problem'])}</div>
 <div><h2>Solution</h2><p class="c3-lead">{p['solution']}</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">{p['built']}</p>
-<div class="c3-diagram">{diagram(p['agents'])}</div>
-<details class="c3-more"><summary>Meet the eleven agents</summary><ul class="c3-alist">{alist}</ul></details>
+<div class="c3-diagram">{diagram(p['agent_tags'])}</div>
+<details class="c3-more"><summary>Meet the fourteen agents</summary><ul class="c3-alist">{alist}</ul></details>
 <div class="c3-tech"><h3>Technology</h3><div>{stack}</div></div></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe">{safe}</div></section>
 <section class="c3-cta"><h2>{cta[0]}</h2><p>{cta[1]}</p>{btn}</section>
@@ -262,7 +264,7 @@ def render(p, img, cta):
 BACKOFFICE = dict(
     tag="Back-office AI agents · Travel",
     title="An AI workforce powering complex back-office operations",
-    sub="Eleven specialist AI agents automate supplier communications, bookings, document processing and day-to-day operations, with people in control where it matters.",
+    sub="Fourteen AI agents automate supplier communications, bookings, document processing and day-to-day operations, with people in control where it matters.",
     client="An award-winning inbound tour operator for Australia and New Zealand",
     impact=[("~400<small>hours</small>", "Estimated staff hours saved per month across two operations teams"),
             ("45 → 5", "Minutes · Transfer bookings"),
@@ -273,36 +275,41 @@ BACKOFFICE = dict(
     impact_note="The monthly figure is the client's operational estimate across the group and individual travel teams. Itinerary planning is the one area still in progress: it needs some manual review.",
     problem=["Every trip the client sells involves dozens of suppliers, each confirming by email in its own format. Itineraries, group menus and payment matching were done by hand, and mistakes often surfaced weeks later.",
              "Rule-based automation couldn't cope, because the work needs judgement. And any AI had to be safe: it could never move money, cancel a booking or send a wrong itinerary on its own."],
-    solution="Eleven specialist agents, each owning one part of the back office, from booking emails to payment matching. The client's team now runs them day to day.",
+    solution="Thirteen specialist agents, each owning one part of the back office, coordinated by an orchestrator agent, Oskar. The client's team now runs them day to day.",
     automated=[("Bookings", "supplier confirmations logged, transfers and supplier bookings made, by API or on supplier websites"),
                ("Itineraries", "group itineraries generated, individual itineraries built in chat, spreadsheets imported and exported"),
                ("Group dining", "menus planned against each restaurant's allergen list"),
                ("Contracts and quotes", "supplier contracts reviewed, quotes checked before they go out"),
                ("Payments", "bank payments matched to bookings")],
-    built="I led the solution architecture and end-to-end development: the 11-agent system, supplier API and email integrations, browser automation, and the validation and human-approval steps.",
-    agents=["Booking email intake", "Auto-booking and status", "Supplier-portal booking", "Individual itinerary chat",
-            "Group itinerary generator", "Itinerary import/export", "Menu planning", "Contract review", "Quote pre-validation",
-            "Payment reconciliation", "Operations assistant"],
+    built="I led the solution architecture and end-to-end development: the 14-agent system, supplier API and email integrations, browser automation, and the validation and human-approval steps.",
+    agent_tags=[("Emily", "Booking emails"), ("Alex", "API bookings"), ("Onyx", "Online bookings"), ("Travis", "Transfers"),
+                ("Holly", "Hotels"), ("Eva", "Itineraries"), ("Iris", "Itinerary import/export"),
+                ("Reshma", "Menus"), ("Sally", "Validation"), ("Connor", "Contracts"), ("Penny", "Payments"),
+                ("Master Email", "Inbox management"), ("Ada", "Operations assistant")],
     flow=[("Request arrives", "An email, enquiry, contract or payment"),
           ("Routed", "Sent to the right specialist agent"),
           ("AI drafts", "The agent prepares the reply or action"),
           ("System checks", "Against bookings, contracts and allergen lists"),
           ("Person approves", "Money, cancellations and anything uncertain")],
-    stack=[("AI and orchestration", "Claude, OpenAI GPT and Gemini, with a router that assigns each request to a specialist agent"),
+    stack=[("AI and orchestration", "Claude, OpenAI GPT and Gemini, with an orchestrator agent that assigns each request to a specialist"),
            ("Workflow automation", "n8n workflows, supplier API integrations and Playwright browser automation"),
            ("Data", "The client's PHP and MySQL booking platform as the single source of truth, with Qdrant for vector search"),
            ("Reliability and controls", "Automatic switching between AI providers, booking-system validation, a human approval queue and logs with personal data removed")],
-    agent_jobs=[("Booking email intake", "Reads supplier booking emails and logs each confirmation against its booking."),
-                ("Auto-booking and status", "Tracks the status of every booking and books routine services automatically."),
-                ("Supplier-portal booking", "Books on supplier websites that have no API, using browser automation."),
-                ("Individual itinerary chat", "Builds itineraries for individual travellers in a chat with the team."),
-                ("Group itinerary generator", "Generates day-by-day itineraries for group tours."),
-                ("Itinerary import/export", "Imports itineraries from spreadsheets and exports them for customers."),
-                ("Menu planning", "Plans group restaurant menus against each restaurant's allergen list."),
-                ("Contract review", "Reviews new supplier contracts and flags changes to rates and terms."),
-                ("Quote pre-validation", "Checks quotes continuously so problems are fixed before they go out."),
-                ("Payment reconciliation", "Matches bank payments to the right bookings."),
-                ("Operations assistant", "Answers the team's questions about bookings in chat.")],
+    agent_jobs=[("Oskar · Orchestrator", "Reads each request and routes it to the right specialist agent."),
+                ("Emily · Booking emails", "Reads supplier booking emails and logs each confirmation against its booking."),
+                ("Alex · API bookings", "Books suppliers through their APIs and tracks the status of every booking."),
+                ("Onyx · Online bookings", "Books on supplier websites that have no API, using browser automation."),
+                ("Travis · Transfers", "Books transfers and shared coach services."),
+                ("Holly · Hotels", "Handles hotel requests and rates with suppliers."),
+                ("Eva · Itineraries", "Builds group itineraries and individual traveller itineraries in chat."),
+                ("Iris · Itinerary import/export", "Imports itineraries from spreadsheets and exports them for customers."),
+                ("Reshma · Menus", "Plans group restaurant menus against each restaurant's allergen list."),
+                ("Sally · Validation", "Checks quotes and itineraries are correct and bookable before they go out."),
+                ("Connor · Contracts", "Reviews new supplier contracts and flags changes to rates and terms."),
+                ("Penny · Payments", "Matches bank payments to the right bookings."),
+                ("Master Email · Inbox management", "Keeps the shared inboxes in order so every email reaches the right agent."),
+                ("Ada · Operations assistant", "Answers the team's questions about bookings in chat.")],
+
     demo_lead="A working version of the system, built on sample data so it can be shown without client information.",
     figures=[("backoffice-routing.jpg", "A supplier booking confirmation: what arrived, the checks the AI ran, and the booking update and reply it sent on its own.", "Agent orchestration", "A routine supplier confirmation is routed to the booking agent, checked against the booking system and completed with no one involved."),
              ("backoffice-queue.jpg", "The staff review queue: nine items waiting for a person, four finished by the AI, and zero actions taken without approval on money, allergies or contracts.", "Operations dashboard", "The review queue shows the team only the work that needs a person, already prepared, with the agent that raised it and why."),

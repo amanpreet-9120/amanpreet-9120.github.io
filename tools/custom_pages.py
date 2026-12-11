@@ -21,7 +21,7 @@ PROJECTS = {
   result="About 400 staff hours saved a month across two operations teams",
   meta=[("Client", "An award-winning inbound tour operator for Australia and New Zealand"),
         ("Stack", "Claude, OpenAI GPT and Gemini · n8n · Playwright · PHP · MySQL")],
-  does=["Eleven agents covering booking emails, itineraries, group menus, supplier contracts, payment matching and paperwork.",
+  does=["Fourteen agents covering booking emails, transfers, hotels, itineraries, group menus, supplier contracts and payment matching.",
         "Every output is checked against the booking system before anything is sent or saved.",
         "Payments, cancellations and anything uncertain go to a person for approval."],
   apis=["<b>AI models:</b> Claude, OpenAI GPT and Gemini, so work carries on if one provider is down.",
