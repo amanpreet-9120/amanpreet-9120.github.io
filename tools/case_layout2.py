@@ -46,6 +46,21 @@ body{background:#F8F8F5}
 .c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
 .c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
 .c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
+.c3-more{margin:40px 0 0;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
+.c3-more summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;font-weight:700;color:#13233A;display:flex;justify-content:space-between;align-items:center}
+.c3-more summary::-webkit-details-marker{display:none}
+.c3-more summary::after{content:"+";font-size:26px;font-weight:400;color:#0E7C6B;line-height:1}
+.c3-more[open] summary::after{content:"−"}
+.c3-more summary:focus-visible{outline:2px solid #0E7C6B;outline-offset:4px}
+.c3-alist{list-style:none;margin:0;padding:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.c3-alist li{padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-alist b{display:block;font-size:16.5px;color:#13233A}
+.c3-alist span{display:block;margin-top:3px;font-size:15.5px;line-height:1.55;color:#3A4757}
+.c3-tech{margin:48px 0 0}
+.c3-tech h3{font-size:18px;margin:0 0 18px}
+.c3-tech>div{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.c3-tech p{margin:0;font-size:15.5px;line-height:1.6;color:#24313F}
+.c3-tech b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:6px}
 .c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
 .c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
 .c3-strip li:first-child{padding-left:0;border-left:0}
@@ -91,7 +106,7 @@ body{background:#F8F8F5}
 @media (prefers-reduced-motion:no-preference){.c3-diagram.anim .ln{animation:c3d 1.1s ease-out both}.c3-diagram.anim .nd{animation:c3f .6s ease-out both}}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
-@media (max-width:980px){.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
+@media (max-width:980px){.c3-tech>div{grid-template-columns:1fr 1fr}.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
 .c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
 .c3-big b small{font-size:.34em;letter-spacing:-0.01em;margin-left:8px}
 .c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
@@ -122,9 +137,24 @@ body{background:#F8F8F5}
 .c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
 .c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
 .c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
+.c3-more{margin:40px 0 0;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
+.c3-more summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;font-weight:700;color:#13233A;display:flex;justify-content:space-between;align-items:center}
+.c3-more summary::-webkit-details-marker{display:none}
+.c3-more summary::after{content:"+";font-size:26px;font-weight:400;color:#0E7C6B;line-height:1}
+.c3-more[open] summary::after{content:"−"}
+.c3-more summary:focus-visible{outline:2px solid #0E7C6B;outline-offset:4px}
+.c3-alist{list-style:none;margin:0;padding:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.c3-alist li{padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-alist b{display:block;font-size:16.5px;color:#13233A}
+.c3-alist span{display:block;margin-top:3px;font-size:15.5px;line-height:1.55;color:#3A4757}
+.c3-tech{margin:48px 0 0}
+.c3-tech h3{font-size:18px;margin:0 0 18px}
+.c3-tech>div{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.c3-tech p{margin:0;font-size:15.5px;line-height:1.6;color:#24313F}
+.c3-tech b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:6px}
 .c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+@media (max-width:760px){.c3-alist,.c3-tech>div{grid-template-columns:1fr}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 """
 
 JS = """
@@ -204,6 +234,7 @@ def render(p, img, cta):
     flow = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["flow"])
     agents = "".join(f"<li><b>{i+1:02d}</b>{a}</li>" for i, a in enumerate(p["agents"]))
     stack = "".join(f"<p><b>{a}</b>{b}</p>" for a, b in p["stack"])
+    alist = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["agent_jobs"])
     figs = "".join(
         f'<figure><a class="pf-zoom" href="{img}{f}" aria-label="Open full size: {t}"><img src="{img}{f}" alt="{alt}" loading="lazy"></a><figcaption><h3>{t}</h3><p>{cap}</p></figcaption></figure>'
         for f, alt, t, cap in p["figures"])
@@ -221,7 +252,8 @@ def render(p, img, cta):
 <div><h2>Solution</h2><p class="c3-lead">{p['solution']}</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">{p['built']}</p>
 <div class="c3-diagram">{diagram(p['agents'])}</div>
-<div class="c3-stack">{stack}</div></section>
+<details class="c3-more"><summary>Meet the eleven agents</summary><ul class="c3-alist">{alist}</ul></details>
+<div class="c3-tech"><h3>Technology</h3><div>{stack}</div></div></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe">{safe}</div></section>
 <section class="c3-cta"><h2>{cta[0]}</h2><p>{cta[1]}</p>{btn}</section>
 </div>"""
@@ -256,8 +288,21 @@ BACKOFFICE = dict(
           ("AI drafts", "The agent prepares the reply or action"),
           ("System checks", "Against bookings, contracts and allergen lists"),
           ("Person approves", "Money, cancellations and anything uncertain")],
-    stack=[("Built with", "n8n, Playwright, PHP and MySQL, on the client's booking platform"),
-           ("AI models", "Claude, OpenAI GPT and Gemini, so work carries on if one provider is down")],
+    stack=[("AI and orchestration", "Claude, OpenAI GPT and Gemini, with a router that assigns each request to a specialist agent"),
+           ("Workflow automation", "n8n workflows, supplier API integrations and Playwright browser automation"),
+           ("Data", "The client's PHP and MySQL booking platform, used as the single source of truth"),
+           ("Reliability and controls", "Automatic switching between AI providers, booking-system validation, a human approval queue and logs with personal data removed")],
+    agent_jobs=[("Booking email intake", "Reads supplier booking emails and logs each confirmation against its booking."),
+                ("Auto-booking and status", "Tracks the status of every booking and books routine services automatically."),
+                ("Supplier-portal booking", "Books on supplier websites that have no API, using browser automation."),
+                ("Individual itinerary chat", "Builds itineraries for individual travellers in a chat with the team."),
+                ("Group itinerary generator", "Generates day-by-day itineraries for group tours."),
+                ("Itinerary import/export", "Imports itineraries from spreadsheets and exports them for customers."),
+                ("Menu planning", "Plans group restaurant menus against each restaurant's allergen list."),
+                ("Contract review", "Reviews new supplier contracts and flags changes to rates and terms."),
+                ("Quote pre-validation", "Checks quotes continuously so problems are fixed before they go out."),
+                ("Payment reconciliation", "Matches bank payments to the right bookings."),
+                ("Operations assistant", "Answers the team's questions about bookings in chat.")],
     demo_lead="A working version of the system, built on sample data so it can be shown without client information.",
     figures=[("backoffice-routing.jpg", "A supplier booking confirmation: what arrived, the checks the AI ran, and the booking update and reply it sent on its own.", "Agent orchestration", "A routine supplier confirmation is routed to the booking agent, checked against the booking system and completed with no one involved."),
              ("backoffice-queue.jpg", "The staff review queue: nine items waiting for a person, four finished by the AI, and zero actions taken without approval on money, allergies or contracts.", "Operations dashboard", "The review queue shows the team only the work that needs a person, already prepared, with the agent that raised it and why."),

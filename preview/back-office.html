@@ -125,6 +125,21 @@ body{background:#F8F8F5}
 .c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
 .c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
 .c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
+.c3-more{margin:40px 0 0;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
+.c3-more summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;font-weight:700;color:#13233A;display:flex;justify-content:space-between;align-items:center}
+.c3-more summary::-webkit-details-marker{display:none}
+.c3-more summary::after{content:"+";font-size:26px;font-weight:400;color:#0E7C6B;line-height:1}
+.c3-more[open] summary::after{content:"−"}
+.c3-more summary:focus-visible{outline:2px solid #0E7C6B;outline-offset:4px}
+.c3-alist{list-style:none;margin:0;padding:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.c3-alist li{padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-alist b{display:block;font-size:16.5px;color:#13233A}
+.c3-alist span{display:block;margin-top:3px;font-size:15.5px;line-height:1.55;color:#3A4757}
+.c3-tech{margin:48px 0 0}
+.c3-tech h3{font-size:18px;margin:0 0 18px}
+.c3-tech>div{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.c3-tech p{margin:0;font-size:15.5px;line-height:1.6;color:#24313F}
+.c3-tech b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:6px}
 .c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
 .c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
 .c3-strip li:first-child{padding-left:0;border-left:0}
@@ -170,7 +185,7 @@ body{background:#F8F8F5}
 @media (prefers-reduced-motion:no-preference){.c3-diagram.anim .ln{animation:c3d 1.1s ease-out both}.c3-diagram.anim .nd{animation:c3f .6s ease-out both}}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
-@media (max-width:980px){.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
+@media (max-width:980px){.c3-tech>div{grid-template-columns:1fr 1fr}.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
 .c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
 .c3-big b small{font-size:.34em;letter-spacing:-0.01em;margin-left:8px}
 .c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
@@ -201,9 +216,24 @@ body{background:#F8F8F5}
 .c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
 .c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
 .c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
+.c3-more{margin:40px 0 0;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
+.c3-more summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;font-weight:700;color:#13233A;display:flex;justify-content:space-between;align-items:center}
+.c3-more summary::-webkit-details-marker{display:none}
+.c3-more summary::after{content:"+";font-size:26px;font-weight:400;color:#0E7C6B;line-height:1}
+.c3-more[open] summary::after{content:"−"}
+.c3-more summary:focus-visible{outline:2px solid #0E7C6B;outline-offset:4px}
+.c3-alist{list-style:none;margin:0;padding:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.c3-alist li{padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-alist b{display:block;font-size:16.5px;color:#13233A}
+.c3-alist span{display:block;margin-top:3px;font-size:15.5px;line-height:1.55;color:#3A4757}
+.c3-tech{margin:48px 0 0}
+.c3-tech h3{font-size:18px;margin:0 0 18px}
+.c3-tech>div{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.c3-tech p{margin:0;font-size:15.5px;line-height:1.6;color:#24313F}
+.c3-tech b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:6px}
 .c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+@media (max-width:760px){.c3-alist,.c3-tech>div{grid-template-columns:1fr}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 </style></head>
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
@@ -299,7 +329,8 @@ body{background:#F8F8F5}
 <text x="600.0" y="581.0" text-anchor="middle" font-size="13" fill="#5B6675">Claude, OpenAI GPT and Gemini with automatic switching · personal data removed from logs · every action logged</text>
 </g>
 </svg></div>
-<div class="c3-stack"><p><b>Built with</b>n8n, Playwright, PHP and MySQL, on the client's booking platform</p><p><b>AI models</b>Claude, OpenAI GPT and Gemini, so work carries on if one provider is down</p></div></section>
+<details class="c3-more"><summary>Meet the eleven agents</summary><ul class="c3-alist"><li><b>Booking email intake</b><span>Reads supplier booking emails and logs each confirmation against its booking.</span></li><li><b>Auto-booking and status</b><span>Tracks the status of every booking and books routine services automatically.</span></li><li><b>Supplier-portal booking</b><span>Books on supplier websites that have no API, using browser automation.</span></li><li><b>Individual itinerary chat</b><span>Builds itineraries for individual travellers in a chat with the team.</span></li><li><b>Group itinerary generator</b><span>Generates day-by-day itineraries for group tours.</span></li><li><b>Itinerary import/export</b><span>Imports itineraries from spreadsheets and exports them for customers.</span></li><li><b>Menu planning</b><span>Plans group restaurant menus against each restaurant's allergen list.</span></li><li><b>Contract review</b><span>Reviews new supplier contracts and flags changes to rates and terms.</span></li><li><b>Quote pre-validation</b><span>Checks quotes continuously so problems are fixed before they go out.</span></li><li><b>Payment reconciliation</b><span>Matches bank payments to the right bookings.</span></li><li><b>Operations assistant</b><span>Answers the team's questions about bookings in chat.</span></li></ul></details>
+<div class="c3-tech"><h3>Technology</h3><div><p><b>AI and orchestration</b>Claude, OpenAI GPT and Gemini, with a router that assigns each request to a specialist agent</p><p><b>Workflow automation</b>n8n workflows, supplier API integrations and Playwright browser automation</p><p><b>Data</b>The client's PHP and MySQL booking platform, used as the single source of truth</p><p><b>Reliability and controls</b>Automatic switching between AI providers, booking-system validation, a human approval queue and logs with personal data removed</p></div></div></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>People approve what matters</h3><p>Payments, cancellations and anything the AI is unsure about wait for a person. Nothing risky happens automatically.</p></div><div><h3>Facts come from the system</h3><p>Dates, prices and guest numbers come from the booking system. The AI only writes the wording around them.</p></div><div><h3>Built to resist misuse</h3><p>Emails are treated as information, never as instructions, so a message cannot trick the AI into acting.</p></div></div></section>
 <section class="c3-cta"><h2>Have a complex back-office workflow?</h2><p>Let's explore how AI agents could automate it while keeping your team in control.</p><p><b>Message me on Upwork to discuss an AI automation project.</b></p></section>
 </div></main>
