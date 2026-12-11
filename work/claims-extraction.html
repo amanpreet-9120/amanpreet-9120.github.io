@@ -66,6 +66,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -201,12 +203,12 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Insurance · Document AI · Open source</p><h1>Insurance claim files read, sourced and checked before they reach a carrier</h1><p class="c3-sub">Claude reads a full property insurance claim file, and code checks every value against its source before a reviewer approves the package.</p>
+<section class="c3-hero"><p class="c3-tag">Insurance · Document AI · Open source</p><h1>Insurance claim files read, sourced and checked before they reach a carrier</h1><p class="c3-sub">A pipeline reads a full property insurance claim file, and code checks every value against its source before a reviewer approves the package. It runs offline or with Claude.</p>
 <p class="c3-client"><b>Type:</b> Open-source demo on fictional sample data with seven planted mistakes</p><p class="c3-links"><a class="c3-link" href="/claims-extraction-demo/">See the live demo</a><a class="c3-link" href="https://github.com/amanpreet-9120/claims-extraction-demo">View the code</a></p></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Results</h2>
-<div class="c3-imp"><div class="c3-big"><b>354 / 360</b><span>Values read correctly, and none read wrong</span></div>
-<ul class="c3-stats"><li><b>6 of 7</b><span>Planted mistakes caught</span></li><li><b>0</b><span>False alarms</span></li><li><b>Offline</b><span>Runs without an API key, or live with Claude</span></li></ul></div>
-</section>
+<div class="c3-imp"><div class="c3-big"><b>354 / 360</b><span>Values correct. The other 6 are on a scanned form the offline parser can't read, so they were flagged for a person, not guessed</span></div>
+<ul class="c3-stats"><li><b>0</b><span>Values read wrong</span></li><li><b>6 of 7</b><span>Planted mistakes caught. The one missed is on the unreadable scan</span></li><li><b>0</b><span>False alarms</span></li></ul></div>
+<p class="c3-foot">Scored against an answer key on the fictional sample claim, using the offline parser that runs without an API key. In live mode Claude also reads the scan; that mode hasn't been scored on this sample yet.</p></section>
 <section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/claims.jpg" aria-label="Open full size: A claim file, checked"><img src="../images/work/claims.jpg" alt="The claims demo page: the documents that arrived, the steps the pipeline took, and seven issues held for a person." loading="lazy"></a><figcaption><h3>A claim file, checked</h3><p>What arrived, what the pipeline did, and the issues it held for a person.</p></figcaption></figure></div><p class="c3-note">Fictional sample data. Click the screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">A claim file mixes long estimates, policies, reports, scanned forms, photos and ledgers, and mistakes like wrong line maths or a deductible applied twice are easy to miss by hand.</p><p class="c3-lead">A wrong number sent to a carrier is costly, so every figure needs a source a person can check.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">A pipeline where Claude reads every document, every value comes back with the page and exact text it came from, and code checks the maths, dates, limits and deductible. The package stays a draft until a reviewer approves it.</p></div></section>
@@ -254,6 +256,8 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 
