@@ -2,7 +2,7 @@
 
 CSS = """
 .cs{max-width:1200px;margin:0 auto;padding:0 32px}
-.cs-hero{padding:80px 0 48px}
+.cs-hero{padding:80px 0 36px}
 .cs-tag{margin:0 0 14px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .cs-hero h1{font-size:clamp(38px,5vw,58px);line-height:1.06;letter-spacing:-0.025em;margin:0;max-width:820px}
 .cs-sum{margin:20px 0 0;font-size:21px;line-height:1.55;color:#3D4146;max-width:760px}
@@ -34,7 +34,8 @@ CSS = """
 .cs-safe{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .cs-safe h3{font-size:18.5px;margin:0 0 8px}
 .cs-safe p{margin:0;font-size:16.5px;line-height:1.6;color:#3D4146}
-.cs-res{background:#F3F6F4;color:#2E3236;border-radius:16px;padding:clamp(32px,5vw,52px);margin:16px 0 56px}
+.cs-res{background:#F3F6F4;color:#2E3236;border-radius:16px;padding:clamp(28px,4vw,44px);margin:0 0 48px}
+.cs-close{margin:0 0 56px;padding-top:32px;border-top:1px solid #E3EAE7;font-size:17.5px;color:#2E3236}
 .cs-res h2{color:#0F2E2C;font-size:clamp(26px,2.8vw,32px);margin:0 0 20px}
 .cs-res ul{list-style:none;margin:0;padding:0}
 .cs-res li{display:grid;grid-template-columns:180px 1fr;gap:4px 24px;align-items:baseline;padding:14px 0;border-top:1px solid #DCE6E2;font-size:17.5px}
@@ -57,14 +58,15 @@ def render(p, img):
     res = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["results"])
     return f"""<div class="cs">
 <section class="cs-hero"><p class="cs-tag">{p['tag']}</p><h1>{p['title']}</h1><p class="cs-sum">{p['summary']}</p>
-<div class="cs-metrics">{m}</div></section>
+</section>
+<section class="cs-res"><h2>Results</h2><ul>{res}</ul></section>
 <section class="cs-sec cs-two"><div class="cs-prose"><h2>Problem statement</h2>{''.join(f'<p>{x}</p>' for x in p['challenge'])}<div class="gap"></div>
 <h2>Solution</h2>{''.join(f'<p>{x}</p>' for x in p['built'])}</div>
 <dl class="cs-facts">{facts}</dl></section>
 <section class="cs-sec"><h2>System workflow</h2><p class="cs-lead">{p['how']}</p><ol class="cs-steps">{steps}</ol>
 <div class="cs-figs">{figs}</div><p class="cs-note">{p['fig_note']}</p></section>
 <section class="cs-sec"><h2>{p['safe_title']}</h2><div class="cs-safe">{safe}</div></section>
-<section class="cs-res"><h2>Results</h2><ul>{res}</ul>{f"<p>{p['close']}</p>" if p.get('close') else ''}</section>
+{f'<p class="cs-close">{p["close"]}</p>' if p.get('close') else ''}
 </div>"""
 
 
