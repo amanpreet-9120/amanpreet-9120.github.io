@@ -30,6 +30,11 @@ CSS = """
 .cs-figs{display:flex;flex-direction:column;gap:40px;margin-top:40px}
 .cs-figs figure{margin:0}
 .cs-figs img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #DCE6E2;box-shadow:0 8px 30px rgba(15,46,44,.08)}
+.cs-figs h3{font-size:19px;margin:0 0 14px}
+.cs-caps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.cs-caps li{padding:16px 0;border-top:1px solid #E3EAE7}
+.cs-caps b{display:block;font-size:17px;color:#0F2E2C}
+.cs-caps span{display:block;margin-top:4px;font-size:16px;line-height:1.55;color:#3D4146}
 .cs-figs figcaption{margin-top:12px;font-size:15.5px;color:#55595F}
 .cs-note{margin:20px 0 0;font-size:14.5px;color:#6A6E73}
 .cs-safe{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
@@ -44,7 +49,7 @@ CSS = """
 .cs-res li:first-child{border-top:0;padding-top:0}
 .cs-res li b{color:#0E7C6B;font-size:21px}
 .cs-res p{margin:20px 0 0;color:#55595F}
-@media (max-width:900px){.cs-two{grid-template-columns:1fr;gap:32px}.cs-steps{grid-template-columns:1fr 1fr}.cs-safe{grid-template-columns:1fr}}
+@media (max-width:900px){.cs-caps{grid-template-columns:1fr}.cs-two{grid-template-columns:1fr;gap:32px}.cs-steps{grid-template-columns:1fr 1fr}.cs-safe{grid-template-columns:1fr}}
 @media (max-width:640px){.cs-metrics{grid-template-columns:1fr}.cs-steps{grid-template-columns:1fr}.cs-res li{grid-template-columns:1fr}}
 """
 
@@ -54,8 +59,9 @@ def render(p, img):
     facts = "".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in p["facts"])
     steps = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["steps"])
     figs = "".join(
-        f'<figure><a class="pf-zoom" href="{img}{f}" aria-label="Open full size"><img src="{img}{f}" alt="{alt}" loading="lazy"></a><figcaption>{cap}</figcaption></figure>'
-        for f, alt, cap in p["figures"])
+        f'<figure><h3>{t}</h3><a class="pf-zoom" href="{img}{f}" aria-label="Open full size"><img src="{img}{f}" alt="{alt}" loading="lazy"></a><figcaption>{cap}</figcaption></figure>'
+        for f, alt, t, cap in p["figures"])
+    caps = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["caps"])
     safe = "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in p["safe"])
     res = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["results"])
     return f"""<div class="cs">
@@ -65,8 +71,9 @@ def render(p, img):
 <section class="cs-sec cs-two"><div class="cs-prose"><h2>Problem statement</h2>{''.join(f'<p>{x}</p>' for x in p['challenge'])}<div class="gap"></div>
 <h2>Solution</h2>{''.join(f'<p>{x}</p>' for x in p['built'])}</div>
 <dl class="cs-facts">{facts}</dl></section>
-<section class="cs-sec"><h2>System workflow</h2><p class="cs-lead">{p['how']}</p><ol class="cs-steps">{steps}</ol>
-<div class="cs-figs">{figs}</div><p class="cs-note">{p['fig_note']}</p></section>
+<section class="cs-sec"><h2>Architecture and workflow</h2><p class="cs-lead">{p['how']}</p><ol class="cs-steps">{steps}</ol>
+<ul class="cs-caps">{caps}</ul></section>
+<section class="cs-sec"><h2>Inside the demo</h2><p class="cs-lead">{p['demo_lead']}</p><div class="cs-figs">{figs}</div><p class="cs-note">{p['fig_note']}</p></section>
 <section class="cs-sec"><h2>{p['safe_title']}</h2><div class="cs-safe">{safe}</div></section>
 {f'<p class="cs-close">{p["close"]}</p>' if p.get('close') else ''}
 </div>"""
@@ -84,21 +91,30 @@ BACKOFFICE = dict(
     facts=[("Client", "An award-winning inbound tour operator for Australia and New Zealand"),
            ("Connects to", "Supplier, customer and bank email<br>The client's booking platform<br>Supplier websites<br>Claude, OpenAI GPT and Gemini"),
            ("Built with", "n8n, Playwright, PHP and MySQL"),
-           ("How I built it", "Designed and built it end to end, tested it on a working demo with sample data, then handed it to the client's team")],
+           ("My contribution", "Led the solution architecture and end-to-end development: designed the 11-agent system, integrated supplier APIs and email workflows, built the browser automation, and built the validation and human-approval steps. Handed over to the client's team, who run it today.")],
     how="Each request goes to the right agent. The AI drafts, the system checks, and a person approves anything risky.",
     steps=[("Request arrives", "An email, enquiry, contract or payment"),
            ("Routed", "Sent to the right specialist agent"),
            ("AI drafts", "The agent prepares the reply or action"),
            ("System checks", "Against bookings, contracts and allergen lists"),
            ("Person approves", "Money, cancellations and anything uncertain")],
-    figures=[("backoffice-scam.jpg", "An inbox where a suspicious email asking to mark an invoice paid is held for a person to review.", "An email tries to trick the AI into marking an invoice paid. It is held for a person to review."),
-             ("backoffice-menu.jpg", "A group dinner menu for 24 guests with one severe nut allergy. An unsafe dessert was caught and swapped, and the email waits for approval.", "A guest with a severe nut allergy. An unsafe dessert is caught and swapped before the menu goes to the restaurant.")],
-    fig_note="Screens from the demo, on sample data. Click any screen to see it full size.",
+    figures=[("backoffice-routing.jpg", "A supplier booking confirmation: what arrived, the checks the AI ran, and the booking update and reply it sent on its own.", "Agent orchestration", "A routine supplier confirmation is routed to the booking agent, checked against the booking system and completed with no one involved."),
+             ("backoffice-queue.jpg", "The staff review queue: nine items waiting for a person, four finished by the AI, and zero actions taken without approval on money, allergies or contracts.", "Operations dashboard", "The review queue shows the team only the work that needs a person, already prepared, with the agent that raised it and why."),
+             ("backoffice-scam.jpg", "An inbox where a suspicious email asking to mark an invoice paid is held for a person to review.", "Exception handling: a fraudulent payment request", "An email tries to trick the AI into marking an invoice paid and refunding money. It is held for a person, and the instructions are not followed."),
+             ("backoffice-menu.jpg", "A group dinner menu for 24 guests with one severe nut allergy. An unsafe dessert was caught and swapped, and the email waits for approval.", "Exception handling: a severe food allergy", "An unsafe dessert is caught against the restaurant's allergen list and swapped before the menu goes out for approval.")],
+    demo_lead="A working version of the system, built on sample data so it can be shown without client information.",
+    fig_note="Sample data throughout. Click any screen to see it full size.",
+    caps=[("Multi-agent orchestration", "A router sends each request to one of eleven specialist agents."),
+          ("Supplier APIs and browser automation", "Bookings go through supplier APIs, with Playwright for suppliers that only have a website."),
+          ("Email ingestion and document processing", "Supplier, customer and bank emails and attachments are read and classified."),
+          ("Booking-system validation", "Every output is checked against the client's PHP and MySQL booking platform."),
+          ("Human-in-the-loop approval", "Payments, cancellations and uncertain cases go to a review queue."),
+          ("Multiple AI models", "Claude, OpenAI GPT and Gemini, so work carries on if one provider is down.")],
     safe_title="AI guardrails",
     safe=[("People approve what matters", "Payments, cancellations and anything the AI is unsure about wait for a person. Nothing risky happens automatically."),
           ("Facts come from the system", "Dates, prices and guest numbers come from the booking system. The AI only writes the wording around them."),
           ("Built to resist misuse", "Emails are treated as information, never as instructions, so a message cannot trick the AI into acting.")],
-    results=[("~400 hours", "Staff time saved a month across the group and individual travel teams (the client team's estimate)"),
+    results=[("~400 hours", "Approximately 400 staff hours saved per month across the group and individual travel teams, based on the client's operational estimates"),
              ("45 → 5 min", "Booking a transfer by email"),
              ("45 → 10 min", "Building a menu grid and sending it to the restaurant"),
              ("60 → 10 min", "Sorting supplier emails and logging confirmations"),
