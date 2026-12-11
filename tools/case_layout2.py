@@ -63,15 +63,22 @@ body{background:#F8F8F5}
 .c3-arch{display:grid;grid-template-columns:1fr 260px;gap:12px}
 .c3-layers{display:flex;flex-direction:column;gap:12px}
 .c3-layers .ly{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:20px;background:#FFFFFF;border:1px solid #DDE3E1;border-radius:12px;padding:18px 22px}
-.c3-layers .ly:nth-child(2){background:#E6F2EF;border-color:#BFDCD4}
+.c3-layers .ly.hl{background:#E6F2EF;border-color:#BFDCD4}
 .c3-arch .ln2{margin:0;font-size:15.5px;font-weight:700;color:#13233A}
 .c3-arch ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .c3-arch li{font-size:14.5px;padding:6px 12px;border-radius:999px;background:#F3F6F4;color:#24313F;border:1px solid #E1E7E5}
-.c3-layers .ly:nth-child(2) li{background:#FFFFFF}
+.c3-layers .ly.hl li{background:#FFFFFF}
 .c3-ctrl{background:#FFF8EC;border:1px solid #EBCB8B;border-radius:12px;padding:22px}
 .c3-ctrl .ln2{color:#13233A;margin-bottom:14px}
 .c3-ctrl ul{flex-direction:column;gap:10px}
 .c3-ctrl li{background:transparent;border:0;border-left:2px solid #D9A441;border-radius:0;padding:2px 0 2px 12px;color:#24313F;font-size:14.5px;line-height:1.45}
+.c3-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.c3-stats li{padding:8px 28px;border-left:1px solid #DDE3E1}
+.c3-stats b{display:block;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-0.02em;color:#13233A}
+.c3-stats span{display:block;margin-top:10px;font-size:15.5px;line-height:1.45;color:#3A4757}
+.c3-links{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.c3-link{display:inline-block;padding:10px 18px;border-radius:999px;border:1.5px solid #0E7C6B;color:#0E7C6B;font-weight:600;text-decoration:none;font-size:15.5px}
+.c3-link:hover{background:#E6F2EF}
 .c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
 .c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
 .c3-strip li:first-child{padding-left:0;border-left:0}
@@ -118,8 +125,8 @@ body{background:#F8F8F5}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
 @media (max-width:980px){.c3-arch{grid-template-columns:1fr}.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:860px){.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.c3-alist{grid-template-columns:1fr}.c3-layers .ly{grid-template-columns:1fr;gap:10px}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+@media (max-width:860px){.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.c3-big b{white-space:normal;font-size:clamp(52px,15vw,72px)}.c3-alist{grid-template-columns:1fr}.c3-layers .ly{grid-template-columns:1fr;gap:10px}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 """
 
 JS = """
@@ -191,48 +198,93 @@ def diagram(agents):
     return "\n".join(out)
 
 
+def flow_diagram(stages, title):
+    """Five-ish stages left to right. A stage may be marked 'ai' (navy) or 'human' (amber)."""
+    n = len(stages); W = 1200; gap = 36; bw = (W - 80 - gap * (n - 1)) / n; bh = 128; y = 40
+    out = [f'<svg viewBox="0 0 {W} 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{_esc(title)}" font-family="Inter,system-ui,sans-serif">',
+           '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>']
+    for i, st in enumerate(stages):
+        t, sub = st[0], st[1]; kind = st[2] if len(st) > 2 else ""
+        x = 40 + i * (bw + gap)
+        fill, stroke, tc, sc = "#FFFFFF", "#C9D2D0", "#13233A", "#5B6675"
+        if kind == "ai": fill, stroke, tc, sc = "#13233A", "#13233A", "#FFFFFF", "#C7D3DD"
+        if kind == "human": fill, stroke = "#FFF4E0", "#EBCB8B"
+        d = 0.15 * i
+        out.append(f'<g class="nd" style="animation-delay:{d}s"><rect x="{x:.0f}" y="{y}" width="{bw:.0f}" height="{bh}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>')
+        out.append(f'<text x="{x+18:.0f}" y="{y+30}" font-size="13" font-weight="700" fill="{"#7FD1BF" if kind=="ai" else "#0E7C6B"}">{i+1:02d}</text>')
+        out.append(f'<text x="{x+18:.0f}" y="{y+56}" font-size="16" font-weight="700" fill="{tc}">{_esc(t)}</text>')
+        words = sub.split(); lines = [""]; maxc = int(bw / 7.6)
+        for w_ in words:
+            if len(lines[-1]) + len(w_) + 1 > maxc: lines.append(w_)
+            else: lines[-1] = (lines[-1] + " " + w_).strip()
+        for k, ln in enumerate(lines[:3]):
+            out.append(f'<text x="{x+18:.0f}" y="{y+80+k*18}" font-size="13.5" fill="{sc}">{_esc(ln)}</text>')
+        out.append('</g>')
+        if i < n - 1:
+            out.append(f'<path class="ln" style="animation-delay:{d+0.1}s" d="M{x+bw+4:.0f} {y+bh/2} L{x+bw+gap-4:.0f} {y+bh/2}" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>')
+    out.append('</svg>')
+    return "\n".join(out)
+
+
 def render(p, img, cta):
     big = p["impact"][0]
-    four = ""
-    mx = max(b for _, b, _ in p["bars"])
+    stats = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["impact"][1:])
+    mx = max([b for _, b, _ in p.get("bars", [])] or [1])
     bars = "".join(
         f'<li><span class="t">{t}</span><span class="tr" aria-hidden="true"><i class="b" style="width:{b/mx*100:.1f}%"></i><i class="a" style="width:{a_/mx*100:.1f}%"></i></span>'
         f'<span class="n"><b>{b} → {a_}</b> min</span><span class="pc">{round((b-a_)/b*100)}% faster</span></li>'
-        for t, b, a_ in p["bars"])
-    flow = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["flow"])
-    stack = "".join(f"<p><b>{a}</b>{b}</p>" for a, b in p["stack"])
-    layers = "".join(
-        f'<div class="ly"><p class="ln2">{n}</p><ul>' + "".join(f"<li>{c}</li>" for c in chips) + "</ul></div>"
-        for n, chips in p["layers"])
-    ctrl = "".join(f"<li>{c}</li>" for c in p["controls"])
-    stack_html = f'<div class="c3-arch"><div class="c3-layers">{layers}</div><div class="c3-ctrl"><p class="ln2">Engineering controls</p><ul>{ctrl}</ul></div></div>'
-    alist = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["agent_jobs"])
+        for t, b, a_ in p.get("bars", []))
+    right = (f'<div class="c3-bars"><p class="c3-bh"><span>Minutes per task</span><span class="lg"><i class="b"></i>Before <i class="a"></i>After</span></p><ul>{bars}</ul></div>'
+             if p.get("bars") else f'<ul class="c3-stats">{stats}</ul>')
+    note = f'<p class="c3-foot">{p["impact_note"]}</p>' if p.get("impact_note") else ""
+    meta = p.get("meta", ("Client", p.get("client", "")))
+    links = "".join(f'<a class="c3-link" href="{h}">{l}</a>' for l, h in p.get("links", []))
+    links_html = f'<p class="c3-links">{links}</p>' if links else ""
     figs = "".join(
         f'<figure><a class="pf-zoom" href="{img}{f}" aria-label="Open full size: {t}"><img src="{img}{f}" alt="{alt}" loading="lazy"></a><figcaption><h3>{t}</h3><p>{cap}</p></figcaption></figure>'
-        for f, alt, t, cap in p["figures"])
+        for f, alt, t, cap in p.get("figures", []))
+    demo = ""
+    if figs:
+        lead = f'<p class="c3-lead">{p["demo_lead"]}</p>' if p.get("demo_lead") else ""
+        demo = f'<section class="c3-sec"><h2>{p.get("demo_title", "Inside the system")}</h2>{lead}<div class="c3-figs">{figs}</div><p class="c3-note">{p["fig_note"]}</p></section>'
+    dg = diagram(p["agent_tags"]) if p.get("agent_tags") else flow_diagram(p["stages"], p["title"])
+    layers = "".join(
+        f'<div class="ly{" hl" if n.startswith(("AI", "Models")) else ""}"><p class="ln2">{n}</p><ul>' + "".join(f"<li>{c}</li>" for c in chips) + "</ul></div>"
+        for n, chips in p["layers"])
+    ctrl = "".join(f"<li>{c}</li>" for c in p["controls"])
+    ctitle = p.get("controls_title", "Engineering controls")
+    stack_html = f'<div class="c3-arch"><div class="c3-layers">{layers}</div><div class="c3-ctrl"><p class="ln2">{ctitle}</p><ul>{ctrl}</ul></div></div>'
+    alist = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p.get("agent_jobs", []))
+    agents_html = f'<details class="c3-more"><summary>{p.get("agents_title", "Meet the agents")}</summary><ul class="c3-alist">{alist}</ul></details>' if alist else ""
     safe = "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in p["safe"])
-    btn = f'<a href="{cta[2]}" target="_blank" rel="noopener">{cta[3]}</a>' if cta[2] else f'<p><b>{cta[3]}</b></p>'
+    problem = "".join(f'<p class="c3-lead">{x}</p>' for x in p["problem"])
+    if cta[2]:
+        btn = f'<a href="{cta[2]}">{cta[3]}</a>'
+    else:
+        btn = f"<p><b>{cta[3]}</b></p>" if cta[3] else ""
     return f"""<div class="c3">
 <section class="c3-hero"><p class="c3-tag">{p['tag']}</p><h1>{p['title']}</h1><p class="c3-sub">{p['sub']}</p>
-<p class="c3-client"><b>Client:</b> {p['client']}</p></section>
-<section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
+<p class="c3-client"><b>{meta[0]}:</b> {meta[1]}</p>{links_html}</section>
+<section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">{p.get('impact_title', 'Business impact')}</h2>
 <div class="c3-imp"><div class="c3-big"><b>{big[0]}</b><span>{big[1]}</span></div>
-<div class="c3-bars"><p class="c3-bh"><span>Minutes per task</span><span class="lg"><i class="b"></i>Before <i class="a"></i>After</span></p><ul>{bars}</ul></div></div>
-<p class="c3-foot">{p['impact_note']}</p></section>
-<section class="c3-sec"><h2>Inside the system</h2><p class="c3-lead">{p['demo_lead']}</p><div class="c3-figs">{figs}</div><p class="c3-note">{p['fig_note']}</p></section>
-<section class="c3-sec c3-ps"><div><h2>Problem statement</h2>{''.join(f'<p class="c3-lead">{x}</p>' for x in p['problem'])}</div>
+{right}</div>
+{note}</section>
+{demo}
+<section class="c3-sec c3-ps"><div><h2>Problem statement</h2>{problem}</div>
 <div><h2>Solution</h2><p class="c3-lead">{p['solution']}</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">{p['built']}</p>
-<div class="c3-diagram">{diagram(p['agent_tags'])}</div>
-<details class="c3-more"><summary>Meet the fourteen agents</summary><ul class="c3-alist">{alist}</ul></details>
+<div class="c3-diagram">{dg}</div>
+{agents_html}
 <div class="c3-tech"><h3>Technology stack</h3>{stack_html}</div></section>
-<section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe">{safe}</div></section>
+<section class="c3-sec"><h2>{p.get('safe_title', 'AI guardrails')}</h2><div class="c3-safe">{safe}</div></section>
 <section class="c3-cta"><h2>{cta[0]}</h2><p>{cta[1]}</p>{btn}</section>
 </div>"""
 
 
 BACKOFFICE = dict(
+    slug="back-office-agents",
     tag="Back-office AI agents · Travel",
+    agents_title="Meet the fourteen agents",
     title="An AI workforce powering complex back-office operations",
     sub="Fourteen AI agents automate supplier communications, bookings, document processing and day-to-day operations, with people in control where it matters.",
     client="An award-winning inbound tour operator for Australia and New Zealand",

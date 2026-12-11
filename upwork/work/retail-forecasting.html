@@ -60,39 +60,207 @@ a:hover .lk-arrow{transform:translateX(4px)}
 .pf-foot{max-width:1200px;margin:0 auto;padding:56px 32px 48px;color:#55595F;font-size:14px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 .pf-foot a{color:#0E7C6B;font-weight:600}
 </style>
-<style id="pf-polish">
-.pf-glance{display:flex;flex-direction:column;gap:14px;margin-top:24px}
-.pf-glance>div{display:grid;grid-template-columns:240px 1fr;gap:8px 32px;background:#F3F6F4;border-radius:14px;padding:28px 32px}
-.pf-glance h3{font-size:20px!important;line-height:1.3}
-.pf-glance ul{margin:0!important;font-size:17px!important;line-height:1.65!important}
-.pf-glance li+li{margin-top:6px}
-.pf-dec{display:grid!important;grid-template-columns:repeat(3,1fr);gap:40px 32px!important}
-.pf-dec>div p{font-size:17px!important;line-height:1.6}
-.pf-res{list-style:none;padding:0!important;margin:0!important}
-.pf-res li{display:grid;grid-template-columns:190px 1fr;gap:4px 24px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(255,255,255,.14);font-size:18px}
-.pf-res li:first-child{border-top:0;padding-top:0}
-.pf-res li.plain{grid-template-columns:1fr}
-.pf-res b{color:#fff;font-size:22px;font-weight:700;letter-spacing:-0.01em}
-.pf-res li.plain b{font-size:inherit}
+
+
+
+
+
+<style id="c3css">
+body{background:#F8F8F5}
+.c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
+.c3 h1,.c3 h2,.c3 h3{color:#13233A}
+.c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-hero{padding:96px 0 56px}
+.c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
+.c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
+.c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
+.c3-client b{color:#13233A;font-weight:600}
+.c3-impact{padding:40px 0 56px;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
+.c3-kicker{margin:0 0 28px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
+.c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
+.c3-big b small{font-size:.34em;letter-spacing:-0.01em;margin-left:8px}
+.c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
+.c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
+.c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
+.c3-four li:nth-child(n+3){border-top:1px solid #DDE3E1}
+.c3-four b{display:block;font-size:clamp(32px,3.4vw,44px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
+.c3-four span{display:block;margin-top:10px;font-size:15.5px;color:#3A4757}
+.c3-sec>p.c3-k{margin:0 0 10px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-agents{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:36px 0 0;padding:0;list-style:none}
+.c3-agents li{padding:14px 0;border-top:1px solid #DDE3E1;font-size:16.5px;color:#24313F}
+.c3-agents b{color:#0E7C6B;margin-right:10px;font-variant-numeric:tabular-nums}
+.c3-figs figure{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:center}
+.c3-figs figure:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.c3-figs figure:nth-child(even) a{order:2}
+.c3-figs figcaption h3{font-size:22px;margin:0 0 10px}
+.c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
+.c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
+.c3-cta a:hover{background:#0B6457}
+.c3-bars ul{list-style:none;margin:0;padding:0}
+.c3-bh{display:flex;justify-content:space-between;gap:16px;margin:0 0 6px;font-size:14px;color:#5B6675}
+.c3-bh .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px -1px 14px}
+.c3-bars i.b{background:#DDE3E1}.c3-bars i.a{background:#0E7C6B}
+.c3-bars li{display:grid;grid-template-columns:150px 1fr 112px 96px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-bars li:first-child{border-top:0}
+.c3-bars .t{font-size:16px;font-weight:600;color:#13233A}
+.c3-bars .tr{position:relative;height:14px}
+.c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
+.c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
+.c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
+.c3-more{margin:40px 0 0;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
+.c3-more summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;font-weight:700;color:#13233A;display:flex;justify-content:space-between;align-items:center}
+.c3-more summary::-webkit-details-marker{display:none}
+.c3-more summary::after{content:"+";font-size:26px;font-weight:400;color:#0E7C6B;line-height:1}
+.c3-more[open] summary::after{content:"−"}
+.c3-more summary:focus-visible{outline:2px solid #0E7C6B;outline-offset:4px}
+.c3-alist{list-style:none;margin:0;padding:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.c3-alist li{padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-alist b{display:block;font-size:16.5px;color:#13233A}
+.c3-alist span{display:block;margin-top:3px;font-size:15.5px;line-height:1.55;color:#3A4757}
+.c3-tech{margin:48px 0 0}
+.c3-tech h3{font-size:18px;margin:0 0 18px}
+.c3-tech p{margin:0;font-size:15.5px;line-height:1.6;color:#24313F}
+.c3-tech b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:6px}
+.c3-arch{display:grid;grid-template-columns:1fr 260px;gap:12px}
+.c3-layers{display:flex;flex-direction:column;gap:12px}
+.c3-layers .ly{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:20px;background:#FFFFFF;border:1px solid #DDE3E1;border-radius:12px;padding:18px 22px}
+.c3-layers .ly.hl{background:#E6F2EF;border-color:#BFDCD4}
+.c3-arch .ln2{margin:0;font-size:15.5px;font-weight:700;color:#13233A}
+.c3-arch ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.c3-arch li{font-size:14.5px;padding:6px 12px;border-radius:999px;background:#F3F6F4;color:#24313F;border:1px solid #E1E7E5}
+.c3-layers .ly.hl li{background:#FFFFFF}
+.c3-ctrl{background:#FFF8EC;border:1px solid #EBCB8B;border-radius:12px;padding:22px}
+.c3-ctrl .ln2{color:#13233A;margin-bottom:14px}
+.c3-ctrl ul{flex-direction:column;gap:10px}
+.c3-ctrl li{background:transparent;border:0;border-left:2px solid #D9A441;border-radius:0;padding:2px 0 2px 12px;color:#24313F;font-size:14.5px;line-height:1.45}
+.c3-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.c3-stats li{padding:8px 28px;border-left:1px solid #DDE3E1}
+.c3-stats b{display:block;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-0.02em;color:#13233A}
+.c3-stats span{display:block;margin-top:10px;font-size:15.5px;line-height:1.45;color:#3A4757}
+.c3-links{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.c3-link{display:inline-block;padding:10px 18px;border-radius:999px;border:1.5px solid #0E7C6B;color:#0E7C6B;font-weight:600;text-decoration:none;font-size:15.5px}
+.c3-link:hover{background:#E6F2EF}
+.c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
+.c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
+.c3-strip li:first-child{padding-left:0;border-left:0}
+.c3-strip b{display:block;font-size:clamp(34px,3.6vw,48px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
+.c3-strip li:first-child b{color:#0E7C6B}
+.c3-strip span{display:block;margin-top:12px;font-size:15.5px;line-height:1.45;color:#3A4757}
+.c3-foot{margin:28px 0 0;font-size:14.5px;line-height:1.55;color:#5B6675;max-width:900px}
+.c3-sec{padding:88px 0 0}
+.c3-ps{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.c3-ps h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:0}
+.c3-ps .c3-lead{font-size:18px}
+.c3-sec>h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:0}
+.c3-lead{margin:16px 0 0;font-size:19px;line-height:1.6;color:#3A4757;max-width:720px}
+.c3-ed{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px}
+.c3-ed h3{font-size:15.5px;font-weight:700;color:#0E7C6B;margin:0 0 12px}
+.c3-ed p{margin:0 0 16px;font-size:17.5px;line-height:1.7;color:#24313F}
+.c3-ed ul{margin:4px 0 0;padding:0;list-style:none}
+.c3-ed li{padding:12px 0;border-top:1px solid #DDE3E1;font-size:16.5px;line-height:1.5;color:#24313F}
+.c3-ed li b{color:#13233A}
+.c3-diagram{margin:44px 0 0;overflow-x:auto}
+.c3-diagram svg{display:block;width:100%;min-width:900px;height:auto}
+.c3-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:32px;margin:56px 0 0;padding:0;list-style:none;counter-reset:f}
+.c3-flow li{counter-increment:f}
+.c3-flow li::before{content:counter(f,decimal-leading-zero);display:block;font-size:28px;font-weight:700;color:#0E7C6B;letter-spacing:-0.02em;margin-bottom:10px}
+.c3-flow b{display:block;font-size:17px}
+.c3-flow span{display:block;margin-top:4px;font-size:15.5px;line-height:1.5;color:#3A4757}
+.c3-stack{margin:44px 0 0;padding-top:20px;border-top:1px solid #DDE3E1;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 64px}
+.c3-stack p{margin:0;font-size:16px;line-height:1.6;color:#24313F}
+.c3-stack b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:4px}
+.c3-figs{display:flex;flex-direction:column;gap:64px;margin-top:44px}
+.c3-figs figure{margin:0}
+.c3-figs figcaption p{color:#3A4757}
+.c3-figs img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 1px 2px rgba(19,35,58,.06),0 18px 50px rgba(19,35,58,.10)}
+.c3-note{margin:28px 0 0;font-size:14.5px;color:#5B6675}
+.c3-safe{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:40px}
+.c3-safe div{border-top:2px solid #0E7C6B;padding-top:18px}
+.c3-safe h3{font-size:19px;margin:0 0 8px}
+.c3-safe p{margin:0;font-size:16.5px;line-height:1.6;color:#3A4757}
+.c3-cta{margin:104px 0 0;padding:64px 0 80px;border-top:1px solid #DDE3E1}
+.c3-cta h2{font-size:clamp(26px,2.8vw,34px);letter-spacing:-0.02em;margin:0}
+.c3-cta p{margin:12px 0 0;font-size:18px;line-height:1.6;color:#3A4757;max-width:640px}
+.c3-diagram .ln{stroke-dasharray:300;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){.c3-diagram.anim .ln{animation:c3d 1.1s ease-out both}.c3-diagram.anim .nd{animation:c3f .6s ease-out both}}
+@keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+@keyframes c3f{from{opacity:0}to{opacity:1}}
+@media (max-width:980px){.c3-arch{grid-template-columns:1fr}.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.c3-big b{white-space:normal;font-size:clamp(52px,15vw,72px)}.c3-alist{grid-template-columns:1fr}.c3-layers .ly{grid-template-columns:1fr;gap:10px}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+
 a.pf-zoom{display:block;cursor:zoom-in}
 #pf-lb{position:fixed;inset:0;background:rgba(10,24,23,.92);display:none;align-items:center;justify-content:center;padding:24px;z-index:50;cursor:zoom-out}
 #pf-lb.on{display:flex}
 #pf-lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
 #pf-lb button{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;padding:8px}
-@media (max-width:900px){.pf-dec{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:720px){.pf-glance>div{grid-template-columns:1fr;padding:24px}.pf-res li{grid-template-columns:1fr}}
-@media (max-width:600px){.pf-dec{grid-template-columns:1fr}}
-</style></head>
+</style>
+</head>
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
-<main>
-<section style="max-width:1200px;margin:0 auto;padding:80px 32px 24px"><p style="margin:0 0 14px;font-size:15.5px;font-weight:700;color:#0E7C6B">Retail · Machine learning · Open source</p><h1 style="margin:0;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(36px, 5vw, 60px);line-height:1.08;letter-spacing:-0.02em;max-width:900px">15-minute retail sales forecasting</h1><p style="margin:24px 0 0;font-size:20px;line-height:1.55;color:#3D4146;max-width:760px">A LightGBM model that forecasts sales every 15 minutes for each location and department, from point-of-sale data enriched with weather, opening hours and holiday features.</p><div style="margin-top:32px;background:#DDF3EC;border-radius:14px;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px"><p style="margin:0;font-size:15.5px;font-weight:700;color:#0E7C6B">Results</p><p style="margin:0;flex:1 1 320px;min-width:0;font-family:Inter, system-ui, sans-serif;font-weight:600;font-size:clamp(18px, 2vw, 22px);line-height:1.35;color:#0F2E2C">Benchmarked against a Prophet baseline on held-out data, by absolute percentage error</p></div><div style="display:flex;flex-wrap:wrap;gap:24px 48px;margin-top:40px;padding-top:28px;border-top:1px solid #DCE6E2"><div style="flex:1 1 320px;min-width:0"><p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#3D4146">Type</p><p style="margin:0;font-size:16px;max-width:900px">Open-source notebooks; the sales data is not included</p></div><div style="flex:1 1 320px;min-width:0"><p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#3D4146">Stack</p><p style="margin:0;font-size:16px;max-width:900px">Python · pandas · numpy · LightGBM · Prophet (baseline) · Google Colab</p></div></div></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><h2 style="margin:0;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,38px);letter-spacing:-0.02em">At a glance</h2><div class="pf-glance"><div style="background:#F3F6F4;border-radius:14px;padding:26px 28px"><h3 style="margin:0;font-family:Inter, system-ui, sans-serif;font-size:19px;letter-spacing:-0.01em">What it does</h3><ul style="margin:12px 0 0;padding-left:20px;color:#3D4146;font-size:15.5px;line-height:1.6"><li style="margin:7px 0">Forecasts sales at 15-minute resolution for each location and department.</li><li style="margin:7px 0">Builds a complete, model-ready time series from raw point-of-sale data, filling missing intervals.</li><li style="margin:7px 0">Compares the model with a baseline forecast on held-out data, side by side.</li></ul></div><div style="background:#F3F6F4;border-radius:14px;padding:26px 28px"><h3 style="margin:0;font-family:Inter, system-ui, sans-serif;font-size:19px;letter-spacing:-0.01em">APIs and systems it connects to</h3><ul style="margin:12px 0 0;padding-left:20px;color:#3D4146;font-size:15.5px;line-height:1.6"><li style="margin:7px 0"><b>Point-of-sale data:</b> 15-minute sales by location, sales type and department.</li><li style="margin:7px 0"><b>Hourly weather:</b> joined by postal code and hour.</li><li style="margin:7px 0"><b>Holiday calendars and location data:</b> opening hours, holidays with the days around them, and industry.</li></ul></div><div style="background:#F3F6F4;border-radius:14px;padding:26px 28px"><h3 style="margin:0;font-family:Inter, system-ui, sans-serif;font-size:19px;letter-spacing:-0.01em">How I built and tested it</h3><ul style="margin:12px 0 0;padding-left:20px;color:#3D4146;font-size:15.5px;line-height:1.6"><li style="margin:7px 0">Built the feature pipeline and the model in two notebooks: feature engineering, then forecasting.</li><li style="margin:7px 0">Measured against a Prophet baseline on held-out data, using average absolute percentage error.</li><li style="margin:7px 0">Published the code with documentation so it can be rerun on new data.</li></ul></div></div></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><h2 style="margin:0 0 20px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em">The problem</h2><ul style="margin:0;padding-left:22px;color:#3D4146;max-width:760px"><li style="margin-bottom:8px">Retail and restaurant sales move with the time of day, the day of the week, the weather and holidays.</li><li style="margin-bottom:8px">Staffing and stock decisions need forecasts at 15-minute resolution, per location and department.</li><li style="margin-bottom:8px">Raw point-of-sale data had gaps, and holidays shift demand on the days around them, not just on the day.</li></ul></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><h2 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em">What I built: how it works</h2><p style="margin:0 0 28px;color:#55595F">Raw sales become a complete, enriched dataset, then a model is trained and compared with a baseline.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><div style="flex:1 1 170px;min-width:0;border:1.5px solid #DCE6E2;border-radius:14px;padding:16px 18px;background:#fff"><p style="margin:0;font-size:12.5px;font-weight:600;color:#0E7C6B">Step 1</p><p style="margin:4px 0 0;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px">Raw sales</p><p style="margin:6px 0 0;font-size:15px;color:#3D4146">15-minute point-of-sale actuals</p></div><div style="flex:1 1 170px;min-width:0;border:1.5px solid #DCE6E2;border-radius:14px;padding:16px 18px;background:#fff"><p style="margin:0;font-size:12.5px;font-weight:600;color:#0E7C6B">Step 2</p><p style="margin:4px 0 0;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px">Fill the gaps</p><p style="margin:6px 0 0;font-size:15px;color:#3D4146">Every location and department gets a complete series</p></div><div style="flex:1 1 170px;min-width:0;border:1.5px solid #DCE6E2;border-radius:14px;padding:16px 18px;background:#fff"><p style="margin:0;font-size:12.5px;font-weight:600;color:#0E7C6B">Step 3</p><p style="margin:4px 0 0;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px">Add context</p><p style="margin:6px 0 0;font-size:15px;color:#3D4146">Weather, opening hours and holiday windows</p></div><div style="flex:1 1 170px;min-width:0;border:1.5px solid #DCE6E2;border-radius:14px;padding:16px 18px;background:#fff"><p style="margin:0;font-size:12.5px;font-weight:600;color:#0E7C6B">Step 4</p><p style="margin:4px 0 0;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px">Train</p><p style="margin:6px 0 0;font-size:15px;color:#3D4146">A LightGBM regression model</p></div><div style="flex:1 1 170px;min-width:0;border:1.5px solid #DCE6E2;border-radius:14px;padding:16px 18px;background:#fff"><p style="margin:0;font-size:12.5px;font-weight:600;color:#0E7C6B">Step 5</p><p style="margin:4px 0 0;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px">Compare</p><p style="margin:6px 0 0;font-size:15px;color:#3D4146">Against a Prophet baseline on held-out data</p></div></div></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><h2 style="margin:0 0 28px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em">Key design decisions</h2><div class="pf-dec" style="display:flex;flex-wrap:wrap;gap:48px 32px"><div style="flex:1 1 260px;min-width:0;border-top:2px solid #0F2E2C;padding-top:20px"><h3 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-size:20px;line-height:1.3">Holiday windows, not just holidays</h3><p style="margin:0;color:#3D4146;font-size:16px">Days before and after each holiday get their own features, because demand shifts around holidays, not only on them.</p></div><div style="flex:1 1 260px;min-width:0;border-top:2px solid #0F2E2C;padding-top:20px"><h3 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-size:20px;line-height:1.3">Business-hours flags</h3><p style="margin:0;color:#3D4146;font-size:16px">Each interval is marked as inside or outside opening hours, so closed periods don't distort the model.</p></div><div style="flex:1 1 260px;min-width:0;border-top:2px solid #0F2E2C;padding-top:20px"><h3 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-size:20px;line-height:1.3">Share of the day as a target</h3><p style="margin:0;color:#3D4146;font-size:16px">Each interval's share of the day's sales is computed as a modelling target alongside the raw amount.</p></div><div style="flex:1 1 260px;min-width:0;border-top:2px solid #0F2E2C;padding-top:20px"><h3 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-size:20px;line-height:1.3">Always against a baseline</h3><p style="margin:0;color:#3D4146;font-size:16px">The model is judged against a standard Prophet forecast on the same held-out data, not on its own.</p></div></div></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><div style="background:#0F2E2C;color:#F2F1EC;border-radius:14px;padding:clamp(32px, 5vw, 56px)"><h2 style="margin:0 0 20px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em">Results</h2><ul class="pf-res" style="margin:0;padding-left:22px;font-size:18px;color:#E4E4E0"><li class="plain" style="margin-bottom:10px">A reusable feature pipeline from raw point-of-sale data to a model-ready dataset</li><li class="plain" style="margin-bottom:10px">Model and baseline errors reported side by side on held-out data</li><li class="plain" style="margin-bottom:10px">Open-source notebooks that run in Google Colab or locally</li></ul></div></section>
-</main>
+<main><div class="c3">
+<section class="c3-hero"><p class="c3-tag">Retail · Machine learning · Open source</p><h1>Retail sales forecasts every 15 minutes, per location and department</h1><p class="c3-sub">A LightGBM model forecasts sales from point-of-sale data enriched with weather, opening hours and holidays, and is judged against a standard baseline.</p>
+<p class="c3-client"><b>Type:</b> Open-source notebooks; the sales data is not included</p></section>
+<section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What it delivers</h2>
+<div class="c3-imp"><div class="c3-big"><b>15 min</b><span>Forecast resolution, per location and department</span></div>
+<ul class="c3-stats"><li><b>Baseline</b><span>Judged against Prophet on held-out data</span></li><li><b>Context</b><span>Weather, opening hours and holiday windows</span></li><li><b>Reusable</b><span>Notebooks that run in Google Colab or locally</span></li></ul></div>
+</section>
+
+<section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Retail and restaurant sales move with the time of day, the weather and holidays, and staffing and stock decisions need forecasts every 15 minutes.</p><p class="c3-lead">Raw point-of-sale data had gaps, and holidays shift demand on the days around them, not just on the day.</p></div>
+<div><h2>Solution</h2><p class="c3-lead">A feature pipeline that turns raw sales into a complete, enriched dataset, and a LightGBM model trained on it, with its errors reported side by side with a Prophet baseline.</p></div></section>
+<section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the feature pipeline and the model in two notebooks, and measured them against a Prophet baseline on held-out data.</p>
+<div class="c3-diagram"><svg viewBox="0 0 1200 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retail sales forecasts every 15 minutes, per location and department" font-family="Inter,system-ui,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
+<g class="nd" style="animation-delay:0.0s"><rect x="40" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="58" y="70" font-size="13" font-weight="700" fill="#0E7C6B">01</text>
+<text x="58" y="96" font-size="16" font-weight="700" fill="#13233A">Raw sales</text>
+<text x="58" y="120" font-size="13.5" fill="#5B6675">15-minute point-of-sale</text>
+<text x="58" y="138" font-size="13.5" fill="#5B6675">data</text>
+</g>
+<path class="ln" style="animation-delay:0.1s" d="M239 104.0 L267 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<g class="nd" style="animation-delay:0.15s"><rect x="271" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="289" y="70" font-size="13" font-weight="700" fill="#0E7C6B">02</text>
+<text x="289" y="96" font-size="16" font-weight="700" fill="#13233A">Fill the gaps</text>
+<text x="289" y="120" font-size="13.5" fill="#5B6675">A complete series for</text>
+<text x="289" y="138" font-size="13.5" fill="#5B6675">every location</text>
+</g>
+<path class="ln" style="animation-delay:0.25s" d="M470 104.0 L498 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<g class="nd" style="animation-delay:0.3s"><rect x="502" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="520" y="70" font-size="13" font-weight="700" fill="#0E7C6B">03</text>
+<text x="520" y="96" font-size="16" font-weight="700" fill="#13233A">Add context</text>
+<text x="520" y="120" font-size="13.5" fill="#5B6675">Weather, opening hours,</text>
+<text x="520" y="138" font-size="13.5" fill="#5B6675">holiday windows</text>
+</g>
+<path class="ln" style="animation-delay:0.4s" d="M702 104.0 L730 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<g class="nd" style="animation-delay:0.44999999999999996s"><rect x="734" y="40" width="195" height="128" rx="12" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="752" y="70" font-size="13" font-weight="700" fill="#7FD1BF">04</text>
+<text x="752" y="96" font-size="16" font-weight="700" fill="#FFFFFF">Train</text>
+<text x="752" y="120" font-size="13.5" fill="#C7D3DD">A LightGBM regression</text>
+<text x="752" y="138" font-size="13.5" fill="#C7D3DD">model</text>
+</g>
+<path class="ln" style="animation-delay:0.5499999999999999s" d="M933 104.0 L961 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<g class="nd" style="animation-delay:0.6s"><rect x="965" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="983" y="70" font-size="13" font-weight="700" fill="#0E7C6B">05</text>
+<text x="983" y="96" font-size="16" font-weight="700" fill="#13233A">Compare</text>
+<text x="983" y="120" font-size="13.5" fill="#5B6675">Against Prophet on</text>
+<text x="983" y="138" font-size="13.5" fill="#5B6675">held-out data</text>
+</g>
+</svg></div>
+
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Data</p><ul><li>Point-of-sale data</li><li>Hourly weather</li><li>Holiday calendars</li></ul></div><div class="ly"><p class="ln2">Code</p><ul><li>Python</li><li>pandas</li><li>numpy</li></ul></div><div class="ly hl"><p class="ln2">Models</p><ul><li>LightGBM</li><li>Prophet (baseline)</li></ul></div><div class="ly"><p class="ln2">Runs on</p><ul><li>Google Colab or locally</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Validation</p><ul><li>Held-out data for every comparison</li><li>Always measured against a baseline</li><li>Missing intervals filled before training</li></ul></div></div></div></section>
+<section class="c3-sec"><h2>Modelling choices</h2><div class="c3-safe"><div><h3>Holiday windows, not just holidays</h3><p>Days before and after each holiday get their own features.</p></div><div><h3>Business-hours flags</h3><p>Closed periods are marked, so they don't distort the model.</p></div><div><h3>Always against a baseline</h3><p>The model is judged against a standard forecast on the same held-out data.</p></div></div></section>
+<section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</p></section>
+</div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
+
+
+
+<script id="c3js">
+(function(){var d=document.querySelector('.c3-diagram');if(!d||!('IntersectionObserver' in window))return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){d.classList.add('anim');o.disconnect();}});},{threshold:.25});o.observe(d);})();
+</script>
 </body>
 </html>

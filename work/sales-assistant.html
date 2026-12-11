@@ -59,44 +59,213 @@ a:hover .lk-arrow{transform:translateX(4px)}
 .pf-foot{max-width:1200px;margin:0 auto;padding:56px 32px 48px;color:#55595F;font-size:14px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 .pf-foot a{color:#0E7C6B;font-weight:600}
 </style>
-<style id="pf-polish">
-.pf-glance{display:flex;flex-direction:column;gap:14px;margin-top:24px}
-.pf-glance>div{display:grid;grid-template-columns:240px 1fr;gap:8px 32px;background:#F3F6F4;border-radius:14px;padding:28px 32px}
-.pf-glance h3{font-size:20px!important;line-height:1.3}
-.pf-glance ul{margin:0!important;font-size:17px!important;line-height:1.65!important}
-.pf-glance li+li{margin-top:6px}
-.pf-dec{display:grid!important;grid-template-columns:repeat(3,1fr);gap:40px 32px!important}
-.pf-dec>div p{font-size:17px!important;line-height:1.6}
-.pf-res{list-style:none;padding:0!important;margin:0!important}
-.pf-res li{display:grid;grid-template-columns:190px 1fr;gap:4px 24px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(255,255,255,.14);font-size:18px}
-.pf-res li:first-child{border-top:0;padding-top:0}
-.pf-res li.plain{grid-template-columns:1fr}
-.pf-res b{color:#fff;font-size:22px;font-weight:700;letter-spacing:-0.01em}
-.pf-res li.plain b{font-size:inherit}
+
+
+
+
+
+<style id="c3css">
+body{background:#F8F8F5}
+.c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
+.c3 h1,.c3 h2,.c3 h3{color:#13233A}
+.c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-hero{padding:96px 0 56px}
+.c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
+.c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
+.c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
+.c3-client b{color:#13233A;font-weight:600}
+.c3-impact{padding:40px 0 56px;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
+.c3-kicker{margin:0 0 28px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
+.c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
+.c3-big b small{font-size:.34em;letter-spacing:-0.01em;margin-left:8px}
+.c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
+.c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
+.c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
+.c3-four li:nth-child(n+3){border-top:1px solid #DDE3E1}
+.c3-four b{display:block;font-size:clamp(32px,3.4vw,44px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
+.c3-four span{display:block;margin-top:10px;font-size:15.5px;color:#3A4757}
+.c3-sec>p.c3-k{margin:0 0 10px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-agents{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:36px 0 0;padding:0;list-style:none}
+.c3-agents li{padding:14px 0;border-top:1px solid #DDE3E1;font-size:16.5px;color:#24313F}
+.c3-agents b{color:#0E7C6B;margin-right:10px;font-variant-numeric:tabular-nums}
+.c3-figs figure{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:center}
+.c3-figs figure:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.c3-figs figure:nth-child(even) a{order:2}
+.c3-figs figcaption h3{font-size:22px;margin:0 0 10px}
+.c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
+.c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
+.c3-cta a:hover{background:#0B6457}
+.c3-bars ul{list-style:none;margin:0;padding:0}
+.c3-bh{display:flex;justify-content:space-between;gap:16px;margin:0 0 6px;font-size:14px;color:#5B6675}
+.c3-bh .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px -1px 14px}
+.c3-bars i.b{background:#DDE3E1}.c3-bars i.a{background:#0E7C6B}
+.c3-bars li{display:grid;grid-template-columns:150px 1fr 112px 96px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-bars li:first-child{border-top:0}
+.c3-bars .t{font-size:16px;font-weight:600;color:#13233A}
+.c3-bars .tr{position:relative;height:14px}
+.c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
+.c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
+.c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
+.c3-more{margin:40px 0 0;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
+.c3-more summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;font-weight:700;color:#13233A;display:flex;justify-content:space-between;align-items:center}
+.c3-more summary::-webkit-details-marker{display:none}
+.c3-more summary::after{content:"+";font-size:26px;font-weight:400;color:#0E7C6B;line-height:1}
+.c3-more[open] summary::after{content:"−"}
+.c3-more summary:focus-visible{outline:2px solid #0E7C6B;outline-offset:4px}
+.c3-alist{list-style:none;margin:0;padding:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.c3-alist li{padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-alist b{display:block;font-size:16.5px;color:#13233A}
+.c3-alist span{display:block;margin-top:3px;font-size:15.5px;line-height:1.55;color:#3A4757}
+.c3-tech{margin:48px 0 0}
+.c3-tech h3{font-size:18px;margin:0 0 18px}
+.c3-tech p{margin:0;font-size:15.5px;line-height:1.6;color:#24313F}
+.c3-tech b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:6px}
+.c3-arch{display:grid;grid-template-columns:1fr 260px;gap:12px}
+.c3-layers{display:flex;flex-direction:column;gap:12px}
+.c3-layers .ly{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:20px;background:#FFFFFF;border:1px solid #DDE3E1;border-radius:12px;padding:18px 22px}
+.c3-layers .ly.hl{background:#E6F2EF;border-color:#BFDCD4}
+.c3-arch .ln2{margin:0;font-size:15.5px;font-weight:700;color:#13233A}
+.c3-arch ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.c3-arch li{font-size:14.5px;padding:6px 12px;border-radius:999px;background:#F3F6F4;color:#24313F;border:1px solid #E1E7E5}
+.c3-layers .ly.hl li{background:#FFFFFF}
+.c3-ctrl{background:#FFF8EC;border:1px solid #EBCB8B;border-radius:12px;padding:22px}
+.c3-ctrl .ln2{color:#13233A;margin-bottom:14px}
+.c3-ctrl ul{flex-direction:column;gap:10px}
+.c3-ctrl li{background:transparent;border:0;border-left:2px solid #D9A441;border-radius:0;padding:2px 0 2px 12px;color:#24313F;font-size:14.5px;line-height:1.45}
+.c3-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.c3-stats li{padding:8px 28px;border-left:1px solid #DDE3E1}
+.c3-stats b{display:block;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-0.02em;color:#13233A}
+.c3-stats span{display:block;margin-top:10px;font-size:15.5px;line-height:1.45;color:#3A4757}
+.c3-links{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.c3-link{display:inline-block;padding:10px 18px;border-radius:999px;border:1.5px solid #0E7C6B;color:#0E7C6B;font-weight:600;text-decoration:none;font-size:15.5px}
+.c3-link:hover{background:#E6F2EF}
+.c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
+.c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
+.c3-strip li:first-child{padding-left:0;border-left:0}
+.c3-strip b{display:block;font-size:clamp(34px,3.6vw,48px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
+.c3-strip li:first-child b{color:#0E7C6B}
+.c3-strip span{display:block;margin-top:12px;font-size:15.5px;line-height:1.45;color:#3A4757}
+.c3-foot{margin:28px 0 0;font-size:14.5px;line-height:1.55;color:#5B6675;max-width:900px}
+.c3-sec{padding:88px 0 0}
+.c3-ps{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.c3-ps h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:0}
+.c3-ps .c3-lead{font-size:18px}
+.c3-sec>h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:0}
+.c3-lead{margin:16px 0 0;font-size:19px;line-height:1.6;color:#3A4757;max-width:720px}
+.c3-ed{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px}
+.c3-ed h3{font-size:15.5px;font-weight:700;color:#0E7C6B;margin:0 0 12px}
+.c3-ed p{margin:0 0 16px;font-size:17.5px;line-height:1.7;color:#24313F}
+.c3-ed ul{margin:4px 0 0;padding:0;list-style:none}
+.c3-ed li{padding:12px 0;border-top:1px solid #DDE3E1;font-size:16.5px;line-height:1.5;color:#24313F}
+.c3-ed li b{color:#13233A}
+.c3-diagram{margin:44px 0 0;overflow-x:auto}
+.c3-diagram svg{display:block;width:100%;min-width:900px;height:auto}
+.c3-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:32px;margin:56px 0 0;padding:0;list-style:none;counter-reset:f}
+.c3-flow li{counter-increment:f}
+.c3-flow li::before{content:counter(f,decimal-leading-zero);display:block;font-size:28px;font-weight:700;color:#0E7C6B;letter-spacing:-0.02em;margin-bottom:10px}
+.c3-flow b{display:block;font-size:17px}
+.c3-flow span{display:block;margin-top:4px;font-size:15.5px;line-height:1.5;color:#3A4757}
+.c3-stack{margin:44px 0 0;padding-top:20px;border-top:1px solid #DDE3E1;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 64px}
+.c3-stack p{margin:0;font-size:16px;line-height:1.6;color:#24313F}
+.c3-stack b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:4px}
+.c3-figs{display:flex;flex-direction:column;gap:64px;margin-top:44px}
+.c3-figs figure{margin:0}
+.c3-figs figcaption p{color:#3A4757}
+.c3-figs img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 1px 2px rgba(19,35,58,.06),0 18px 50px rgba(19,35,58,.10)}
+.c3-note{margin:28px 0 0;font-size:14.5px;color:#5B6675}
+.c3-safe{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:40px}
+.c3-safe div{border-top:2px solid #0E7C6B;padding-top:18px}
+.c3-safe h3{font-size:19px;margin:0 0 8px}
+.c3-safe p{margin:0;font-size:16.5px;line-height:1.6;color:#3A4757}
+.c3-cta{margin:104px 0 0;padding:64px 0 80px;border-top:1px solid #DDE3E1}
+.c3-cta h2{font-size:clamp(26px,2.8vw,34px);letter-spacing:-0.02em;margin:0}
+.c3-cta p{margin:12px 0 0;font-size:18px;line-height:1.6;color:#3A4757;max-width:640px}
+.c3-diagram .ln{stroke-dasharray:300;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){.c3-diagram.anim .ln{animation:c3d 1.1s ease-out both}.c3-diagram.anim .nd{animation:c3f .6s ease-out both}}
+@keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+@keyframes c3f{from{opacity:0}to{opacity:1}}
+@media (max-width:980px){.c3-arch{grid-template-columns:1fr}.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.c3-big b{white-space:normal;font-size:clamp(52px,15vw,72px)}.c3-alist{grid-template-columns:1fr}.c3-layers .ly{grid-template-columns:1fr;gap:10px}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+
 a.pf-zoom{display:block;cursor:zoom-in}
 #pf-lb{position:fixed;inset:0;background:rgba(10,24,23,.92);display:none;align-items:center;justify-content:center;padding:24px;z-index:50;cursor:zoom-out}
 #pf-lb.on{display:flex}
 #pf-lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
 #pf-lb button{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;padding:8px}
-@media (max-width:900px){.pf-dec{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:720px){.pf-glance>div{grid-template-columns:1fr;padding:24px}.pf-res li{grid-template-columns:1fr}}
-@media (max-width:600px){.pf-dec{grid-template-columns:1fr}}
-</style></head>
+</style>
+</head>
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
-<main>
-<section style="max-width:1200px;margin:0 auto;padding:80px 32px 24px"><p style="margin:0 0 14px;font-size:15.5px;font-weight:700;color:#0E7C6B">Sales teams · Claude + HubSpot</p><h1 style="margin:0;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(36px, 5vw, 60px);line-height:1.08;letter-spacing:-0.02em;max-width:900px">Sales pipeline assistant</h1><p style="margin:24px 0 0;font-size:20px;line-height:1.55;color:#3D4146;max-width:760px">An AI sales assistant used day to day by a sales team on HubSpot. Reps ask Claude in plain English; an MCP server answers from pipeline data and keeps HubSpot up to date.</p><div style="margin-top:32px;background:#DDF3EC;border-radius:14px;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px"><p style="margin:0;font-size:15.5px;font-weight:700;color:#0E7C6B">Results</p><p style="margin:0;flex:1 1 320px;min-width:0;font-family:Inter, system-ui, sans-serif;font-weight:600;font-size:clamp(18px, 2vw, 22px);line-height:1.35;color:#0F2E2C">Used day to day by a team of 10+ reps, saving each about 3-5 hours a week</p></div><div style="display:flex;flex-wrap:wrap;gap:24px 48px;margin-top:40px;padding-top:28px;border-top:1px solid #DCE6E2"><div style="flex:2 1 420px;min-width:0"><p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#3D4146">Stack</p><p style="margin:0;font-size:16px;max-width:900px">Claude · MCP (Streamable HTTP, stdio) · Python · HubSpot API</p></div></div></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><h2 style="margin:0;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,38px);letter-spacing:-0.02em">At a glance</h2><div class="pf-glance"><div style="background:#F3F6F4;border-radius:14px;padding:26px 28px"><h3 style="margin:0;font-family:Inter, system-ui, sans-serif;font-size:19px;letter-spacing:-0.01em">What it does</h3><ul style="margin:12px 0 0;padding-left:20px;color:#3D4146;font-size:15.5px;line-height:1.6"><li style="margin:7px 0">Six tools for Claude: search deals, look up an account, summarise the pipeline, flag deals that need attention (with the reason), log a call or email, and update a deal.</li><li style="margin:7px 0">Shows any change as a preview first and writes it only after the rep approves. A read-only mode is available for demos.</li><li style="margin:7px 0">Applies the sales team's rules in code: when a deal goes stale at each stage, priority, and a forecast weighted by stage.</li><li style="margin:7px 0">Ships a written sales playbook and a ready-made weekly pipeline review for Claude, and logs every tool call with its time, size and any error.</li></ul></div><div style="background:#F3F6F4;border-radius:14px;padding:26px 28px"><h3 style="margin:0;font-family:Inter, system-ui, sans-serif;font-size:19px;letter-spacing:-0.01em">APIs and systems it connects to</h3><ul style="margin:12px 0 0;padding-left:20px;color:#3D4146;font-size:15.5px;line-height:1.6"><li style="margin:7px 0"><b>HubSpot CRM API (v3):</b> deals, companies, contacts, and calls, emails, meetings and notes on the deal timeline; plus pipelines, properties and owners. Reads run in parallel with caching and rate-limit retries, about 2 seconds per question.</li><li style="margin:7px 0"><b>Model Context Protocol:</b> local (stdio) for Claude Desktop and Claude Code, and Streamable HTTP for a hosted endpoint, with optional bearer-token access.</li><li style="margin:7px 0"><b>SQLite:</b> a built-in sample CRM, so anyone can try it without a HubSpot account.</li></ul></div><div style="background:#F3F6F4;border-radius:14px;padding:26px 28px"><h3 style="margin:0;font-family:Inter, system-ui, sans-serif;font-size:19px;letter-spacing:-0.01em">How I built and tested it</h3><ul style="margin:12px 0 0;padding-left:20px;color:#3D4146;font-size:15.5px;line-height:1.6"><li style="margin:7px 0">Wrote the Python server, the HubSpot data layer and the business rules, using Claude Code as my coding agent.</li><li style="margin:7px 0">Built a fake HubSpot API so the test suite (29 tests, through a real MCP client) checks both backends answer alike, and ran it on every change.</li><li style="margin:7px 0">Tested end to end against a live HubSpot account, then packaged a one-command setup for the Claude desktop app.</li></ul></div></div></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><h2 style="margin:0 0 20px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em">The problem</h2><ul style="margin:0;padding-left:22px;color:#3D4146;max-width:760px"><li style="margin-bottom:8px">Reps spent time digging through the CRM to find which deals needed attention.</li><li style="margin-bottom:8px">Logging calls and next steps was manual and often skipped.</li><li style="margin-bottom:8px">Forecasts drifted from what the deal board showed.</li></ul></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><h2 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em">What I built: how it works</h2><p style="margin:0 0 28px;color:#55595F">A rep asks a question; the answer comes back from live HubSpot data. Nothing in HubSpot changes until the rep approves it.</p><svg aria-label="How the sales assistant works. A rep asks Claude in plain English on web, desktop, mobile or Claude Code. Claude calls the MCP server, which has six tools, a sales playbook and a weekly review prompt. A safety check marks each tool as read-only or data-changing, so changes are previewed and only written after the rep approves. Business rules work out risk, priority and forecasts. The data layer reads HubSpot in parallel, caches and retries when rate-limited. Answers and approved updates go back to the rep. Every tool call is logged." class="lk-diagram" role="img" style="display:block;font-family:Inter, sans-serif" viewbox="0 0 1200 420" width="100%"><defs><marker id="vn-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#0E7C6B"></path></marker></defs><g><rect fill="#DDF3EC" height="146" rx="14" stroke="#DDF3EC" stroke-width="1.5" width="200" x="20" y="30"></rect><text fill="#0E7C6B" font-size="13" font-weight="600" x="40" y="60">Sales rep</text><text fill="#0F2E2C" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700" x="40" y="86">Asks Claude</text><text fill="#3D4146" font-size="15" x="40" y="112">In plain English, on</text><text fill="#3D4146" font-size="15" x="40" y="133">web, desktop, mobile</text><text fill="#3D4146" font-size="15" x="40" y="154">or Claude Code</text></g><g><rect fill="#0F2E2C" height="146" rx="14" stroke="#0F2E2C" stroke-width="1.5" width="200" x="260" y="30"></rect><text fill="#7DD8B8" font-size="13" font-weight="600" x="280" y="60">MCP server</text><text fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700" x="280" y="86">6 tools</text><text fill="#C9DED7" font-size="15" x="280" y="112">Plus a sales playbook</text><text fill="#C9DED7" font-size="15" x="280" y="133">and a weekly review</text><text fill="#C9DED7" font-size="15" x="280" y="154">prompt</text></g><g><rect fill="#FFFFFF" height="146" rx="14" stroke="#DCE6E2" stroke-width="1.5" width="200" x="500" y="30"></rect><text fill="#0E7C6B" font-size="13" font-weight="600" x="520" y="60">Safety check</text><text fill="#0F2E2C" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700" x="520" y="86">Ask first</text><text fill="#3D4146" font-size="15" x="520" y="112">Changes are shown</text><text fill="#3D4146" font-size="15" x="520" y="133">as a preview; written</text><text fill="#3D4146" font-size="15" x="520" y="154">only after approval</text></g><g><rect fill="#FFFFFF" height="146" rx="14" stroke="#DCE6E2" stroke-width="1.5" width="200" x="740" y="30"></rect><text fill="#0E7C6B" font-size="13" font-weight="600" x="760" y="60">Business rules</text><text fill="#0F2E2C" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700" x="760" y="86">Risk and forecast</text><text fill="#3D4146" font-size="15" x="760" y="112">Flags at-risk deals,</text><text fill="#3D4146" font-size="15" x="760" y="133">sets priority, weights</text><text fill="#3D4146" font-size="15" x="760" y="154">the forecast</text></g><g><rect fill="#FFFFFF" height="146" rx="14" stroke="#DCE6E2" stroke-width="1.5" width="200" x="980" y="30"></rect><text fill="#0E7C6B" font-size="13" font-weight="600" x="1000" y="60">Data layer</text><text fill="#0F2E2C" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700" x="1000" y="86">HubSpot</text><text fill="#3D4146" font-size="15" x="1000" y="112">Deals, companies,</text><text fill="#3D4146" font-size="15" x="1000" y="133">contacts, activity;</text><text fill="#3D4146" font-size="15" x="1000" y="154">cached, with retries</text></g><g><path d="M222 103 L256 103" fill="none" marker-end="url(#vn-arrow)" stroke="#0E7C6B" stroke-width="2.5"></path></g><g><path d="M462 103 L496 103" fill="none" marker-end="url(#vn-arrow)" stroke="#0E7C6B" stroke-width="2.5"></path></g><g><path d="M702 103 L736 103" fill="none" marker-end="url(#vn-arrow)" stroke="#0E7C6B" stroke-width="2.5"></path></g><g><path d="M942 103 L976 103" fill="none" marker-end="url(#vn-arrow)" stroke="#0E7C6B" stroke-width="2.5"></path></g><path d="M1080 178 L1080 236 L120 236 L120 182" fill="none" marker-end="url(#vn-arrow)" stroke="#0E7C6B" stroke-width="2.5"></path><rect fill="#F3F6F4" height="28" width="260" x="470" y="222"></rect><text fill="#0E7C6B" font-size="14" font-weight="600" text-anchor="middle" x="600" y="241">Answers and approved updates</text><rect fill="#FFFFFF" height="96" rx="14" stroke="#DCE6E2" stroke-dasharray="6 6" stroke-width="1.5" width="1160" x="20" y="298"></rect><text fill="#0F2E2C" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" x="44" y="336">Logged and swappable</text><text fill="#3D4146" font-size="15" x="44" y="364">Every tool call is logged with its time, size and any error. The data layer is one module, so the same assistant can run on another CRM.</text></svg><div aria-label="Flow: Rep in Claude then MCP server then Business rules then Data layer then HubSpot" class="lk-diagram-alt" role="img" style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch"><div style="flex:1 1 170px;min-width:0;background:#FFFFFF;border:1px solid #DCE6E2;border-radius:14px;padding:18px 18px 20px"><p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#0E7C6B">Step 1</p><p style="margin:0 0 6px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px;line-height:1.25">Rep in Claude</p><p style="margin:0;font-size:14px;line-height:1.5;color:#3D4146">Web, desktop, mobile or Code</p></div><div aria-hidden="true" style="flex:0 0 auto;display:flex;align-items:center;color:#8A8E94;font-size:22px">→</div><div style="flex:1 1 170px;min-width:0;background:#FFFFFF;border:1px solid #DCE6E2;border-radius:14px;padding:18px 18px 20px"><p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#0E7C6B">Step 2</p><p style="margin:0 0 6px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px;line-height:1.25">MCP server</p><p style="margin:0;font-size:14px;line-height:1.5;color:#3D4146">6 tools, a playbook and a weekly review prompt</p></div><div aria-hidden="true" style="flex:0 0 auto;display:flex;align-items:center;color:#8A8E94;font-size:22px">→</div><div style="flex:1 1 170px;min-width:0;background:#FFFFFF;border:1px solid #DCE6E2;border-radius:14px;padding:18px 18px 20px"><p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#0E7C6B">Step 3</p><p style="margin:0 0 6px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px;line-height:1.25">Business rules</p><p style="margin:0;font-size:14px;line-height:1.5;color:#3D4146">Risk, priority and forecast logic</p></div><div aria-hidden="true" style="flex:0 0 auto;display:flex;align-items:center;color:#8A8E94;font-size:22px">→</div><div style="flex:1 1 170px;min-width:0;background:#FFFFFF;border:1px solid #DCE6E2;border-radius:14px;padding:18px 18px 20px"><p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#0E7C6B">Step 4</p><p style="margin:0 0 6px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px;line-height:1.25">Data layer</p><p style="margin:0;font-size:14px;line-height:1.5;color:#3D4146">Parallel reads, cache, rate-limit retries</p></div><div aria-hidden="true" style="flex:0 0 auto;display:flex;align-items:center;color:#8A8E94;font-size:22px">→</div><div style="flex:1 1 170px;min-width:0;background:#FFFFFF;border:1px solid #DCE6E2;border-radius:14px;padding:18px 18px 20px"><p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#0E7C6B">Step 5</p><p style="margin:0 0 6px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px;line-height:1.25">HubSpot</p><p style="margin:0;font-size:14px;line-height:1.5;color:#3D4146">Deals, companies, contacts, activity</p></div></div><div style="display:flex;flex-wrap:wrap;gap:36px;margin-top:48px"><figure style="flex:1 1 100%;min-width:0;max-width:960px;margin:0;width:100%"><a aria-label="Open full size: In a chat window, a rep asks which deals need attention this week. The assistant lists four flagged deals with value, owner and the reason each is flagged, and suggests where to start." class="pf-zoom" href="../images/work/sales-assistant-at-risk.jpg"><img alt="In a chat window, a rep asks which deals need attention this week. The assistant lists four flagged deals with value, owner and the reason each is flagged, and suggests where to start." loading="lazy" src="../images/work/sales-assistant-at-risk.jpg" style="width:100%;height:auto;display:block;border-radius:14px"/></a><figcaption style="margin-top:10px;font-size:15px;color:#55595F">Asking which deals need attention. Each flag comes with the reason.</figcaption></figure><figure style="flex:1 1 100%;min-width:0;max-width:960px;margin:0;width:100%"><a aria-label="Open full size: A rep asks to move the Acme deal's close date and log a call. The assistant shows the old and new values, then asks permission to change the record in HubSpot, with Deny and Allow once buttons." class="pf-zoom" href="../images/work/sales-assistant-approve.jpg"><img alt="A rep asks to move the Acme deal's close date and log a call. The assistant shows the old and new values, then asks permission to change the record in HubSpot, with Deny and Allow once buttons." loading="lazy" src="../images/work/sales-assistant-approve.jpg" style="width:100%;height:auto;display:block;border-radius:14px"/></a><figcaption style="margin-top:10px;font-size:15px;color:#55595F">Updating a deal. The change is previewed and only written after the rep approves.</figcaption></figure></div><p style="margin:14px 0 0;font-size:14px;color:#55595F">Screenshots use sample data from the open-source version, not client data.</p></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><h2 style="margin:0 0 28px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em">Key design decisions</h2><div class="pf-dec" style="display:flex;flex-wrap:wrap;gap:48px 32px"><div style="flex:1 1 260px;min-width:0;border-top:2px solid #0F2E2C;padding-top:20px"><h3 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-size:20px;line-height:1.3">Asks before changing anything</h3><p style="margin:0;color:#3D4146;font-size:16px">Every tool is marked as read-only or data-changing, so Claude asks the rep before it changes anything in HubSpot.</p></div><div style="flex:1 1 260px;min-width:0;border-top:2px solid #0F2E2C;padding-top:20px"><h3 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-size:20px;line-height:1.3">Preview, then approve</h3><p style="margin:0;color:#3D4146;font-size:16px">Deal updates are shown to the rep and only written after they approve.</p></div><div style="flex:1 1 260px;min-width:0;border-top:2px solid #0F2E2C;padding-top:20px"><h3 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-size:20px;line-height:1.3">One module per CRM</h3><p style="margin:0;color:#3D4146;font-size:16px">The data layer is swappable: the same assistant can run on another CRM.</p></div><div style="flex:1 1 260px;min-width:0;border-top:2px solid #0F2E2C;padding-top:20px"><h3 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-size:20px;line-height:1.3">Everything logged</h3><p style="margin:0;color:#3D4146;font-size:16px">Latency, size and errors are recorded for every tool call.</p></div></div></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><div style="background:#0F2E2C;color:#F2F1EC;border-radius:14px;padding:clamp(32px, 5vw, 56px)"><h2 style="margin:0 0 20px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em">Results</h2><ul class="pf-res" style="margin:0;padding-left:22px;font-size:18px;color:#E4E4E0"><li class="plain" style="margin-bottom:10px">Used day to day by a team of <b>10+ reps</b>, saving each about <b>3-5 hours</b> a week</li><li class="plain" style="margin-bottom:10px">At-risk deals flagged weekly, and calls that used to go unlogged are now logged</li><li class="plain" style="margin-bottom:10px">Account lookups cut from <b>11 s</b> to <b>2 s</b></li><li class="plain" style="margin-bottom:10px">Weighted forecasts match the HubSpot deal board exactly</li></ul><div style="margin-top:28px;background:#E8F6F1;border:1px solid #CFE7DE;border-radius:14px;padding:24px 28px"><p style="margin:0;font-weight:600;color:#0F2E2C">Open-source version</p><p style="margin:8px 0 0;color:#3D4146;line-height:1.6;max-width:68ch">An open-source version of the assistant runs on sample data or your own HubSpot account. See the code and a 2-minute demo script on GitHub.</p><a href="https://github.com/amanpreet-9120/crm-mcp-server" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:600;color:#0E7C6B;text-decoration:none" target="_blank">See the code on GitHub<span class="lk-arrow">→</span></a></div></div></section>
-</main>
+<main><div class="c3">
+<section class="c3-hero"><p class="c3-tag">Sales pipeline assistant · Claude and HubSpot</p><h1>A sales assistant inside Claude that keeps HubSpot up to date</h1><p class="c3-sub">Reps ask Claude about their pipeline in plain English. An MCP server answers from live HubSpot data and changes nothing until the rep approves.</p>
+<p class="c3-client"><b>Used by:</b> A sales team of 10+ reps on HubSpot</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/crm-mcp-server">View the open-source version</a></p></section>
+<section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
+<div class="c3-imp"><div class="c3-big"><b>3-5 hours</b><span>Saved per rep each week, across a team of 10+</span></div>
+<ul class="c3-stats"><li><b>11 s → 2 s</b><span>To look up an account</span></li><li><b>Weekly</b><span>At-risk deals flagged, with the reason</span></li><li><b>Exact</b><span>Weighted forecasts match the HubSpot deal board</span></li></ul></div>
+</section>
+<section class="c3-sec"><h2>Inside the system</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/sales-assistant-at-risk.jpg" aria-label="Open full size: Deals that need attention"><img src="../images/work/sales-assistant-at-risk.jpg" alt="A rep asks which deals need attention this week. The assistant lists four flagged deals with value, owner and the reason each was flagged." loading="lazy"></a><figcaption><h3>Deals that need attention</h3><p>Each flagged deal comes with the reason, so reps know what to do next.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/sales-assistant-approve.jpg" aria-label="Open full size: Updating a deal"><img src="../images/work/sales-assistant-approve.jpg" alt="A rep asks to move a deal's close date and log a call. The assistant shows the old and new values, then asks permission before changing anything." loading="lazy"></a><figcaption><h3>Updating a deal</h3><p>The change is previewed and only written to HubSpot after the rep approves.</p></figcaption></figure></div><p class="c3-note">Screens use sample data from the open-source version, not client data. Click any screen to see it full size.</p></section>
+<section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Reps spent time digging through the CRM to find which deals needed attention, and logging calls and next steps was manual and often skipped.</p><p class="c3-lead">Forecasts drifted from what the deal board showed.</p></div>
+<div><h2>Solution</h2><p class="c3-lead">An assistant reps use inside Claude. Six tools search deals, look up accounts, summarise the pipeline, flag deals at risk, log calls and emails, and update deals, with the sales team's rules applied in code.</p></div></section>
+<section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I wrote the Python MCP server, the HubSpot data layer and the business rules, using Claude Code as my coding agent, with a 29-test suite run on every change.</p>
+<div class="c3-diagram"><svg viewBox="0 0 1200 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A sales assistant inside Claude that keeps HubSpot up to date" font-family="Inter,system-ui,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
+<g class="nd" style="animation-delay:0.0s"><rect x="40" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="58" y="70" font-size="13" font-weight="700" fill="#0E7C6B">01</text>
+<text x="58" y="96" font-size="16" font-weight="700" fill="#13233A">Rep in Claude</text>
+<text x="58" y="120" font-size="13.5" fill="#5B6675">Web, desktop, mobile or</text>
+<text x="58" y="138" font-size="13.5" fill="#5B6675">Claude Code</text>
+</g>
+<path class="ln" style="animation-delay:0.1s" d="M239 104.0 L267 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<g class="nd" style="animation-delay:0.15s"><rect x="271" y="40" width="195" height="128" rx="12" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="289" y="70" font-size="13" font-weight="700" fill="#7FD1BF">02</text>
+<text x="289" y="96" font-size="16" font-weight="700" fill="#FFFFFF">MCP server</text>
+<text x="289" y="120" font-size="13.5" fill="#C7D3DD">Six tools, a sales</text>
+<text x="289" y="138" font-size="13.5" fill="#C7D3DD">playbook and a weekly</text>
+<text x="289" y="156" font-size="13.5" fill="#C7D3DD">review</text>
+</g>
+<path class="ln" style="animation-delay:0.25s" d="M470 104.0 L498 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<g class="nd" style="animation-delay:0.3s"><rect x="502" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="520" y="70" font-size="13" font-weight="700" fill="#0E7C6B">03</text>
+<text x="520" y="96" font-size="16" font-weight="700" fill="#13233A">Business rules</text>
+<text x="520" y="120" font-size="13.5" fill="#5B6675">Risk, priority and</text>
+<text x="520" y="138" font-size="13.5" fill="#5B6675">forecast logic in code</text>
+</g>
+<path class="ln" style="animation-delay:0.4s" d="M702 104.0 L730 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<g class="nd" style="animation-delay:0.44999999999999996s"><rect x="734" y="40" width="195" height="128" rx="12" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
+<text x="752" y="70" font-size="13" font-weight="700" fill="#0E7C6B">04</text>
+<text x="752" y="96" font-size="16" font-weight="700" fill="#13233A">Rep approves</text>
+<text x="752" y="120" font-size="13.5" fill="#5B6675">Every change previewed</text>
+<text x="752" y="138" font-size="13.5" fill="#5B6675">before it is written</text>
+</g>
+<path class="ln" style="animation-delay:0.5499999999999999s" d="M933 104.0 L961 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<g class="nd" style="animation-delay:0.6s"><rect x="965" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="983" y="70" font-size="13" font-weight="700" fill="#0E7C6B">05</text>
+<text x="983" y="96" font-size="16" font-weight="700" fill="#13233A">HubSpot</text>
+<text x="983" y="120" font-size="13.5" fill="#5B6675">Deals, companies,</text>
+<text x="983" y="138" font-size="13.5" fill="#5B6675">contacts and activity</text>
+</g>
+</svg></div>
+
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations</p><ul><li>HubSpot CRM API (v3)</li></ul></div><div class="ly hl"><p class="ln2">AI</p><ul><li>Claude (desktop, web, mobile, Claude Code)</li></ul></div><div class="ly"><p class="ln2">Protocol</p><ul><li>MCP over stdio</li><li>Streamable HTTP</li><li>Bearer-token access</li></ul></div><div class="ly"><p class="ln2">Code and data</p><ul><li>Python</li><li>SQLite sample CRM</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Engineering controls</p><ul><li>Tools marked read-only or data-changing</li><li>Preview, then approve, for every update</li><li>Caching and rate-limit retries</li><li>Every tool call logged with time, size and errors</li><li>29 tests through a real MCP client</li></ul></div></div></div></section>
+<section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>Asks before changing anything</h3><p>Claude asks the rep before it changes anything in HubSpot.</p></div><div><h3>Preview, then approve</h3><p>Deal updates are shown first and only written after the rep approves.</p></div><div><h3>Read-only mode</h3><p>A read-only mode lets anyone try it safely, for example in demos.</p></div></div></section>
+<section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
+</div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
-<div aria-label="Full-size screenshot" aria-modal="true" id="pf-lb" role="dialog"><button type="button">Close</button><img alt=""/></div><script>
+
+
+
+
+
+<div id="pf-lb" role="dialog" aria-modal="true" aria-label="Full-size screenshot"><button type="button">Close</button><img alt=""></div><script>
 (function(){var lb=document.getElementById('pf-lb'),im=lb.querySelector('img'),last;
 function close(){lb.classList.remove('on');im.removeAttribute('src');if(last)last.focus();}
 document.querySelectorAll('a.pf-zoom').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();last=a;im.src=a.href;im.alt=a.querySelector('img').alt;lb.classList.add('on');lb.querySelector('button').focus();});});
 lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close();});})();
-</script></body>
+</script><script id="c3js">
+(function(){var d=document.querySelector('.c3-diagram');if(!d||!('IntersectionObserver' in window))return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){d.classList.add('anim');o.disconnect();}});},{threshold:.25});o.observe(d);})();
+</script>
+</body>
 </html>

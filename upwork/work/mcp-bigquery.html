@@ -60,44 +60,212 @@ a:hover .lk-arrow{transform:translateX(4px)}
 .pf-foot{max-width:1200px;margin:0 auto;padding:56px 32px 48px;color:#55595F;font-size:14px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 .pf-foot a{color:#0E7C6B;font-weight:600}
 </style>
-<style id="pf-polish">
-.pf-glance{display:flex;flex-direction:column;gap:14px;margin-top:24px}
-.pf-glance>div{display:grid;grid-template-columns:240px 1fr;gap:8px 32px;background:#F3F6F4;border-radius:14px;padding:28px 32px}
-.pf-glance h3{font-size:20px!important;line-height:1.3}
-.pf-glance ul{margin:0!important;font-size:17px!important;line-height:1.65!important}
-.pf-glance li+li{margin-top:6px}
-.pf-dec{display:grid!important;grid-template-columns:repeat(3,1fr);gap:40px 32px!important}
-.pf-dec>div p{font-size:17px!important;line-height:1.6}
-.pf-res{list-style:none;padding:0!important;margin:0!important}
-.pf-res li{display:grid;grid-template-columns:190px 1fr;gap:4px 24px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(255,255,255,.14);font-size:18px}
-.pf-res li:first-child{border-top:0;padding-top:0}
-.pf-res li.plain{grid-template-columns:1fr}
-.pf-res b{color:#fff;font-size:22px;font-weight:700;letter-spacing:-0.01em}
-.pf-res li.plain b{font-size:inherit}
+
+
+
+
+
+<style id="c3css">
+body{background:#F8F8F5}
+.c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
+.c3 h1,.c3 h2,.c3 h3{color:#13233A}
+.c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-hero{padding:96px 0 56px}
+.c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
+.c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
+.c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
+.c3-client b{color:#13233A;font-weight:600}
+.c3-impact{padding:40px 0 56px;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
+.c3-kicker{margin:0 0 28px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
+.c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
+.c3-big b small{font-size:.34em;letter-spacing:-0.01em;margin-left:8px}
+.c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
+.c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
+.c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
+.c3-four li:nth-child(n+3){border-top:1px solid #DDE3E1}
+.c3-four b{display:block;font-size:clamp(32px,3.4vw,44px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
+.c3-four span{display:block;margin-top:10px;font-size:15.5px;color:#3A4757}
+.c3-sec>p.c3-k{margin:0 0 10px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-agents{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:36px 0 0;padding:0;list-style:none}
+.c3-agents li{padding:14px 0;border-top:1px solid #DDE3E1;font-size:16.5px;color:#24313F}
+.c3-agents b{color:#0E7C6B;margin-right:10px;font-variant-numeric:tabular-nums}
+.c3-figs figure{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:center}
+.c3-figs figure:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.c3-figs figure:nth-child(even) a{order:2}
+.c3-figs figcaption h3{font-size:22px;margin:0 0 10px}
+.c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
+.c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
+.c3-cta a:hover{background:#0B6457}
+.c3-bars ul{list-style:none;margin:0;padding:0}
+.c3-bh{display:flex;justify-content:space-between;gap:16px;margin:0 0 6px;font-size:14px;color:#5B6675}
+.c3-bh .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px -1px 14px}
+.c3-bars i.b{background:#DDE3E1}.c3-bars i.a{background:#0E7C6B}
+.c3-bars li{display:grid;grid-template-columns:150px 1fr 112px 96px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-bars li:first-child{border-top:0}
+.c3-bars .t{font-size:16px;font-weight:600;color:#13233A}
+.c3-bars .tr{position:relative;height:14px}
+.c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
+.c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
+.c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
+.c3-more{margin:40px 0 0;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
+.c3-more summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;font-weight:700;color:#13233A;display:flex;justify-content:space-between;align-items:center}
+.c3-more summary::-webkit-details-marker{display:none}
+.c3-more summary::after{content:"+";font-size:26px;font-weight:400;color:#0E7C6B;line-height:1}
+.c3-more[open] summary::after{content:"−"}
+.c3-more summary:focus-visible{outline:2px solid #0E7C6B;outline-offset:4px}
+.c3-alist{list-style:none;margin:0;padding:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.c3-alist li{padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-alist b{display:block;font-size:16.5px;color:#13233A}
+.c3-alist span{display:block;margin-top:3px;font-size:15.5px;line-height:1.55;color:#3A4757}
+.c3-tech{margin:48px 0 0}
+.c3-tech h3{font-size:18px;margin:0 0 18px}
+.c3-tech p{margin:0;font-size:15.5px;line-height:1.6;color:#24313F}
+.c3-tech b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:6px}
+.c3-arch{display:grid;grid-template-columns:1fr 260px;gap:12px}
+.c3-layers{display:flex;flex-direction:column;gap:12px}
+.c3-layers .ly{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:20px;background:#FFFFFF;border:1px solid #DDE3E1;border-radius:12px;padding:18px 22px}
+.c3-layers .ly.hl{background:#E6F2EF;border-color:#BFDCD4}
+.c3-arch .ln2{margin:0;font-size:15.5px;font-weight:700;color:#13233A}
+.c3-arch ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.c3-arch li{font-size:14.5px;padding:6px 12px;border-radius:999px;background:#F3F6F4;color:#24313F;border:1px solid #E1E7E5}
+.c3-layers .ly.hl li{background:#FFFFFF}
+.c3-ctrl{background:#FFF8EC;border:1px solid #EBCB8B;border-radius:12px;padding:22px}
+.c3-ctrl .ln2{color:#13233A;margin-bottom:14px}
+.c3-ctrl ul{flex-direction:column;gap:10px}
+.c3-ctrl li{background:transparent;border:0;border-left:2px solid #D9A441;border-radius:0;padding:2px 0 2px 12px;color:#24313F;font-size:14.5px;line-height:1.45}
+.c3-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.c3-stats li{padding:8px 28px;border-left:1px solid #DDE3E1}
+.c3-stats b{display:block;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-0.02em;color:#13233A}
+.c3-stats span{display:block;margin-top:10px;font-size:15.5px;line-height:1.45;color:#3A4757}
+.c3-links{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.c3-link{display:inline-block;padding:10px 18px;border-radius:999px;border:1.5px solid #0E7C6B;color:#0E7C6B;font-weight:600;text-decoration:none;font-size:15.5px}
+.c3-link:hover{background:#E6F2EF}
+.c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
+.c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
+.c3-strip li:first-child{padding-left:0;border-left:0}
+.c3-strip b{display:block;font-size:clamp(34px,3.6vw,48px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
+.c3-strip li:first-child b{color:#0E7C6B}
+.c3-strip span{display:block;margin-top:12px;font-size:15.5px;line-height:1.45;color:#3A4757}
+.c3-foot{margin:28px 0 0;font-size:14.5px;line-height:1.55;color:#5B6675;max-width:900px}
+.c3-sec{padding:88px 0 0}
+.c3-ps{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.c3-ps h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:0}
+.c3-ps .c3-lead{font-size:18px}
+.c3-sec>h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:0}
+.c3-lead{margin:16px 0 0;font-size:19px;line-height:1.6;color:#3A4757;max-width:720px}
+.c3-ed{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px}
+.c3-ed h3{font-size:15.5px;font-weight:700;color:#0E7C6B;margin:0 0 12px}
+.c3-ed p{margin:0 0 16px;font-size:17.5px;line-height:1.7;color:#24313F}
+.c3-ed ul{margin:4px 0 0;padding:0;list-style:none}
+.c3-ed li{padding:12px 0;border-top:1px solid #DDE3E1;font-size:16.5px;line-height:1.5;color:#24313F}
+.c3-ed li b{color:#13233A}
+.c3-diagram{margin:44px 0 0;overflow-x:auto}
+.c3-diagram svg{display:block;width:100%;min-width:900px;height:auto}
+.c3-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:32px;margin:56px 0 0;padding:0;list-style:none;counter-reset:f}
+.c3-flow li{counter-increment:f}
+.c3-flow li::before{content:counter(f,decimal-leading-zero);display:block;font-size:28px;font-weight:700;color:#0E7C6B;letter-spacing:-0.02em;margin-bottom:10px}
+.c3-flow b{display:block;font-size:17px}
+.c3-flow span{display:block;margin-top:4px;font-size:15.5px;line-height:1.5;color:#3A4757}
+.c3-stack{margin:44px 0 0;padding-top:20px;border-top:1px solid #DDE3E1;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 64px}
+.c3-stack p{margin:0;font-size:16px;line-height:1.6;color:#24313F}
+.c3-stack b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:4px}
+.c3-figs{display:flex;flex-direction:column;gap:64px;margin-top:44px}
+.c3-figs figure{margin:0}
+.c3-figs figcaption p{color:#3A4757}
+.c3-figs img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 1px 2px rgba(19,35,58,.06),0 18px 50px rgba(19,35,58,.10)}
+.c3-note{margin:28px 0 0;font-size:14.5px;color:#5B6675}
+.c3-safe{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:40px}
+.c3-safe div{border-top:2px solid #0E7C6B;padding-top:18px}
+.c3-safe h3{font-size:19px;margin:0 0 8px}
+.c3-safe p{margin:0;font-size:16.5px;line-height:1.6;color:#3A4757}
+.c3-cta{margin:104px 0 0;padding:64px 0 80px;border-top:1px solid #DDE3E1}
+.c3-cta h2{font-size:clamp(26px,2.8vw,34px);letter-spacing:-0.02em;margin:0}
+.c3-cta p{margin:12px 0 0;font-size:18px;line-height:1.6;color:#3A4757;max-width:640px}
+.c3-diagram .ln{stroke-dasharray:300;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){.c3-diagram.anim .ln{animation:c3d 1.1s ease-out both}.c3-diagram.anim .nd{animation:c3f .6s ease-out both}}
+@keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+@keyframes c3f{from{opacity:0}to{opacity:1}}
+@media (max-width:980px){.c3-arch{grid-template-columns:1fr}.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.c3-big b{white-space:normal;font-size:clamp(52px,15vw,72px)}.c3-alist{grid-template-columns:1fr}.c3-layers .ly{grid-template-columns:1fr;gap:10px}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+
 a.pf-zoom{display:block;cursor:zoom-in}
 #pf-lb{position:fixed;inset:0;background:rgba(10,24,23,.92);display:none;align-items:center;justify-content:center;padding:24px;z-index:50;cursor:zoom-out}
 #pf-lb.on{display:flex}
 #pf-lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
 #pf-lb button{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;padding:8px}
-@media (max-width:900px){.pf-dec{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:720px){.pf-glance>div{grid-template-columns:1fr;padding:24px}.pf-res li{grid-template-columns:1fr}}
-@media (max-width:600px){.pf-dec{grid-template-columns:1fr}}
-</style></head>
+</style>
+</head>
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
-<main>
-<section style="max-width:1200px;margin:0 auto;padding:80px 32px 24px"><p style="margin:0 0 14px;font-size:15.5px;font-weight:700;color:#0E7C6B">Analytics SaaS · Model Context Protocol</p><h1 style="margin:0;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(36px, 5vw, 60px);line-height:1.08;letter-spacing:-0.02em;max-width:900px">BigQuery analytics inside Claude</h1><p style="margin:24px 0 0;font-size:20px;line-height:1.55;color:#3D4146;max-width:760px">Users of a business analytics platform ask Claude about their company data. An MCP connector hands each question to the platform's own AI engine, which plans, checks and writes the SQL for that specific user.</p><div style="margin-top:32px;background:#DDF3EC;border-radius:14px;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px"><p style="margin:0;font-size:15.5px;font-weight:700;color:#0E7C6B">Results</p><p style="margin:0;flex:1 1 320px;min-width:0;font-family:Inter, system-ui, sans-serif;font-weight:600;font-size:clamp(18px, 2vw, 22px);line-height:1.35;color:#0F2E2C">Live for customers: answers that took a day or more through an analyst now arrive in seconds</p></div><div style="display:flex;flex-wrap:wrap;gap:24px 48px;margin-top:40px;padding-top:28px;border-top:1px solid #DCE6E2"><div style="flex:2 1 420px;min-width:0"><p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#3D4146">Stack</p><p style="margin:0;font-size:16px;max-width:900px">MCP · LangGraph · Cloud Run · BigQuery · FastAPI · Postgres · Qdrant · GPT · Vertex AI Gemini · LangSmith</p></div></div></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><h2 style="margin:0;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,38px);letter-spacing:-0.02em">At a glance</h2><div class="pf-glance"><div style="background:#F3F6F4;border-radius:14px;padding:26px 28px"><h3 style="margin:0;font-family:Inter, system-ui, sans-serif;font-size:19px;letter-spacing:-0.01em">What it does</h3><ul style="margin:12px 0 0;padding-left:20px;color:#3D4146;font-size:15.5px;line-height:1.6"><li style="margin:7px 0">Lets platform users ask Claude questions about their own company data and get answers in seconds.</li><li style="margin:7px 0">Works out the question, plans the query, checks the plan, then writes the SQL.</li><li style="margin:7px 0">Each person sees only the data they're allowed to see, and customer figures are masked before any model writes.</li><li style="margin:7px 0">Stops any query over the cost limit and suggests cheaper options.</li></ul></div><div style="background:#F3F6F4;border-radius:14px;padding:26px 28px"><h3 style="margin:0;font-family:Inter, system-ui, sans-serif;font-size:19px;letter-spacing:-0.01em">APIs and systems it connects to</h3><ul style="margin:12px 0 0;padding-left:20px;color:#3D4146;font-size:15.5px;line-height:1.6"><li style="margin:7px 0"><b>Claude over MCP:</b> a short list of safe actions for Claude Desktop and Claude Code.</li><li style="margin:7px 0"><b>Google BigQuery:</b> the data warehouse, with cost limits on every query.</li><li style="margin:7px 0"><b>LangGraph on Cloud Run, with FastAPI:</b> the planning engine, using OpenAI GPT and Vertex AI Gemini (a separate route for sensitive answers).</li><li style="margin:7px 0"><b>Postgres and Qdrant:</b> platform data and search; <b>LangSmith:</b> tracing of every step.</li></ul></div><div style="background:#F3F6F4;border-radius:14px;padding:26px 28px"><h3 style="margin:0;font-family:Inter, system-ui, sans-serif;font-size:19px;letter-spacing:-0.01em">How I built and tested it</h3><ul style="margin:12px 0 0;padding-left:20px;color:#3D4146;font-size:15.5px;line-height:1.6"><li style="margin:7px 0">Built the MCP server, the query-planning engine and the per-user access layer.</li><li style="margin:7px 0">Three safe trial modes: dry runs with a stand-in model, plan-only runs that check the SQL without running it, and runs where a person approves each query.</li><li style="margin:7px 0">Every step is traced, so any answer can be followed back to the query that produced it.</li></ul></div></div></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><h2 style="margin:0 0 20px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em">The problem</h2><ul style="margin:0;padding-left:22px;color:#3D4146;max-width:760px"><li style="margin-bottom:8px">Claude needed a safe way to reach the platform's features and data.</li><li style="margin-bottom:8px">Customer figures are sensitive, and access differs per user.</li><li style="margin-bottom:8px">Some actions need a person's approval, which Claude can't ask for on the platform's behalf.</li><li style="margin-bottom:8px">Warehouse queries cost money, and the AI can misread a question.</li></ul></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><h2 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em">What I built: how it works</h2><p style="margin:0 0 28px;color:#55595F">A user asks a question in Claude and gets an answer from live company data in seconds. Access and cost are checked before anything runs.</p><svg aria-label="How it works. A user asks Claude a question about their company data. Claude passes it through an MCP connector, which offers only a short list of safe actions. The platform's AI engine works out the question, plans the query, checks the plan and writes it. A safety check confirms who is asking, so each person sees only their own data, and stops any query over the cost limit. BigQuery runs the approved query. The answer comes back to the user. Customer figures are masked before any model writes, sensitive questions use a separate route, and every step is traced." class="lk-diagram" role="img" style="display:block;font-family:Inter, sans-serif" viewbox="0 0 1200 420" width="100%"><defs><marker id="vn-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#0E7C6B"></path></marker></defs><g><rect fill="#DDF3EC" height="146" rx="14" stroke="#DDF3EC" stroke-width="1.5" width="200" x="20" y="30"></rect><text fill="#0E7C6B" font-size="13" font-weight="600" x="40" y="60">Platform user</text><text fill="#0F2E2C" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700" x="40" y="86">Asks Claude</text><text fill="#3D4146" font-size="15" x="40" y="112">A question about</text><text fill="#3D4146" font-size="15" x="40" y="133">their own company</text><text fill="#3D4146" font-size="15" x="40" y="154">data, in plain English</text></g><g><rect fill="#FFFFFF" height="146" rx="14" stroke="#DCE6E2" stroke-width="1.5" width="200" x="260" y="30"></rect><text fill="#0E7C6B" font-size="13" font-weight="600" x="280" y="60">MCP connector</text><text fill="#0F2E2C" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700" x="280" y="86">Safe actions</text><text fill="#3D4146" font-size="15" x="280" y="112">Claude gets a short</text><text fill="#3D4146" font-size="15" x="280" y="133">list of approved</text><text fill="#3D4146" font-size="15" x="280" y="154">actions, nothing more</text></g><g><rect fill="#0F2E2C" height="146" rx="14" stroke="#0F2E2C" stroke-width="1.5" width="200" x="500" y="30"></rect><text fill="#7DD8B8" font-size="13" font-weight="600" x="520" y="60">AI engine</text><text fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700" x="520" y="86">Plans the query</text><text fill="#C9DED7" font-size="15" x="520" y="112">Works out the ask,</text><text fill="#C9DED7" font-size="15" x="520" y="133">plans, checks the</text><text fill="#C9DED7" font-size="15" x="520" y="154">plan, writes the SQL</text></g><g><rect fill="#FFFFFF" height="146" rx="14" stroke="#DCE6E2" stroke-width="1.5" width="200" x="740" y="30"></rect><text fill="#0E7C6B" font-size="13" font-weight="600" x="760" y="60">Safety check</text><text fill="#0F2E2C" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700" x="760" y="86">Access and cost</text><text fill="#3D4146" font-size="15" x="760" y="112">Each person sees only</text><text fill="#3D4146" font-size="15" x="760" y="133">their data; costly</text><text fill="#3D4146" font-size="15" x="760" y="154">queries are stopped</text></g><g><rect fill="#FFFFFF" height="146" rx="14" stroke="#DCE6E2" stroke-width="1.5" width="200" x="980" y="30"></rect><text fill="#0E7C6B" font-size="13" font-weight="600" x="1000" y="60">Data warehouse</text><text fill="#0F2E2C" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700" x="1000" y="86">BigQuery</text><text fill="#3D4146" font-size="15" x="1000" y="112">Runs only the</text><text fill="#3D4146" font-size="15" x="1000" y="133">approved query,</text><text fill="#3D4146" font-size="15" x="1000" y="154">within cost limits</text></g><g><path d="M222 103 L256 103" fill="none" marker-end="url(#vn-arrow)" stroke="#0E7C6B" stroke-width="2.5"></path></g><g><path d="M462 103 L496 103" fill="none" marker-end="url(#vn-arrow)" stroke="#0E7C6B" stroke-width="2.5"></path></g><g><path d="M702 103 L736 103" fill="none" marker-end="url(#vn-arrow)" stroke="#0E7C6B" stroke-width="2.5"></path></g><g><path d="M942 103 L976 103" fill="none" marker-end="url(#vn-arrow)" stroke="#0E7C6B" stroke-width="2.5"></path></g><path d="M1080 178 L1080 236 L120 236 L120 182" fill="none" marker-end="url(#vn-arrow)" stroke="#0E7C6B" stroke-width="2.5"></path><rect fill="#F3F6F4" height="28" width="240" x="480" y="222"></rect><text fill="#0E7C6B" font-size="14" font-weight="600" text-anchor="middle" x="600" y="241">Answer in seconds</text><rect fill="#FFFFFF" height="96" rx="14" stroke="#DCE6E2" stroke-dasharray="6 6" stroke-width="1.5" width="1160" x="20" y="298"></rect><text fill="#0F2E2C" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" x="44" y="336">Sensitive data stays protected</text><text fill="#3D4146" font-size="15" x="44" y="364">Customer figures are masked before any model writes, sensitive questions run on a separate route, and every step is traced.</text></svg><div aria-label="Flow: Claude then MCP server then AI engine then Data API then BigQuery" class="lk-diagram-alt" role="img" style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch"><div style="flex:1 1 170px;min-width:0;background:#FFFFFF;border:1px solid #DCE6E2;border-radius:14px;padding:18px 18px 20px"><p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#0E7C6B">Step 1</p><p style="margin:0 0 6px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px;line-height:1.25">Claude</p><p style="margin:0;font-size:14px;line-height:1.5;color:#3D4146">Desktop or Code</p></div><div aria-hidden="true" style="flex:0 0 auto;display:flex;align-items:center;color:#8A8E94;font-size:22px">→</div><div style="flex:1 1 170px;min-width:0;background:#FFFFFF;border:1px solid #DCE6E2;border-radius:14px;padding:18px 18px 20px"><p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#0E7C6B">Step 2</p><p style="margin:0 0 6px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px;line-height:1.25">MCP server</p><p style="margin:0;font-size:14px;line-height:1.5;color:#3D4146">Gives Claude a short list of safe actions</p></div><div aria-hidden="true" style="flex:0 0 auto;display:flex;align-items:center;color:#8A8E94;font-size:22px">→</div><div style="flex:1 1 170px;min-width:0;background:#FFFFFF;border:1px solid #DCE6E2;border-radius:14px;padding:18px 18px 20px"><p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#0E7C6B">Step 3</p><p style="margin:0 0 6px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px;line-height:1.25">AI engine</p><p style="margin:0;font-size:14px;line-height:1.5;color:#3D4146">Works out the question, plans the query, checks the plan, then writes it</p></div><div aria-hidden="true" style="flex:0 0 auto;display:flex;align-items:center;color:#8A8E94;font-size:22px">→</div><div style="flex:1 1 170px;min-width:0;background:#FFFFFF;border:1px solid #DCE6E2;border-radius:14px;padding:18px 18px 20px"><p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#0E7C6B">Step 4</p><p style="margin:0 0 6px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px;line-height:1.25">Data API</p><p style="margin:0;font-size:14px;line-height:1.5;color:#3D4146">Knows who is asking, so each person sees only their own data</p></div><div aria-hidden="true" style="flex:0 0 auto;display:flex;align-items:center;color:#8A8E94;font-size:22px">→</div><div style="flex:1 1 170px;min-width:0;background:#FFFFFF;border:1px solid #DCE6E2;border-radius:14px;padding:18px 18px 20px"><p style="margin:0 0 6px;font-size:13px;font-weight:600;color:#0E7C6B">Step 5</p><p style="margin:0 0 6px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:18px;line-height:1.25">BigQuery</p><p style="margin:0;font-size:14px;line-height:1.5;color:#3D4146">Query runs within cost limits</p></div></div><div style="display:flex;flex-wrap:wrap;gap:36px;margin-top:48px"><figure style="flex:1 1 100%;min-width:0;max-width:960px;margin:0;width:100%"><a aria-label="Open full size: In a chat window, a user asks which regions grew fastest last quarter. The assistant answers with a table of five regions, their revenue, growth and main driver, notes that only regions the user can access are included, and shows the data scanned." class="pf-zoom" href="../../images/work/bigquery-answer.jpg"><img alt="In a chat window, a user asks which regions grew fastest last quarter. The assistant answers with a table of five regions, their revenue, growth and main driver, notes that only regions the user can access are included, and shows the data scanned." loading="lazy" src="../../images/work/bigquery-answer.jpg" style="width:100%;height:auto;display:block;border-radius:14px"/></a><figcaption style="margin-top:10px;font-size:15px;color:#55595F">Asking a business question. The answer covers only the regions this user is allowed to see.</figcaption></figure><figure style="flex:1 1 100%;min-width:0;max-width:960px;margin:0;width:100%"><a aria-label="Open full size: A user asks for every order line since 2019 by day. The assistant explains the query would scan 3.1 TB, over the 200 GB limit, so it was not run and nothing was charged, and offers two cheaper options." class="pf-zoom" href="../../images/work/bigquery-cost-limit.jpg"><img alt="A user asks for every order line since 2019 by day. The assistant explains the query would scan 3.1 TB, over the 200 GB limit, so it was not run and nothing was charged, and offers two cheaper options." loading="lazy" src="../../images/work/bigquery-cost-limit.jpg" style="width:100%;height:auto;display:block;border-radius:14px"/></a><figcaption style="margin-top:10px;font-size:15px;color:#55595F">A question that would cost too much. It is stopped before running, and cheaper options are offered.</figcaption></figure></div><p style="margin:14px 0 0;font-size:14px;color:#55595F">Example screens with made-up figures. Client data stays confidential.</p></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><h2 style="margin:0 0 28px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em">Key design decisions</h2><div class="pf-dec" style="display:flex;flex-wrap:wrap;gap:48px 32px"><div style="flex:1 1 260px;min-width:0;border-top:2px solid #0F2E2C;padding-top:20px"><h3 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-size:20px;line-height:1.3">People see only what they're allowed to</h3><p style="margin:0;color:#3D4146;font-size:16px">Every data request carries the platform's key plus the person asking, so each user sees only the data they're allowed to see.</p></div><div style="flex:1 1 260px;min-width:0;border-top:2px solid #0F2E2C;padding-top:20px"><h3 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-size:20px;line-height:1.3">Figures masked from the model</h3><p style="margin:0;color:#3D4146;font-size:16px">Customer numbers are masked before a model writes, and sensitive answers run on a separate Vertex AI route.</p></div><div style="flex:1 1 260px;min-width:0;border-top:2px solid #0F2E2C;padding-top:20px"><h3 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-size:20px;line-height:1.3">No surprise query bills</h3><p style="margin:0;color:#3D4146;font-size:16px">A plan of each query is shown before anything runs, and a query over the cost limit is stopped with a clear message Claude can explain.</p></div><div style="flex:1 1 260px;min-width:0;border-top:2px solid #0F2E2C;padding-top:20px"><h3 style="margin:0 0 8px;font-family:Inter, system-ui, sans-serif;font-size:20px;line-height:1.3">Three safe trial modes</h3><p style="margin:0;color:#3D4146;font-size:16px">Dry runs with a stand-in model, plan-only runs that validate SQL without running it, and consent runs where a person approves each query.</p></div></div></section>
-<section style="max-width:1200px;margin:0 auto;padding:40px 32px"><div style="background:#0F2E2C;color:#F2F1EC;border-radius:14px;padding:clamp(32px, 5vw, 56px)"><h2 style="margin:0 0 20px;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:clamp(30px, 3.6vw, 44px);line-height:1.12;letter-spacing:-0.02em">Results</h2><ul class="pf-res" style="margin:0;padding-left:22px;font-size:18px;color:#E4E4E0"><li class="plain" style="margin-bottom:10px">Live for customers: answers that took a day or more through an analyst now arrive in seconds</li><li class="plain" style="margin-bottom:10px">Users only ever see data they're allowed to see</li></ul></div></section>
-</main>
+<main><div class="c3">
+<section class="c3-hero"><p class="c3-tag">BigQuery analytics inside Claude · Analytics SaaS</p><h1>Answers from company data in seconds, straight from Claude</h1><p class="c3-sub">Users of a business analytics platform ask Claude about their data. An MCP connector hands each question to the platform's AI engine, which plans, checks and writes the SQL for that specific user.</p>
+<p class="c3-client"><b>Client:</b> A business analytics platform</p></section>
+<section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
+<div class="c3-imp"><div class="c3-big"><b>Seconds</b><span>For answers that used to take a day or more through an analyst</span></div>
+<ul class="c3-stats"><li><b>Per user</b><span>Each person sees only the data they're allowed to see</span></li><li><b>Cost limit</b><span>Checked before any query runs</span></li><li><b>Live</b><span>In use by the platform's customers</span></li></ul></div>
+</section>
+<section class="c3-sec"><h2>Inside the system</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/bigquery-answer.jpg" aria-label="Open full size: Asking a business question"><img src="../../images/work/bigquery-answer.jpg" alt="A user asks which regions grew fastest last quarter. The assistant answers with a table of five regions, their revenue and growth." loading="lazy"></a><figcaption><h3>Asking a business question</h3><p>The answer covers only the regions this user is allowed to see.</p></figcaption></figure><figure><a class="pf-zoom" href="../../images/work/bigquery-cost-limit.jpg" aria-label="Open full size: A question that would cost too much"><img src="../../images/work/bigquery-cost-limit.jpg" alt="A user asks for every order line since 2019 by day. The assistant explains the query would scan 3.1 TB, over the 200 GB limit, so it was not run, and offers cheaper options." loading="lazy"></a><figcaption><h3>A question that would cost too much</h3><p>It is stopped before running, and cheaper options are offered.</p></figcaption></figure></div><p class="c3-note">Example screens with made-up figures. Click any screen to see it full size.</p></section>
+<section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Claude needed a safe way to reach the platform's features and data. Customer figures are sensitive, and access differs per user.</p><p class="c3-lead">Warehouse queries cost money, and the AI can misread a question.</p></div>
+<div><h2>Solution</h2><p class="c3-lead">An MCP connector gives Claude a short list of safe actions. Each question goes to the platform's AI engine, which works out the question, plans the query, checks the plan and writes the SQL for the person asking.</p></div></section>
+<section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the MCP server, the query-planning engine and the per-user access layer.</p>
+<div class="c3-diagram"><svg viewBox="0 0 1200 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Answers from company data in seconds, straight from Claude" font-family="Inter,system-ui,sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
+<g class="nd" style="animation-delay:0.0s"><rect x="40" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="58" y="70" font-size="13" font-weight="700" fill="#0E7C6B">01</text>
+<text x="58" y="96" font-size="16" font-weight="700" fill="#13233A">Claude</text>
+<text x="58" y="120" font-size="13.5" fill="#5B6675">Desktop or Claude Code</text>
+</g>
+<path class="ln" style="animation-delay:0.1s" d="M239 104.0 L267 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<g class="nd" style="animation-delay:0.15s"><rect x="271" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="289" y="70" font-size="13" font-weight="700" fill="#0E7C6B">02</text>
+<text x="289" y="96" font-size="16" font-weight="700" fill="#13233A">MCP server</text>
+<text x="289" y="120" font-size="13.5" fill="#5B6675">A short list of safe</text>
+<text x="289" y="138" font-size="13.5" fill="#5B6675">actions</text>
+</g>
+<path class="ln" style="animation-delay:0.25s" d="M470 104.0 L498 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<g class="nd" style="animation-delay:0.3s"><rect x="502" y="40" width="195" height="128" rx="12" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="520" y="70" font-size="13" font-weight="700" fill="#7FD1BF">03</text>
+<text x="520" y="96" font-size="16" font-weight="700" fill="#FFFFFF">AI engine</text>
+<text x="520" y="120" font-size="13.5" fill="#C7D3DD">Understands, plans,</text>
+<text x="520" y="138" font-size="13.5" fill="#C7D3DD">checks, then writes the</text>
+<text x="520" y="156" font-size="13.5" fill="#C7D3DD">SQL</text>
+</g>
+<path class="ln" style="animation-delay:0.4s" d="M702 104.0 L730 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<g class="nd" style="animation-delay:0.44999999999999996s"><rect x="734" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="752" y="70" font-size="13" font-weight="700" fill="#0E7C6B">04</text>
+<text x="752" y="96" font-size="16" font-weight="700" fill="#13233A">Data API</text>
+<text x="752" y="120" font-size="13.5" fill="#5B6675">Knows who is asking and</text>
+<text x="752" y="138" font-size="13.5" fill="#5B6675">what they may see</text>
+</g>
+<path class="ln" style="animation-delay:0.5499999999999999s" d="M933 104.0 L961 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+<g class="nd" style="animation-delay:0.6s"><rect x="965" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="983" y="70" font-size="13" font-weight="700" fill="#0E7C6B">05</text>
+<text x="983" y="96" font-size="16" font-weight="700" fill="#13233A">BigQuery</text>
+<text x="983" y="120" font-size="13.5" fill="#5B6675">Query runs within cost</text>
+<text x="983" y="138" font-size="13.5" fill="#5B6675">limits</text>
+</g>
+</svg></div>
+
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations</p><ul><li>Claude over MCP</li><li>Google BigQuery</li></ul></div><div class="ly hl"><p class="ln2">AI models</p><ul><li>OpenAI GPT</li><li>Vertex AI Gemini</li></ul></div><div class="ly"><p class="ln2">Engine</p><ul><li>LangGraph</li><li>FastAPI</li><li>Cloud Run</li></ul></div><div class="ly"><p class="ln2">Data and tracing</p><ul><li>Postgres</li><li>Qdrant</li><li>LangSmith</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Engineering controls</p><ul><li>Per-user access on every request</li><li>Customer figures masked before the model writes</li><li>Cost check before any query runs</li><li>Three safe trial modes</li><li>Every step traced</li></ul></div></div></div></section>
+<section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>People see only what they're allowed to</h3><p>Every data request carries the person asking, so each user sees only their own data.</p></div><div><h3>Figures masked from the model</h3><p>Customer numbers are masked before a model writes, and sensitive answers run on a separate route.</p></div><div><h3>No surprise query bills</h3><p>A query over the cost limit is stopped with a clear message, and cheaper options are offered.</p></div></div></section>
+<section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</p></section>
+</div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
-<div aria-label="Full-size screenshot" aria-modal="true" id="pf-lb" role="dialog"><button type="button">Close</button><img alt=""/></div><script>
+
+
+
+
+
+<div id="pf-lb" role="dialog" aria-modal="true" aria-label="Full-size screenshot"><button type="button">Close</button><img alt=""></div><script>
 (function(){var lb=document.getElementById('pf-lb'),im=lb.querySelector('img'),last;
 function close(){lb.classList.remove('on');im.removeAttribute('src');if(last)last.focus();}
 document.querySelectorAll('a.pf-zoom').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();last=a;im.src=a.href;im.alt=a.querySelector('img').alt;lb.classList.add('on');lb.querySelector('button').focus();});});
 lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close();});})();
-</script></body>
+</script><script id="c3js">
+(function(){var d=document.querySelector('.c3-diagram');if(!d||!('IntersectionObserver' in window))return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){d.classList.add('anim');o.disconnect();}});},{threshold:.25});o.observe(d);})();
+</script>
+</body>
 </html>
