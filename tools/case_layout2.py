@@ -160,7 +160,7 @@ def diagram(agents):
     label(40, 34, "Comes in"); label(318, 34, "Orchestrator"); label(486, 34, "Thirteen specialist agents")
     label(910, 34, "Checked and approved")
     # inputs
-    ins = [("Email", "Supplier, customer, bank"), ("Supplier systems", "APIs and websites"), ("Staff requests", "Operations chat")]
+    ins = [("Outlook email", "Supplier, customer, bank"), ("Supplier systems", "APIs and websites"), ("Staff requests", "Operations chat")]
     for i, (t, s) in enumerate(ins):
         y = 92 + i * 140
         box(40, y, 220, 80, t, s, delay=0.0)
@@ -205,7 +205,7 @@ def render(p, img, cta):
         f'<div class="ly"><p class="ln2">{n}</p><ul>' + "".join(f"<li>{c}</li>" for c in chips) + "</ul></div>"
         for n, chips in p["layers"])
     ctrl = "".join(f"<li>{c}</li>" for c in p["controls"])
-    stack_html = f'<div class="c3-arch"><div class="c3-layers">{layers}</div><div class="c3-ctrl"><p class="ln2">Reliability and controls</p><ul>{ctrl}</ul></div></div>'
+    stack_html = f'<div class="c3-arch"><div class="c3-layers">{layers}</div><div class="c3-ctrl"><p class="ln2">Engineering controls</p><ul>{ctrl}</ul></div></div>'
     alist = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["agent_jobs"])
     figs = "".join(
         f'<figure><a class="pf-zoom" href="{img}{f}" aria-label="Open full size: {t}"><img src="{img}{f}" alt="{alt}" loading="lazy"></a><figcaption><h3>{t}</h3><p>{cap}</p></figcaption></figure>'
@@ -262,11 +262,11 @@ BACKOFFICE = dict(
           ("System checks", "Against bookings, contracts and allergen lists"),
           ("Person approves", "Money, cancellations and anything uncertain")],
     stack=[],
-    layers=[("Channels", ["Supplier, customer and bank email", "Supplier APIs", "Supplier websites", "Operations chat"]),
-            ("Orchestration and agents", ["Oskar orchestrator", "13 specialist agents", "Claude", "OpenAI GPT", "Gemini"]),
-            ("Automation", ["n8n workflows", "Supplier API integrations", "Playwright browser automation"]),
-            ("Data", ["PHP and MySQL booking platform", "Qdrant vector search"])],
-    controls=["Automatic switching between AI providers", "Every output checked against the booking system", "Human approval queue for money and risk", "Every action logged, personal data removed"],
+    layers=[("Integrations", ["Outlook email", "Supplier APIs", "Supplier websites via Playwright", "Client's booking platform (PHP, MySQL)"]),
+            ("AI models", ["Claude", "OpenAI GPT", "Gemini"]),
+            ("Agents and workflows", ["Python agents", "n8n for selected workflows"]),
+            ("Data and retrieval", ["MySQL booking data", "Qdrant vector store"])],
+    controls=["Retries and automatic fallback across AI providers", "Outputs validated against the booking system", "Tracing for every agent run", "Personal data redacted from logs"],
     agent_jobs=[("Oskar · Orchestrator", "Reads each request and routes it to the right specialist agent."),
                 ("Emily · Booking emails", "Reads supplier booking emails and logs each confirmation against its booking."),
                 ("Alex · API bookings", "Books suppliers through their APIs and tracks the status of every booking."),
