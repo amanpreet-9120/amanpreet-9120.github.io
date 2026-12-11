@@ -65,6 +65,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -248,11 +250,13 @@ a.pf-zoom{display:block;cursor:zoom-in}
 </g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Reading</p><ul><li>OpenCV</li><li>RapidOCR</li></ul></div><div class="ly hl"><p class="ln2">AI models</p><ul><li>Claude</li><li>OpenAI</li><li>AWS Bedrock</li></ul></div><div class="ly"><p class="ln2">Tools</p><ul><li>MCP (stdio and OAuth HTTP)</li></ul></div><div class="ly"><p class="ln2">App and data</p><ul><li>Python</li><li>FastAPI</li><li>SQLite</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Engineering controls</p><ul><li>Release blocked if a hand-checked case fails</li><li>Each approval saved exactly once</li><li>Logs redacted to record IDs</li><li>Safety rules run before the model</li></ul></div></div></div></section>
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations</p><ul><li>Faxed referral PDFs</li><li>Patient SMS and web chat</li></ul></div><div class="ly hl"><p class="ln2">AI models</p><ul><li>Claude</li><li>OpenAI</li><li>AWS Bedrock</li></ul></div><div class="ly"><p class="ln2">Application</p><ul><li>Python</li><li>FastAPI</li><li>OpenCV and RapidOCR</li><li>MCP (stdio and OAuth HTTP)</li></ul></div><div class="ly"><p class="ln2">Data</p><ul><li>SQLite</li><li>Audit log</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Engineering controls</p><ul><li>Field validators: provider ID, diagnosis code, dates, insurer ID</li><li>Idempotent approvals: each saved exactly once</li><li>Redacted logs with record IDs only</li><li>Release gate on hand-checked cases</li></ul></div></div></div></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>Safety rules before the model</h3><p>Clinical, upset, urgent and billing messages always go to a person.</p></div><div><h3>Answers only from policy</h3><p>Every time, price and number in a reply must appear in the clinic's documents, or the message goes to staff.</p></div><div><h3>Uncertain means highlighted</h3><p>Fields the agent isn't sure of are highlighted for the reviewer, never guessed.</p></div></div></section>
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 

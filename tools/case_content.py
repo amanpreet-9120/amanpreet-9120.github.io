@@ -312,3 +312,83 @@ PROJECTS.append(dict(
           ("Business-hours flags", "Closed periods are marked, so they don't distort the model."),
           ("Always against a baseline", "The model is judged against a standard forecast on the same held-out data.")],
 ))
+
+
+# Technology stacks, reviewed: one standard layer order on every page
+# (Integrations, AI models, Application, Data, Infrastructure where known), each tool listed once,
+# only tools from the original stack lists, and controls that say how, not what (the guardrails say what).
+STACKS = {
+    "back-office-agents": dict(
+        layers=[("Integrations", ["Outlook email", "Supplier APIs", "Supplier websites via Playwright", "Client's booking platform (PHP)"]),
+                ("AI models", ["Claude", "OpenAI GPT", "Gemini"]),
+                ("Application", ["Python agents", "n8n workflows"]),
+                ("Data", ["MySQL", "Qdrant vector store"])],
+        controls=["Retries and automatic fallback across AI providers", "Every output validated against booking data", "Tracing on every agent run", "Personal data redacted from logs"]),
+    "vendor-negotiations": dict(
+        layers=[("Integrations", ["Microsoft Graph (Outlook)", "Client's platform (PHP)"]),
+                ("AI models", ["Gemini", "OpenAI GPT"]),
+                ("Application", ["n8n send and receive workflows", "OCR for PDF attachments"]),
+                ("Data", ["MySQL: batches, vendor records, chat memory"])],
+        controls=["Trial-mode redirect for all outgoing mail", "Sent-email check before every send", "Actions paused when quote details are missing", "Trace ID on every step, 14-day log retention"],
+        safe=[("People sign off every rate", "No winning rate is confirmed until a person approves it."),
+              ("Unclear quotes wait", "A quote the agent can't read with confidence is put on hold for the team."),
+              ("Safe to test", "New versions are tried in a mode where no email can reach a real vendor.")]),
+    "sales-assistant": dict(
+        layers=[("Integrations", ["HubSpot CRM API (v3)"]),
+                ("AI model", ["Claude"]),
+                ("Application", ["Python MCP server", "stdio and Streamable HTTP transports"]),
+                ("Data", ["HubSpot (live)", "SQLite sample CRM"])],
+        controls=["Tools tagged read-only or data-changing", "Bearer-token access on the hosted endpoint", "Parallel reads, caching and rate-limit retries", "Tool-call logging: time, size, errors", "29 tests through a real MCP client"]),
+    "mcp-bigquery": dict(
+        layers=[("Integrations", ["Claude over MCP", "Google BigQuery"]),
+                ("AI models", ["OpenAI GPT", "Vertex AI Gemini"]),
+                ("Application", ["Python", "LangGraph", "FastAPI"]),
+                ("Data", ["Postgres", "Qdrant"]),
+                ("Infrastructure", ["Google Cloud Run", "LangSmith tracing"])],
+        controls=["User identity carried on every data request", "Customer figures masked before generation", "Query cost estimated before execution", "Dry-run, plan-only and approval trial modes"]),
+    "product-discovery": dict(
+        layers=[("Integrations", ["Client's PHP / Laravel store"]),
+                ("AI models", ["OpenAI GPT (small and large)", "OpenAI embeddings"]),
+                ("Data", ["Qdrant vector search"])],
+        controls=["Intent returned as structured JSON", "7 hard filters applied on every search", "Replies grounded only in returned products", "Every prompt, reply and filter logged"],
+        safe=[("Never invent product data", "If a detail isn't in the product record, the advisor says so."),
+              ("Hard limits always apply", "Price, quantity, colour and delivery date are applied as filters on every search."),
+              ("Change one detail, keep the rest", "A follow-up like \"make it red\" changes one filter and keeps everything else.")]),
+    "creative-engine": dict(
+        layers=[("Integrations", ["Client's PHP app"]),
+                ("AI models", ["Gemini (text and image)"]),
+                ("Application", ["CrewAI (five agents)", "FastAPI", "Pillow", "OpenCV"]),
+                ("Data", ["ChromaDB brand memory"])],
+        controls=["Image clarity check", "Exact size check per channel", "Logo placement check", "Automatic redo of failed assets"],
+        safe_title="How it stays on brand",
+        safe=[("Learn from past winners", "New work is grounded in the client's best-performing assets."),
+              ("A precise visual blueprint", "The copy agent writes an exact brief for the designer agent, which keeps output consistent."),
+              ("Nothing ships unchecked", "Every asset passes the quality checks before the team sees it.")]),
+    "front-desk-agents": dict(
+        layers=[("Integrations", ["Faxed referral PDFs", "Patient SMS and web chat"]),
+                ("AI models", ["Claude", "OpenAI", "AWS Bedrock"]),
+                ("Application", ["Python", "FastAPI", "OpenCV and RapidOCR", "MCP (stdio and OAuth HTTP)"]),
+                ("Data", ["SQLite", "Audit log"])],
+        controls=["Field validators: provider ID, diagnosis code, dates, insurer ID", "Idempotent approvals: each saved exactly once", "Redacted logs with record IDs only", "Release gate on hand-checked cases"]),
+    "voice-receptionist": dict(
+        layers=[("Integrations", ["Phone line via Vapi", "Google Calendar API"]),
+                ("AI models", ["Claude", "Deepgram speech recognition", "Vapi voice"]),
+                ("Application", ["FastAPI booking tools", "Live staff dashboard"])],
+        controls=["Emergency keyword detection", "Hand-off to staff with a call summary", "Tool calls logged with inputs and outputs", "Per-clinic configuration: doctors, hours, triage"],
+        safe=[("Emergencies first", "Emergency keywords send the caller to emergency services immediately."),
+              ("A person when it's unsure", "Any call the agent can't resolve goes to staff, with a full summary."),
+              ("Nothing hidden from staff", "Every call, transcript and booking shows on a live dashboard.")]),
+    "claims-extraction": dict(
+        layers=[("Integrations", ["Google Drive API (read-only)", "Gmail API (read-only)", "MCP tools for Claude Code"]),
+                ("AI model", ["Claude API", "Structured outputs to a strict JSON schema"]),
+                ("Application", ["Python", "PDF and HTML claim package"])],
+        controls=["Source check on every value: page and exact text", "Rule checks in code: maths, dates, limits, deductible", "Approval blocked while issues are open", "Tests with fake Drive, Gmail and model", "Every run scored against an answer key"]),
+    "retail-forecasting": dict(
+        layers=[("Data sources", ["Point-of-sale data", "Hourly weather", "Holiday calendars", "Opening hours"]),
+                ("Models", ["LightGBM", "Prophet (baseline)"]),
+                ("Application", ["Python", "pandas", "numpy"]),
+                ("Infrastructure", ["Google Colab or local"])],
+        controls=["Held-out test data", "Prophet baseline on the same data", "Average absolute percentage error"]),
+}
+for _p in PROJECTS:
+    _p.update(STACKS.get(_p["slug"], {}))

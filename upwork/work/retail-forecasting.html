@@ -65,6 +65,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -248,11 +250,13 @@ a.pf-zoom{display:block;cursor:zoom-in}
 </g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Data</p><ul><li>Point-of-sale data</li><li>Hourly weather</li><li>Holiday calendars</li></ul></div><div class="ly"><p class="ln2">Code</p><ul><li>Python</li><li>pandas</li><li>numpy</li></ul></div><div class="ly hl"><p class="ln2">Models</p><ul><li>LightGBM</li><li>Prophet (baseline)</li></ul></div><div class="ly"><p class="ln2">Runs on</p><ul><li>Google Colab or locally</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Validation</p><ul><li>Held-out data for every comparison</li><li>Always measured against a baseline</li><li>Missing intervals filled before training</li></ul></div></div></div></section>
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Data sources</p><ul><li>Point-of-sale data</li><li>Hourly weather</li><li>Holiday calendars</li><li>Opening hours</li></ul></div><div class="ly hl"><p class="ln2">Models</p><ul><li>LightGBM</li><li>Prophet (baseline)</li></ul></div><div class="ly"><p class="ln2">Application</p><ul><li>Python</li><li>pandas</li><li>numpy</li></ul></div><div class="ly"><p class="ln2">Infrastructure</p><ul><li>Google Colab or local</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Validation</p><ul><li>Held-out test data</li><li>Prophet baseline on the same data</li><li>Average absolute percentage error</li></ul></div></div></div></section>
 <section class="c3-sec"><h2>Modelling choices</h2><div class="c3-safe"><div><h3>Holiday windows, not just holidays</h3><p>Days before and after each holiday get their own features.</p></div><div><h3>Business-hours flags</h3><p>Closed periods are marked, so they don't distort the model.</p></div><div><h3>Always against a baseline</h3><p>The model is judged against a standard forecast on the same held-out data.</p></div></div></section>
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 
