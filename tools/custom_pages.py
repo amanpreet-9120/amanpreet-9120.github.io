@@ -152,7 +152,7 @@ def render(p, upwork):
         f'<div style="flex:{"1 1 100%" if k=="Client" else "1 1 320px"};min-width:0"><p style="{LABEL}">{k}</p><p style="margin:0;font-size:16px">{v}</p></div>'
         for k, v in p["meta"])
     hero = (f'<section style="max-width:1200px;margin:0 auto;padding:88px 32px 48px">'
-            f'<p style="margin:0 0 16px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#0E7C6B">{p["eyebrow"]}</p>'
+            f'<p style="margin:0 0 16px;font-size:14px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#0E7C6B">{p["eyebrow"]}</p>'
             f'<h1 style="margin:0;font-family:{HEAD};font-weight:700;font-size:clamp(36px, 5vw, 60px);line-height:1.08;letter-spacing:-0.02em;max-width:900px">{p["title"]}</h1>'
             f'<p style="margin:24px 0 0;font-size:20px;line-height:1.55;color:#3D4146;max-width:760px">{p["intro"]}</p>'
             f'<div style="margin-top:32px;background:#DDF3EC;border-radius:14px;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px">'
