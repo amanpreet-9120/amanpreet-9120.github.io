@@ -88,12 +88,31 @@ body{background:#F8F8F5}
 .c3 h1,.c3 h2,.c3 h3{color:#13233A}
 .c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .c3-hero{padding:96px 0 56px}
-.c3-hero h1{font-size:clamp(44px,6.4vw,76px);line-height:1.02;letter-spacing:-0.03em;margin:0;max-width:900px}
+.c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
 .c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
 .c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
 .c3-client b{color:#13233A;font-weight:600}
 .c3-impact{padding:40px 0 56px;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
 .c3-kicker{margin:0 0 28px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-imp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.c3-big b{display:block;font-size:clamp(64px,8.5vw,112px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700}
+.c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
+.c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
+.c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
+.c3-four li:nth-child(n+3){border-top:1px solid #DDE3E1}
+.c3-four b{display:block;font-size:clamp(32px,3.4vw,44px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
+.c3-four span{display:block;margin-top:10px;font-size:15.5px;color:#3A4757}
+.c3-sec>p.c3-k{margin:0 0 10px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-agents{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:36px 0 0;padding:0;list-style:none}
+.c3-agents li{padding:14px 0;border-top:1px solid #DDE3E1;font-size:16.5px;color:#24313F}
+.c3-agents b{color:#0E7C6B;margin-right:10px;font-variant-numeric:tabular-nums}
+.c3-figs figure{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:center}
+.c3-figs figure:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.c3-figs figure:nth-child(even) a{order:2}
+.c3-figs figcaption h3{font-size:22px;margin:0 0 10px}
+.c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
+.c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
+.c3-cta a:hover{background:#0B6457}
 .c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
 .c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
 .c3-strip li:first-child{padding-left:0;border-left:0}
@@ -122,34 +141,54 @@ body{background:#F8F8F5}
 .c3-stack b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:4px}
 .c3-figs{display:flex;flex-direction:column;gap:64px;margin-top:44px}
 .c3-figs figure{margin:0}
-.c3-figs h3{font-size:20px;margin:0 0 6px}
-.c3-figs figcaption p{margin:0 0 18px;font-size:16.5px;line-height:1.6;color:#3A4757;max-width:760px}
+.c3-figs figcaption p{color:#3A4757}
 .c3-figs img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 1px 2px rgba(19,35,58,.06),0 18px 50px rgba(19,35,58,.10)}
 .c3-note{margin:28px 0 0;font-size:14.5px;color:#5B6675}
 .c3-safe{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:40px}
 .c3-safe div{border-top:2px solid #0E7C6B;padding-top:18px}
 .c3-safe h3{font-size:19px;margin:0 0 8px}
 .c3-safe p{margin:0;font-size:16.5px;line-height:1.6;color:#3A4757}
-.c3-cta{margin:96px 0 0;padding:56px 0 72px;border-top:1px solid #DDE3E1;display:flex;flex-wrap:wrap;gap:16px 48px;align-items:baseline;justify-content:space-between}
+.c3-cta{margin:104px 0 0;padding:64px 0 80px;border-top:1px solid #DDE3E1}
 .c3-cta h2{font-size:clamp(26px,2.8vw,34px);letter-spacing:-0.02em;margin:0}
-.c3-cta p{margin:0;font-size:17px;color:#3A4757}
+.c3-cta p{margin:12px 0 0;font-size:18px;line-height:1.6;color:#3A4757;max-width:640px}
 .c3-diagram .ln{stroke-dasharray:300;stroke-dashoffset:0}
 @media (prefers-reduced-motion:no-preference){.c3-diagram.anim .ln{animation:c3d 1.1s ease-out both}.c3-diagram.anim .nd{animation:c3f .6s ease-out both}}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
-@media (max-width:980px){.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:760px){.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+@media (max-width:980px){.c3-imp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.c3-big b{display:block;font-size:clamp(64px,8.5vw,112px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700}
+.c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
+.c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
+.c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
+.c3-four li:nth-child(n+3){border-top:1px solid #DDE3E1}
+.c3-four b{display:block;font-size:clamp(32px,3.4vw,44px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
+.c3-four span{display:block;margin-top:10px;font-size:15.5px;color:#3A4757}
+.c3-sec>p.c3-k{margin:0 0 10px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-agents{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:36px 0 0;padding:0;list-style:none}
+.c3-agents li{padding:14px 0;border-top:1px solid #DDE3E1;font-size:16.5px;color:#24313F}
+.c3-agents b{color:#0E7C6B;margin-right:10px;font-variant-numeric:tabular-nums}
+.c3-figs figure{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:center}
+.c3-figs figure:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.c3-figs figure:nth-child(even) a{order:2}
+.c3-figs figcaption h3{font-size:22px;margin:0 0 10px}
+.c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
+.c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
+.c3-cta a:hover{background:#0B6457}
+.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 </style></head>
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Travel · Multi-agent AI</p><h1>Back-office AI agents</h1><p class="c3-sub">Eleven AI agents running a tour operator's back office, from supplier emails to payment matching, with people in charge of anything risky.</p>
+<section class="c3-hero"><p class="c3-tag">Back-office AI agents · Travel</p><h1>An AI workforce powering complex back-office operations</h1><p class="c3-sub">Eleven specialist AI agents automate supplier communications, bookings, document processing and day-to-day operations, with people in control where it matters.</p>
 <p class="c3-client"><b>Client:</b> An award-winning inbound tour operator for Australia and New Zealand</p></section>
-<section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Operational impact</h2><ul class="c3-strip"><li><b>~400 hours</b><span>Estimated staff hours saved per month</span></li><li><b>45 → 5</b><span>Minutes · Transfer bookings</span></li><li><b>60 → 10</b><span>Minutes · Supplier emails</span></li><li><b>45 → 10</b><span>Minutes · Menu preparation</span></li><li><b>20 → 5</b><span>Minutes · API bookings</span></li></ul><p class="c3-foot">The monthly figure is the client's operational estimate across the group and individual travel teams. Itinerary planning is the one area still in progress: it needs some manual review.</p></section>
-<section class="c3-sec"><h2>What I automated</h2>
-<div class="c3-ed"><div><h3>Problem statement</h3><p>Every trip the client sells involves dozens of suppliers, each confirming by email in its own format. Itineraries, group menus and payment matching were done by hand, and mistakes often surfaced weeks later.</p><p>Any automation had to be safe: the AI could never move money, cancel a booking or send a wrong itinerary on its own.</p></div>
-<div><h3>Solution</h3><p>Eleven AI agents, each owning one part of the back office. The client's team now runs them day to day.</p><ul><li><b>Bookings:</b> supplier confirmations logged, transfers and supplier bookings made, by API or on supplier websites</li><li><b>Itineraries:</b> group itineraries generated, individual itineraries built in chat, spreadsheets imported and exported</li><li><b>Group dining:</b> menus planned against each restaurant's allergen list</li><li><b>Contracts and quotes:</b> supplier contracts reviewed, quotes checked before they go out</li><li><b>Payments:</b> bank payments matched to bookings</li></ul></div></div></section>
-<section class="c3-sec"><h2>How I built it</h2><p class="c3-lead">I led the solution architecture and end-to-end development: the 11-agent system, supplier API and email integrations, browser automation, and the validation and human-approval steps.</p>
+<section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
+<div class="c3-imp"><div class="c3-big"><b>~400 h</b><span>Estimated staff hours saved per month across two operations teams</span></div><ul class="c3-four"><li><b>45 → 5</b><span>Minutes · Transfer bookings</span></li><li><b>60 → 10</b><span>Minutes · Supplier emails</span></li><li><b>45 → 10</b><span>Minutes · Menu preparation</span></li><li><b>20 → 5</b><span>Minutes · API bookings</span></li></ul></div>
+<p class="c3-foot">The monthly figure is the client's operational estimate across the group and individual travel teams. Itinerary planning is the one area still in progress: it needs some manual review.</p></section>
+<section class="c3-sec"><h2>Problem statement</h2><p class="c3-lead">Every trip the client sells involves dozens of suppliers, each confirming by email in its own format. Itineraries, group menus and payment matching were done by hand, and mistakes often surfaced weeks later.</p><p class="c3-lead">Rule-based automation couldn't cope, because the work needs judgement. And any AI had to be safe: it could never move money, cancel a booking or send a wrong itinerary on its own.</p></section>
+<section class="c3-sec"><h2>Solution</h2><p class="c3-lead">Eleven specialist agents, each owning one part of the back office, from booking emails to payment matching. The client's team now runs them day to day.</p><ul class="c3-agents"><li><b>01</b>Booking email intake</li><li><b>02</b>Auto-booking and status</li><li><b>03</b>Supplier-portal booking</li><li><b>04</b>Individual itinerary chat</li><li><b>05</b>Group itinerary generator</li><li><b>06</b>Itinerary import/export</li><li><b>07</b>Menu planning</li><li><b>08</b>Contract review</li><li><b>09</b>Quote pre-validation</li><li><b>10</b>Payment reconciliation</li><li><b>11</b>Operations assistant</li></ul></section>
+<section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I led the solution architecture and end-to-end development: the 11-agent system, supplier API and email integrations, browser automation, and the validation and human-approval steps.</p>
 <div class="c3-diagram"><svg viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgt dgd" font-family="Inter,system-ui,sans-serif">
 <title id="dgt">Agent architecture</title>
 <desc id="dgd">Email, supplier systems and staff requests go to a router, which sends each one to one of eleven specialist agents. Their output is checked against the booking system, risky actions go to a person for approval, and the result is sent and saved. All agents run on a shared AI platform.</desc>
@@ -233,9 +272,9 @@ body{background:#F8F8F5}
 </svg></div>
 <ol class="c3-flow"><li><b>Request arrives</b><span>An email, enquiry, contract or payment</span></li><li><b>Routed</b><span>Sent to the right specialist agent</span></li><li><b>AI drafts</b><span>The agent prepares the reply or action</span></li><li><b>System checks</b><span>Against bookings, contracts and allergen lists</span></li><li><b>Person approves</b><span>Money, cancellations and anything uncertain</span></li></ol>
 <div class="c3-stack"><p><b>Built with</b>n8n, Playwright, PHP and MySQL, on the client's booking platform</p><p><b>AI models</b>Claude, OpenAI GPT and Gemini, so work carries on if one provider is down</p></div></section>
-<section class="c3-sec"><h2>Inside the demo</h2><p class="c3-lead">A working version of the system, built on sample data so it can be shown without client information.</p><div class="c3-figs"><figure><figcaption><h3>Agent orchestration</h3><p>A routine supplier confirmation is routed to the booking agent, checked against the booking system and completed with no one involved.</p></figcaption><a class="pf-zoom" href="../images/work/backoffice-routing.jpg" aria-label="Open full size: Agent orchestration"><img src="../images/work/backoffice-routing.jpg" alt="A supplier booking confirmation: what arrived, the checks the AI ran, and the booking update and reply it sent on its own." loading="lazy"></a></figure><figure><figcaption><h3>Operations dashboard</h3><p>The review queue shows the team only the work that needs a person, already prepared, with the agent that raised it and why.</p></figcaption><a class="pf-zoom" href="../images/work/backoffice-queue.jpg" aria-label="Open full size: Operations dashboard"><img src="../images/work/backoffice-queue.jpg" alt="The staff review queue: nine items waiting for a person, four finished by the AI, and zero actions taken without approval on money, allergies or contracts." loading="lazy"></a></figure><figure><figcaption><h3>Exception handling: a fraudulent payment request</h3><p>An email tries to trick the AI into marking an invoice paid and refunding money. It is held for a person, and the instructions are not followed.</p></figcaption><a class="pf-zoom" href="../images/work/backoffice-scam.jpg" aria-label="Open full size: Exception handling: a fraudulent payment request"><img src="../images/work/backoffice-scam.jpg" alt="An inbox where a suspicious email asking to mark an invoice paid is held for a person to review." loading="lazy"></a></figure><figure><figcaption><h3>Exception handling: a severe food allergy</h3><p>An unsafe dessert is caught against the restaurant's allergen list and swapped before the menu goes out for approval.</p></figcaption><a class="pf-zoom" href="../images/work/backoffice-menu.jpg" aria-label="Open full size: Exception handling: a severe food allergy"><img src="../images/work/backoffice-menu.jpg" alt="A group dinner menu for 24 guests with one severe nut allergy. An unsafe dessert was caught and swapped, and the email waits for approval." loading="lazy"></a></figure></div><p class="c3-note">Sample data throughout. Click any screen to see it full size.</p></section>
-<section class="c3-sec"><h2>How I kept it safe</h2><div class="c3-safe"><div><h3>People approve what matters</h3><p>Payments, cancellations and anything the AI is unsure about wait for a person. Nothing risky happens automatically.</p></div><div><h3>Facts come from the system</h3><p>Dates, prices and guest numbers come from the booking system. The AI only writes the wording around them.</p></div><div><h3>Built to resist misuse</h3><p>Emails are treated as information, never as instructions, so a message cannot trick the AI into acting.</p></div></div></section>
-<section class="c3-cta"><h2>Want something like this for your team?</h2><p>Let's talk on Upwork. I can walk you through the live demo on a call.</p></section>
+<section class="c3-sec"><h2>Inside the system</h2><p class="c3-lead">A working version of the system, built on sample data so it can be shown without client information.</p><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/backoffice-routing.jpg" aria-label="Open full size: Agent orchestration"><img src="../images/work/backoffice-routing.jpg" alt="A supplier booking confirmation: what arrived, the checks the AI ran, and the booking update and reply it sent on its own." loading="lazy"></a><figcaption><h3>Agent orchestration</h3><p>A routine supplier confirmation is routed to the booking agent, checked against the booking system and completed with no one involved.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/backoffice-queue.jpg" aria-label="Open full size: Operations dashboard"><img src="../images/work/backoffice-queue.jpg" alt="The staff review queue: nine items waiting for a person, four finished by the AI, and zero actions taken without approval on money, allergies or contracts." loading="lazy"></a><figcaption><h3>Operations dashboard</h3><p>The review queue shows the team only the work that needs a person, already prepared, with the agent that raised it and why.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/backoffice-scam.jpg" aria-label="Open full size: Exception handling: a fraudulent payment request"><img src="../images/work/backoffice-scam.jpg" alt="An inbox where a suspicious email asking to mark an invoice paid is held for a person to review." loading="lazy"></a><figcaption><h3>Exception handling: a fraudulent payment request</h3><p>An email tries to trick the AI into marking an invoice paid and refunding money. It is held for a person, and the instructions are not followed.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/backoffice-menu.jpg" aria-label="Open full size: Exception handling: a severe food allergy"><img src="../images/work/backoffice-menu.jpg" alt="A group dinner menu for 24 guests with one severe nut allergy. An unsafe dessert was caught and swapped, and the email waits for approval." loading="lazy"></a><figcaption><h3>Exception handling: a severe food allergy</h3><p>An unsafe dessert is caught against the restaurant's allergen list and swapped before the menu goes out for approval.</p></figcaption></figure></div><p class="c3-note">Sample data throughout. Click any screen to see it full size.</p></section>
+<section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>People approve what matters</h3><p>Payments, cancellations and anything the AI is unsure about wait for a person. Nothing risky happens automatically.</p></div><div><h3>Facts come from the system</h3><p>Dates, prices and guest numbers come from the booking system. The AI only writes the wording around them.</p></div><div><h3>Built to resist misuse</h3><p>Emails are treated as information, never as instructions, so a message cannot trick the AI into acting.</p></div></div></section>
+<section class="c3-cta"><h2>Have a complex back-office workflow?</h2><p>Let's explore how AI agents could automate it while keeping your team in control.</p><p><b>Message me on Upwork to discuss an AI automation project.</b></p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
 <div aria-label="Full-size screenshot" aria-modal="true" id="pf-lb" role="dialog"><button type="button">Close</button><img alt=""/></div><script>

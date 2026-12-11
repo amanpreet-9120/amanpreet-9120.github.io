@@ -9,12 +9,31 @@ body{background:#F8F8F5}
 .c3 h1,.c3 h2,.c3 h3{color:#13233A}
 .c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .c3-hero{padding:96px 0 56px}
-.c3-hero h1{font-size:clamp(44px,6.4vw,76px);line-height:1.02;letter-spacing:-0.03em;margin:0;max-width:900px}
+.c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
 .c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
 .c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
 .c3-client b{color:#13233A;font-weight:600}
 .c3-impact{padding:40px 0 56px;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
 .c3-kicker{margin:0 0 28px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-imp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.c3-big b{display:block;font-size:clamp(64px,8.5vw,112px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700}
+.c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
+.c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
+.c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
+.c3-four li:nth-child(n+3){border-top:1px solid #DDE3E1}
+.c3-four b{display:block;font-size:clamp(32px,3.4vw,44px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
+.c3-four span{display:block;margin-top:10px;font-size:15.5px;color:#3A4757}
+.c3-sec>p.c3-k{margin:0 0 10px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-agents{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:36px 0 0;padding:0;list-style:none}
+.c3-agents li{padding:14px 0;border-top:1px solid #DDE3E1;font-size:16.5px;color:#24313F}
+.c3-agents b{color:#0E7C6B;margin-right:10px;font-variant-numeric:tabular-nums}
+.c3-figs figure{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:center}
+.c3-figs figure:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.c3-figs figure:nth-child(even) a{order:2}
+.c3-figs figcaption h3{font-size:22px;margin:0 0 10px}
+.c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
+.c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
+.c3-cta a:hover{background:#0B6457}
 .c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
 .c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
 .c3-strip li:first-child{padding-left:0;border-left:0}
@@ -43,23 +62,42 @@ body{background:#F8F8F5}
 .c3-stack b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:4px}
 .c3-figs{display:flex;flex-direction:column;gap:64px;margin-top:44px}
 .c3-figs figure{margin:0}
-.c3-figs h3{font-size:20px;margin:0 0 6px}
-.c3-figs figcaption p{margin:0 0 18px;font-size:16.5px;line-height:1.6;color:#3A4757;max-width:760px}
+.c3-figs figcaption p{color:#3A4757}
 .c3-figs img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 1px 2px rgba(19,35,58,.06),0 18px 50px rgba(19,35,58,.10)}
 .c3-note{margin:28px 0 0;font-size:14.5px;color:#5B6675}
 .c3-safe{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:40px}
 .c3-safe div{border-top:2px solid #0E7C6B;padding-top:18px}
 .c3-safe h3{font-size:19px;margin:0 0 8px}
 .c3-safe p{margin:0;font-size:16.5px;line-height:1.6;color:#3A4757}
-.c3-cta{margin:96px 0 0;padding:56px 0 72px;border-top:1px solid #DDE3E1;display:flex;flex-wrap:wrap;gap:16px 48px;align-items:baseline;justify-content:space-between}
+.c3-cta{margin:104px 0 0;padding:64px 0 80px;border-top:1px solid #DDE3E1}
 .c3-cta h2{font-size:clamp(26px,2.8vw,34px);letter-spacing:-0.02em;margin:0}
-.c3-cta p{margin:0;font-size:17px;color:#3A4757}
+.c3-cta p{margin:12px 0 0;font-size:18px;line-height:1.6;color:#3A4757;max-width:640px}
 .c3-diagram .ln{stroke-dasharray:300;stroke-dashoffset:0}
 @media (prefers-reduced-motion:no-preference){.c3-diagram.anim .ln{animation:c3d 1.1s ease-out both}.c3-diagram.anim .nd{animation:c3f .6s ease-out both}}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
-@media (max-width:980px){.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:760px){.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+@media (max-width:980px){.c3-imp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.c3-big b{display:block;font-size:clamp(64px,8.5vw,112px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700}
+.c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
+.c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
+.c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
+.c3-four li:nth-child(n+3){border-top:1px solid #DDE3E1}
+.c3-four b{display:block;font-size:clamp(32px,3.4vw,44px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
+.c3-four span{display:block;margin-top:10px;font-size:15.5px;color:#3A4757}
+.c3-sec>p.c3-k{margin:0 0 10px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-agents{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:36px 0 0;padding:0;list-style:none}
+.c3-agents li{padding:14px 0;border-top:1px solid #DDE3E1;font-size:16.5px;color:#24313F}
+.c3-agents b{color:#0E7C6B;margin-right:10px;font-variant-numeric:tabular-nums}
+.c3-figs figure{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:center}
+.c3-figs figure:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.c3-figs figure:nth-child(even) a{order:2}
+.c3-figs figcaption h3{font-size:22px;margin:0 0 10px}
+.c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
+.c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
+.c3-cta a:hover{background:#0B6457}
+.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 """
 
 JS = """
@@ -129,45 +167,48 @@ def diagram(agents):
 
 
 def render(p, img, cta):
-    strip = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["impact"])
+    big = p["impact"][0]
+    four = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["impact"][1:])
     flow = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["flow"])
-    autos = "".join(f"<li><b>{a}:</b> {b}</li>" for a, b in p["automated"])
+    agents = "".join(f"<li><b>{i+1:02d}</b>{a}</li>" for i, a in enumerate(p["agents"]))
     stack = "".join(f"<p><b>{a}</b>{b}</p>" for a, b in p["stack"])
     figs = "".join(
-        f'<figure><figcaption><h3>{t}</h3><p>{cap}</p></figcaption><a class="pf-zoom" href="{img}{f}" aria-label="Open full size: {t}"><img src="{img}{f}" alt="{alt}" loading="lazy"></a></figure>'
+        f'<figure><a class="pf-zoom" href="{img}{f}" aria-label="Open full size: {t}"><img src="{img}{f}" alt="{alt}" loading="lazy"></a><figcaption><h3>{t}</h3><p>{cap}</p></figcaption></figure>'
         for f, alt, t, cap in p["figures"])
     safe = "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in p["safe"])
+    btn = f'<a href="{cta[2]}">{cta[3]}</a>' if cta[2] else f'<p><b>{cta[3]}</b></p>'
     return f"""<div class="c3">
 <section class="c3-hero"><p class="c3-tag">{p['tag']}</p><h1>{p['title']}</h1><p class="c3-sub">{p['sub']}</p>
 <p class="c3-client"><b>Client:</b> {p['client']}</p></section>
-<section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Operational impact</h2><ul class="c3-strip">{strip}</ul><p class="c3-foot">{p['impact_note']}</p></section>
-<section class="c3-sec"><h2>What I automated</h2>
-<div class="c3-ed"><div><h3>Problem statement</h3>{''.join(f'<p>{x}</p>' for x in p['problem'])}</div>
-<div><h3>Solution</h3><p>{p['solution']}</p><ul>{autos}</ul></div></div></section>
-<section class="c3-sec"><h2>How I built it</h2><p class="c3-lead">{p['built']}</p>
+<section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
+<div class="c3-imp"><div class="c3-big"><b>{big[0]}</b><span>{big[1]}</span></div><ul class="c3-four">{four}</ul></div>
+<p class="c3-foot">{p['impact_note']}</p></section>
+<section class="c3-sec"><h2>Problem statement</h2>{''.join(f'<p class="c3-lead">{x}</p>' for x in p['problem'])}</section>
+<section class="c3-sec"><h2>Solution</h2><p class="c3-lead">{p['solution']}</p><ul class="c3-agents">{agents}</ul></section>
+<section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">{p['built']}</p>
 <div class="c3-diagram">{diagram(p['agents'])}</div>
 <ol class="c3-flow">{flow}</ol>
 <div class="c3-stack">{stack}</div></section>
-<section class="c3-sec"><h2>Inside the demo</h2><p class="c3-lead">{p['demo_lead']}</p><div class="c3-figs">{figs}</div><p class="c3-note">{p['fig_note']}</p></section>
-<section class="c3-sec"><h2>How I kept it safe</h2><div class="c3-safe">{safe}</div></section>
-<section class="c3-cta"><h2>{cta[0]}</h2><p>{cta[1]}</p></section>
+<section class="c3-sec"><h2>Inside the system</h2><p class="c3-lead">{p['demo_lead']}</p><div class="c3-figs">{figs}</div><p class="c3-note">{p['fig_note']}</p></section>
+<section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe">{safe}</div></section>
+<section class="c3-cta"><h2>{cta[0]}</h2><p>{cta[1]}</p>{btn}</section>
 </div>"""
 
 
 BACKOFFICE = dict(
-    tag="Travel · Multi-agent AI",
-    title="Back-office AI agents",
-    sub="Eleven AI agents running a tour operator's back office, from supplier emails to payment matching, with people in charge of anything risky.",
+    tag="Back-office AI agents · Travel",
+    title="An AI workforce powering complex back-office operations",
+    sub="Eleven specialist AI agents automate supplier communications, bookings, document processing and day-to-day operations, with people in control where it matters.",
     client="An award-winning inbound tour operator for Australia and New Zealand",
-    impact=[("~400 hours", "Estimated staff hours saved per month"),
+    impact=[("~400 h", "Estimated staff hours saved per month across two operations teams"),
             ("45 → 5", "Minutes · Transfer bookings"),
             ("60 → 10", "Minutes · Supplier emails"),
             ("45 → 10", "Minutes · Menu preparation"),
             ("20 → 5", "Minutes · API bookings")],
     impact_note="The monthly figure is the client's operational estimate across the group and individual travel teams. Itinerary planning is the one area still in progress: it needs some manual review.",
     problem=["Every trip the client sells involves dozens of suppliers, each confirming by email in its own format. Itineraries, group menus and payment matching were done by hand, and mistakes often surfaced weeks later.",
-             "Any automation had to be safe: the AI could never move money, cancel a booking or send a wrong itinerary on its own."],
-    solution="Eleven AI agents, each owning one part of the back office. The client's team now runs them day to day.",
+             "Rule-based automation couldn't cope, because the work needs judgement. And any AI had to be safe: it could never move money, cancel a booking or send a wrong itinerary on its own."],
+    solution="Eleven specialist agents, each owning one part of the back office, from booking emails to payment matching. The client's team now runs them day to day.",
     automated=[("Bookings", "supplier confirmations logged, transfers and supplier bookings made, by API or on supplier websites"),
                ("Itineraries", "group itineraries generated, individual itineraries built in chat, spreadsheets imported and exported"),
                ("Group dining", "menus planned against each restaurant's allergen list"),
