@@ -42,6 +42,9 @@ body{background:#F8F8F5}
 .c3-strip span{display:block;margin-top:12px;font-size:15.5px;line-height:1.45;color:#3A4757}
 .c3-foot{margin:28px 0 0;font-size:14.5px;line-height:1.55;color:#5B6675;max-width:900px}
 .c3-sec{padding:88px 0 0}
+.c3-ps{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.c3-ps h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:0}
+.c3-ps .c3-lead{font-size:18px}
 .c3-sec>h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:0}
 .c3-lead{margin:16px 0 0;font-size:19px;line-height:1.6;color:#3A4757;max-width:720px}
 .c3-ed{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px}
@@ -97,7 +100,7 @@ body{background:#F8F8F5}
 .c3-cta a:hover{background:#0B6457}
 .c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+@media (max-width:760px){.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 """
 
 JS = """
@@ -183,13 +186,12 @@ def render(p, img, cta):
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
 <div class="c3-imp"><div class="c3-big"><b>{big[0]}</b><span>{big[1]}</span></div><ul class="c3-four">{four}</ul></div>
 <p class="c3-foot">{p['impact_note']}</p></section>
-<section class="c3-sec"><h2>Problem statement</h2>{''.join(f'<p class="c3-lead">{x}</p>' for x in p['problem'])}</section>
-<section class="c3-sec"><h2>Solution</h2><p class="c3-lead">{p['solution']}</p><ul class="c3-agents">{agents}</ul></section>
+<section class="c3-sec"><h2>Inside the system</h2><p class="c3-lead">{p['demo_lead']}</p><div class="c3-figs">{figs}</div><p class="c3-note">{p['fig_note']}</p></section>
+<section class="c3-sec c3-ps"><div><h2>Problem statement</h2>{''.join(f'<p class="c3-lead">{x}</p>' for x in p['problem'])}</div>
+<div><h2>Solution</h2><p class="c3-lead">{p['solution']}</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">{p['built']}</p>
 <div class="c3-diagram">{diagram(p['agents'])}</div>
-<ol class="c3-flow">{flow}</ol>
 <div class="c3-stack">{stack}</div></section>
-<section class="c3-sec"><h2>Inside the system</h2><p class="c3-lead">{p['demo_lead']}</p><div class="c3-figs">{figs}</div><p class="c3-note">{p['fig_note']}</p></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe">{safe}</div></section>
 <section class="c3-cta"><h2>{cta[0]}</h2><p>{cta[1]}</p>{btn}</section>
 </div>"""
