@@ -290,7 +290,7 @@ BACKOFFICE = dict(
           ("Person approves", "Money, cancellations and anything uncertain")],
     stack=[("AI and orchestration", "Claude, OpenAI GPT and Gemini, with a router that assigns each request to a specialist agent"),
            ("Workflow automation", "n8n workflows, supplier API integrations and Playwright browser automation"),
-           ("Data", "The client's PHP and MySQL booking platform, used as the single source of truth"),
+           ("Data", "The client's PHP and MySQL booking platform as the single source of truth, with Qdrant for vector search"),
            ("Reliability and controls", "Automatic switching between AI providers, booking-system validation, a human approval queue and logs with personal data removed")],
     agent_jobs=[("Booking email intake", "Reads supplier booking emails and logs each confirmation against its booking."),
                 ("Auto-booking and status", "Tracks the status of every booking and books routine services automatically."),
