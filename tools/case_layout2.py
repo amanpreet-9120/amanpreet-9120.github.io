@@ -58,9 +58,20 @@ body{background:#F8F8F5}
 .c3-alist span{display:block;margin-top:3px;font-size:15.5px;line-height:1.55;color:#3A4757}
 .c3-tech{margin:48px 0 0}
 .c3-tech h3{font-size:18px;margin:0 0 18px}
-.c3-tech>div{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .c3-tech p{margin:0;font-size:15.5px;line-height:1.6;color:#24313F}
 .c3-tech b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:6px}
+.c3-arch{display:grid;grid-template-columns:1fr 260px;gap:12px}
+.c3-layers{display:flex;flex-direction:column;gap:12px}
+.c3-layers .ly{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:20px;background:#FFFFFF;border:1px solid #DDE3E1;border-radius:12px;padding:18px 22px}
+.c3-layers .ly:nth-child(2){background:#E6F2EF;border-color:#BFDCD4}
+.c3-arch .ln2{margin:0;font-size:15.5px;font-weight:700;color:#13233A}
+.c3-arch ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.c3-arch li{font-size:14.5px;padding:6px 12px;border-radius:999px;background:#F3F6F4;color:#24313F;border:1px solid #E1E7E5}
+.c3-layers .ly:nth-child(2) li{background:#FFFFFF}
+.c3-ctrl{background:#FFF8EC;border:1px solid #EBCB8B;border-radius:12px;padding:22px}
+.c3-ctrl .ln2{color:#13233A;margin-bottom:14px}
+.c3-ctrl ul{flex-direction:column;gap:10px}
+.c3-ctrl li{background:transparent;border:0;border-left:2px solid #D9A441;border-radius:0;padding:2px 0 2px 12px;color:#24313F;font-size:14.5px;line-height:1.45}
 .c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
 .c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
 .c3-strip li:first-child{padding-left:0;border-left:0}
@@ -106,55 +117,9 @@ body{background:#F8F8F5}
 @media (prefers-reduced-motion:no-preference){.c3-diagram.anim .ln{animation:c3d 1.1s ease-out both}.c3-diagram.anim .nd{animation:c3f .6s ease-out both}}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
-@media (max-width:980px){.c3-tech>div{grid-template-columns:1fr 1fr}.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
-.c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
-.c3-big b small{font-size:.34em;letter-spacing:-0.01em;margin-left:8px}
-.c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
-.c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
-.c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
-.c3-four li:nth-child(n+3){border-top:1px solid #DDE3E1}
-.c3-four b{display:block;font-size:clamp(32px,3.4vw,44px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
-.c3-four span{display:block;margin-top:10px;font-size:15.5px;color:#3A4757}
-.c3-sec>p.c3-k{margin:0 0 10px;font-size:15.5px;font-weight:700;color:#0E7C6B}
-.c3-agents{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:36px 0 0;padding:0;list-style:none}
-.c3-agents li{padding:14px 0;border-top:1px solid #DDE3E1;font-size:16.5px;color:#24313F}
-.c3-agents b{color:#0E7C6B;margin-right:10px;font-variant-numeric:tabular-nums}
-.c3-figs figure{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:center}
-.c3-figs figure:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
-.c3-figs figure:nth-child(even) a{order:2}
-.c3-figs figcaption h3{font-size:22px;margin:0 0 10px}
-.c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
-.c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
-.c3-cta a:hover{background:#0B6457}
-.c3-bars ul{list-style:none;margin:0;padding:0}
-.c3-bh{display:flex;justify-content:space-between;gap:16px;margin:0 0 6px;font-size:14px;color:#5B6675}
-.c3-bh .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px -1px 14px}
-.c3-bars i.b{background:#DDE3E1}.c3-bars i.a{background:#0E7C6B}
-.c3-bars li{display:grid;grid-template-columns:150px 1fr 112px 96px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #E6EAE8}
-.c3-bars li:first-child{border-top:0}
-.c3-bars .t{font-size:16px;font-weight:600;color:#13233A}
-.c3-bars .tr{position:relative;height:14px}
-.c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
-.c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
-.c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
-.c3-more{margin:40px 0 0;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
-.c3-more summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;font-weight:700;color:#13233A;display:flex;justify-content:space-between;align-items:center}
-.c3-more summary::-webkit-details-marker{display:none}
-.c3-more summary::after{content:"+";font-size:26px;font-weight:400;color:#0E7C6B;line-height:1}
-.c3-more[open] summary::after{content:"−"}
-.c3-more summary:focus-visible{outline:2px solid #0E7C6B;outline-offset:4px}
-.c3-alist{list-style:none;margin:0;padding:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
-.c3-alist li{padding:14px 0;border-top:1px solid #E6EAE8}
-.c3-alist b{display:block;font-size:16.5px;color:#13233A}
-.c3-alist span{display:block;margin-top:3px;font-size:15.5px;line-height:1.55;color:#3A4757}
-.c3-tech{margin:48px 0 0}
-.c3-tech h3{font-size:18px;margin:0 0 18px}
-.c3-tech>div{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.c3-tech p{margin:0;font-size:15.5px;line-height:1.6;color:#24313F}
-.c3-tech b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:6px}
-.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:980px){.c3-arch{grid-template-columns:1fr}.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.c3-alist,.c3-tech>div{grid-template-columns:1fr}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+@media (max-width:760px){.c3-alist{grid-template-columns:1fr}.c3-layers .ly{grid-template-columns:1fr;gap:10px}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 """
 
 JS = """
@@ -236,6 +201,11 @@ def render(p, img, cta):
         for t, b, a_ in p["bars"])
     flow = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["flow"])
     stack = "".join(f"<p><b>{a}</b>{b}</p>" for a, b in p["stack"])
+    layers = "".join(
+        f'<div class="ly"><p class="ln2">{n}</p><ul>' + "".join(f"<li>{c}</li>" for c in chips) + "</ul></div>"
+        for n, chips in p["layers"])
+    ctrl = "".join(f"<li>{c}</li>" for c in p["controls"])
+    stack_html = f'<div class="c3-arch"><div class="c3-layers">{layers}</div><div class="c3-ctrl"><p class="ln2">Reliability and controls</p><ul>{ctrl}</ul></div></div>'
     alist = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["agent_jobs"])
     figs = "".join(
         f'<figure><a class="pf-zoom" href="{img}{f}" aria-label="Open full size: {t}"><img src="{img}{f}" alt="{alt}" loading="lazy"></a><figcaption><h3>{t}</h3><p>{cap}</p></figcaption></figure>'
@@ -255,7 +225,7 @@ def render(p, img, cta):
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">{p['built']}</p>
 <div class="c3-diagram">{diagram(p['agent_tags'])}</div>
 <details class="c3-more"><summary>Meet the fourteen agents</summary><ul class="c3-alist">{alist}</ul></details>
-<div class="c3-tech"><h3>Technology</h3><div>{stack}</div></div></section>
+<div class="c3-tech"><h3>Technology stack</h3>{stack_html}</div></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe">{safe}</div></section>
 <section class="c3-cta"><h2>{cta[0]}</h2><p>{cta[1]}</p>{btn}</section>
 </div>"""
@@ -291,10 +261,12 @@ BACKOFFICE = dict(
           ("AI drafts", "The agent prepares the reply or action"),
           ("System checks", "Against bookings, contracts and allergen lists"),
           ("Person approves", "Money, cancellations and anything uncertain")],
-    stack=[("AI and orchestration", "Claude, OpenAI GPT and Gemini, with an orchestrator agent that assigns each request to a specialist"),
-           ("Workflow automation", "n8n workflows, supplier API integrations and Playwright browser automation"),
-           ("Data", "The client's PHP and MySQL booking platform as the single source of truth, with Qdrant for vector search"),
-           ("Reliability and controls", "Automatic switching between AI providers, booking-system validation, a human approval queue and logs with personal data removed")],
+    stack=[],
+    layers=[("Channels", ["Supplier, customer and bank email", "Supplier APIs", "Supplier websites", "Operations chat"]),
+            ("Orchestration and agents", ["Oskar orchestrator", "13 specialist agents", "Claude", "OpenAI GPT", "Gemini"]),
+            ("Automation", ["n8n workflows", "Supplier API integrations", "Playwright browser automation"]),
+            ("Data", ["PHP and MySQL booking platform", "Qdrant vector search"])],
+    controls=["Automatic switching between AI providers", "Every output checked against the booking system", "Human approval queue for money and risk", "Every action logged, personal data removed"],
     agent_jobs=[("Oskar · Orchestrator", "Reads each request and routes it to the right specialist agent."),
                 ("Emily · Booking emails", "Reads supplier booking emails and logs each confirmation against its booking."),
                 ("Alex · API bookings", "Books suppliers through their APIs and tracks the status of every booking."),
