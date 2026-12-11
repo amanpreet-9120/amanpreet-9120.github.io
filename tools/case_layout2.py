@@ -264,7 +264,7 @@ BACKOFFICE = dict(
     stack=[],
     layers=[("Integrations", ["Outlook email", "Supplier APIs", "Supplier websites via Playwright", "Client's booking platform (PHP, MySQL)"]),
             ("AI models", ["Claude", "OpenAI GPT", "Gemini"]),
-            ("Agents and workflows", ["Python agents", "n8n for selected workflows"]),
+            ("Agents and workflows", ["Python agents", "n8n"]),
             ("Data and retrieval", ["MySQL booking data", "Qdrant vector store"])],
     controls=["Retries and automatic fallback across AI providers", "Outputs validated against the booking system", "Tracing for every agent run", "Personal data redacted from logs"],
     agent_jobs=[("Oskar · Orchestrator", "Reads each request and routes it to the right specialist agent."),
