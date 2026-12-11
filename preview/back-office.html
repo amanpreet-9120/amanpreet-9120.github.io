@@ -94,8 +94,9 @@ body{background:#F8F8F5}
 .c3-client b{color:#13233A;font-weight:600}
 .c3-impact{padding:40px 0 56px;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
 .c3-kicker{margin:0 0 28px;font-size:15.5px;font-weight:700;color:#0E7C6B}
-.c3-imp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
-.c3-big b{display:block;font-size:clamp(64px,8.5vw,112px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700}
+.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
+.c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
+.c3-big b small{font-size:.34em;letter-spacing:-0.01em;margin-left:8px}
 .c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
 .c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
 .c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
@@ -113,6 +114,17 @@ body{background:#F8F8F5}
 .c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
 .c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
 .c3-cta a:hover{background:#0B6457}
+.c3-bars ul{list-style:none;margin:0;padding:0}
+.c3-bh{display:flex;justify-content:space-between;gap:16px;margin:0 0 6px;font-size:14px;color:#5B6675}
+.c3-bh .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px -1px 14px}
+.c3-bars i.b{background:#DDE3E1}.c3-bars i.a{background:#0E7C6B}
+.c3-bars li{display:grid;grid-template-columns:150px 1fr 112px 96px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-bars li:first-child{border-top:0}
+.c3-bars .t{font-size:16px;font-weight:600;color:#13233A}
+.c3-bars .tr{position:relative;height:14px}
+.c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
+.c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
+.c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
 .c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
 .c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
 .c3-strip li:first-child{padding-left:0;border-left:0}
@@ -158,8 +170,9 @@ body{background:#F8F8F5}
 @media (prefers-reduced-motion:no-preference){.c3-diagram.anim .ln{animation:c3d 1.1s ease-out both}.c3-diagram.anim .nd{animation:c3f .6s ease-out both}}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
-@media (max-width:980px){.c3-imp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
-.c3-big b{display:block;font-size:clamp(64px,8.5vw,112px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700}
+@media (max-width:980px){.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
+.c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
+.c3-big b small{font-size:.34em;letter-spacing:-0.01em;margin-left:8px}
 .c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
 .c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
 .c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
@@ -177,9 +190,20 @@ body{background:#F8F8F5}
 .c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
 .c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
 .c3-cta a:hover{background:#0B6457}
+.c3-bars ul{list-style:none;margin:0;padding:0}
+.c3-bh{display:flex;justify-content:space-between;gap:16px;margin:0 0 6px;font-size:14px;color:#5B6675}
+.c3-bh .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px -1px 14px}
+.c3-bars i.b{background:#DDE3E1}.c3-bars i.a{background:#0E7C6B}
+.c3-bars li{display:grid;grid-template-columns:150px 1fr 112px 96px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-bars li:first-child{border-top:0}
+.c3-bars .t{font-size:16px;font-weight:600;color:#13233A}
+.c3-bars .tr{position:relative;height:14px}
+.c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
+.c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
+.c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
 .c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+@media (max-width:760px){.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 </style></head>
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
@@ -187,7 +211,8 @@ body{background:#F8F8F5}
 <section class="c3-hero"><p class="c3-tag">Back-office AI agents · Travel</p><h1>An AI workforce powering complex back-office operations</h1><p class="c3-sub">Eleven specialist AI agents automate supplier communications, bookings, document processing and day-to-day operations, with people in control where it matters.</p>
 <p class="c3-client"><b>Client:</b> An award-winning inbound tour operator for Australia and New Zealand</p></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
-<div class="c3-imp"><div class="c3-big"><b>~400 h</b><span>Estimated staff hours saved per month across two operations teams</span></div><ul class="c3-four"><li><b>45 → 5</b><span>Minutes · Transfer bookings</span></li><li><b>60 → 10</b><span>Minutes · Supplier emails</span></li><li><b>45 → 10</b><span>Minutes · Menu preparation</span></li><li><b>20 → 5</b><span>Minutes · API bookings</span></li></ul></div>
+<div class="c3-imp"><div class="c3-big"><b>~400<small>hours</small></b><span>Estimated staff hours saved per month across two operations teams</span></div>
+<div class="c3-bars"><p class="c3-bh"><span>Minutes per task</span><span class="lg"><i class="b"></i>Before <i class="a"></i>After</span></p><ul><li><span class="t">Transfer bookings</span><span class="tr" aria-hidden="true"><i class="b" style="width:75.0%"></i><i class="a" style="width:8.3%"></i></span><span class="n"><b>45 → 5</b> min</span><span class="pc">89% faster</span></li><li><span class="t">Supplier emails</span><span class="tr" aria-hidden="true"><i class="b" style="width:100.0%"></i><i class="a" style="width:16.7%"></i></span><span class="n"><b>60 → 10</b> min</span><span class="pc">83% faster</span></li><li><span class="t">Menu preparation</span><span class="tr" aria-hidden="true"><i class="b" style="width:75.0%"></i><i class="a" style="width:16.7%"></i></span><span class="n"><b>45 → 10</b> min</span><span class="pc">78% faster</span></li><li><span class="t">API bookings</span><span class="tr" aria-hidden="true"><i class="b" style="width:33.3%"></i><i class="a" style="width:8.3%"></i></span><span class="n"><b>20 → 5</b> min</span><span class="pc">75% faster</span></li></ul></div></div>
 <p class="c3-foot">The monthly figure is the client's operational estimate across the group and individual travel teams. Itinerary planning is the one area still in progress: it needs some manual review.</p></section>
 <section class="c3-sec"><h2>Inside the system</h2><p class="c3-lead">A working version of the system, built on sample data so it can be shown without client information.</p><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/backoffice-routing.jpg" aria-label="Open full size: Agent orchestration"><img src="../images/work/backoffice-routing.jpg" alt="A supplier booking confirmation: what arrived, the checks the AI ran, and the booking update and reply it sent on its own." loading="lazy"></a><figcaption><h3>Agent orchestration</h3><p>A routine supplier confirmation is routed to the booking agent, checked against the booking system and completed with no one involved.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/backoffice-queue.jpg" aria-label="Open full size: Operations dashboard"><img src="../images/work/backoffice-queue.jpg" alt="The staff review queue: nine items waiting for a person, four finished by the AI, and zero actions taken without approval on money, allergies or contracts." loading="lazy"></a><figcaption><h3>Operations dashboard</h3><p>The review queue shows the team only the work that needs a person, already prepared, with the agent that raised it and why.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/backoffice-scam.jpg" aria-label="Open full size: Exception handling: a fraudulent payment request"><img src="../images/work/backoffice-scam.jpg" alt="An inbox where a suspicious email asking to mark an invoice paid is held for a person to review." loading="lazy"></a><figcaption><h3>Exception handling: a fraudulent payment request</h3><p>An email tries to trick the AI into marking an invoice paid and refunding money. It is held for a person, and the instructions are not followed.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/backoffice-menu.jpg" aria-label="Open full size: Exception handling: a severe food allergy"><img src="../images/work/backoffice-menu.jpg" alt="A group dinner menu for 24 guests with one severe nut allergy. An unsafe dessert was caught and swapped, and the email waits for approval." loading="lazy"></a><figcaption><h3>Exception handling: a severe food allergy</h3><p>An unsafe dessert is caught against the restaurant's allergen list and swapped before the menu goes out for approval.</p></figcaption></figure></div><p class="c3-note">Sample data throughout. Click any screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Every trip the client sells involves dozens of suppliers, each confirming by email in its own format. Itineraries, group menus and payment matching were done by hand, and mistakes often surfaced weeks later.</p><p class="c3-lead">Rule-based automation couldn't cope, because the work needs judgement. And any AI had to be safe: it could never move money, cancel a booking or send a wrong itinerary on its own.</p></div>

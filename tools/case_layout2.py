@@ -15,8 +15,9 @@ body{background:#F8F8F5}
 .c3-client b{color:#13233A;font-weight:600}
 .c3-impact{padding:40px 0 56px;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
 .c3-kicker{margin:0 0 28px;font-size:15.5px;font-weight:700;color:#0E7C6B}
-.c3-imp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
-.c3-big b{display:block;font-size:clamp(64px,8.5vw,112px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700}
+.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
+.c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
+.c3-big b small{font-size:.34em;letter-spacing:-0.01em;margin-left:8px}
 .c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
 .c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
 .c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
@@ -34,6 +35,17 @@ body{background:#F8F8F5}
 .c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
 .c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
 .c3-cta a:hover{background:#0B6457}
+.c3-bars ul{list-style:none;margin:0;padding:0}
+.c3-bh{display:flex;justify-content:space-between;gap:16px;margin:0 0 6px;font-size:14px;color:#5B6675}
+.c3-bh .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px -1px 14px}
+.c3-bars i.b{background:#DDE3E1}.c3-bars i.a{background:#0E7C6B}
+.c3-bars li{display:grid;grid-template-columns:150px 1fr 112px 96px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-bars li:first-child{border-top:0}
+.c3-bars .t{font-size:16px;font-weight:600;color:#13233A}
+.c3-bars .tr{position:relative;height:14px}
+.c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
+.c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
+.c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
 .c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
 .c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
 .c3-strip li:first-child{padding-left:0;border-left:0}
@@ -79,8 +91,9 @@ body{background:#F8F8F5}
 @media (prefers-reduced-motion:no-preference){.c3-diagram.anim .ln{animation:c3d 1.1s ease-out both}.c3-diagram.anim .nd{animation:c3f .6s ease-out both}}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
-@media (max-width:980px){.c3-imp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
-.c3-big b{display:block;font-size:clamp(64px,8.5vw,112px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700}
+@media (max-width:980px){.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
+.c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
+.c3-big b small{font-size:.34em;letter-spacing:-0.01em;margin-left:8px}
 .c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
 .c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
 .c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
@@ -98,9 +111,20 @@ body{background:#F8F8F5}
 .c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
 .c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
 .c3-cta a:hover{background:#0B6457}
+.c3-bars ul{list-style:none;margin:0;padding:0}
+.c3-bh{display:flex;justify-content:space-between;gap:16px;margin:0 0 6px;font-size:14px;color:#5B6675}
+.c3-bh .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px -1px 14px}
+.c3-bars i.b{background:#DDE3E1}.c3-bars i.a{background:#0E7C6B}
+.c3-bars li{display:grid;grid-template-columns:150px 1fr 112px 96px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-bars li:first-child{border-top:0}
+.c3-bars .t{font-size:16px;font-weight:600;color:#13233A}
+.c3-bars .tr{position:relative;height:14px}
+.c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
+.c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
+.c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
 .c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+@media (max-width:760px){.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 """
 
 JS = """
@@ -171,7 +195,12 @@ def diagram(agents):
 
 def render(p, img, cta):
     big = p["impact"][0]
-    four = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["impact"][1:])
+    four = ""
+    mx = max(b for _, b, _ in p["bars"])
+    bars = "".join(
+        f'<li><span class="t">{t}</span><span class="tr" aria-hidden="true"><i class="b" style="width:{b/mx*100:.1f}%"></i><i class="a" style="width:{a_/mx*100:.1f}%"></i></span>'
+        f'<span class="n"><b>{b} → {a_}</b> min</span><span class="pc">{round((b-a_)/b*100)}% faster</span></li>'
+        for t, b, a_ in p["bars"])
     flow = "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in p["flow"])
     agents = "".join(f"<li><b>{i+1:02d}</b>{a}</li>" for i, a in enumerate(p["agents"]))
     stack = "".join(f"<p><b>{a}</b>{b}</p>" for a, b in p["stack"])
@@ -184,7 +213,8 @@ def render(p, img, cta):
 <section class="c3-hero"><p class="c3-tag">{p['tag']}</p><h1>{p['title']}</h1><p class="c3-sub">{p['sub']}</p>
 <p class="c3-client"><b>Client:</b> {p['client']}</p></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
-<div class="c3-imp"><div class="c3-big"><b>{big[0]}</b><span>{big[1]}</span></div><ul class="c3-four">{four}</ul></div>
+<div class="c3-imp"><div class="c3-big"><b>{big[0]}</b><span>{big[1]}</span></div>
+<div class="c3-bars"><p class="c3-bh"><span>Minutes per task</span><span class="lg"><i class="b"></i>Before <i class="a"></i>After</span></p><ul>{bars}</ul></div></div>
 <p class="c3-foot">{p['impact_note']}</p></section>
 <section class="c3-sec"><h2>Inside the system</h2><p class="c3-lead">{p['demo_lead']}</p><div class="c3-figs">{figs}</div><p class="c3-note">{p['fig_note']}</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2>{''.join(f'<p class="c3-lead">{x}</p>' for x in p['problem'])}</div>
@@ -202,11 +232,12 @@ BACKOFFICE = dict(
     title="An AI workforce powering complex back-office operations",
     sub="Eleven specialist AI agents automate supplier communications, bookings, document processing and day-to-day operations, with people in control where it matters.",
     client="An award-winning inbound tour operator for Australia and New Zealand",
-    impact=[("~400 h", "Estimated staff hours saved per month across two operations teams"),
+    impact=[("~400<small>hours</small>", "Estimated staff hours saved per month across two operations teams"),
             ("45 → 5", "Minutes · Transfer bookings"),
             ("60 → 10", "Minutes · Supplier emails"),
             ("45 → 10", "Minutes · Menu preparation"),
             ("20 → 5", "Minutes · API bookings")],
+    bars=[("Transfer bookings", 45, 5), ("Supplier emails", 60, 10), ("Menu preparation", 45, 10), ("API bookings", 20, 5)],
     impact_note="The monthly figure is the client's operational estimate across the group and individual travel teams. Itinerary planning is the one area still in progress: it needs some manual review.",
     problem=["Every trip the client sells involves dozens of suppliers, each confirming by email in its own format. Itineraries, group menus and payment matching were done by hand, and mistakes often surfaced weeks later.",
              "Rule-based automation couldn't cope, because the work needs judgement. And any AI had to be safe: it could never move money, cancel a booking or send a wrong itinerary on its own."],
