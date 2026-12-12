@@ -33,8 +33,8 @@ VERSIONS = {
                                 "../index.html#contact", "Discuss an AI automation project")),
     "upwork": dict(dir=ROOT / "upwork" / "work", img="../../images/work/",
                    cta=lambda p: (p.get("cta_title", "Have a similar project in mind?"),
-                                  "Reply to my proposal on Upwork and I'll walk you through how this could work for your team.",
-                                  "", "")),
+                                  p.get("cta_text", "Let's talk about how AI could work for your team, while keeping your people in control."),
+                                  "", "Reply to my proposal on Upwork and I'll walk you through how this could work for your team.")),
 }
 
 
