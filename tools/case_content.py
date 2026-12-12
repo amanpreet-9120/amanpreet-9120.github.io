@@ -335,8 +335,8 @@ STACKS = {
         controls=["Tools tagged read-only or data-changing", "Bearer-token access on the hosted endpoint", "Parallel reads, caching and rate-limit retries", "Tool-call logging: time, size, errors", "29 tests through a real MCP client"]),
     "mcp-bigquery": dict(
         layers=[("Integrations", ["Google BigQuery"], "Where the company data lives"),
-                ("Agent interface", ["Claude over MCP"], "A short list of safe actions Claude can call"),
-                ("Agent runtime and orchestration", ["Python", "LangGraph", "FastAPI", "Google Cloud Run"], "Works out the question, plans, checks and writes the SQL"),
+                ("Agent interface", ["MCP server", "Named tools: briefing, about, usage"], "A short list of safe actions Claude can call"),
+                ("Agent runtime and orchestration", ["Python", "LangGraph", "FastAPI", "sqlglot SQL validation", "Google Cloud Run (private network)"], "Works out the question, plans, checks and writes the SQL"),
                 ("AI models", ["OpenAI GPT", "Vertex AI Gemini, a separate route for sensitive answers"], "Understand the question and write the query and answer"),
                 ("Data and retrieval", ["Postgres", "Qdrant"], "Platform data and search"),
                 ("Observability", ["LangSmith tracing"], "Every step can be traced")],
@@ -412,8 +412,8 @@ ARCH = {
     "mcp-bigquery": dict(
         arch=[("Where users ask", "Claude", ["Claude Desktop", "Claude Code"]),
               ("Agent interface", "MCP server", ["A short list of safe actions"]),
-              ("AI engine", "LangGraph on Cloud Run", ["Understands the question", "Plans the query", "Checks the plan", "Writes the SQL"], "ai"),
-              ("Access layer", "Data API", ["Knows who is asking", "Masks customer figures", "Estimates query cost first"], "human"),
+              ("AI engine", "LangGraph on Cloud Run", ["Router", "Planner", "Plan judge", "SQL composer", "SQL validated with sqlglot"], "ai"),
+              ("Access layer", "Data API", ["Service key plus the acting user", "Masks customer figures", "Estimates query cost first"], "human"),
               ("Warehouse", "Google BigQuery", ["Runs only within cost limits", "Returns only permitted data"])],
         arch_band="OpenAI GPT, and Vertex AI Gemini for sensitive answers  ·  Postgres and Qdrant  ·  every step traced in LangSmith"),
     "product-discovery": dict(
@@ -454,24 +454,52 @@ ARCH = {
 }
 
 DEEP = {
+    "mcp-bigquery": dict(deep=dict(
+        title="Under the hood",
+        intro="How a plain-English question becomes a query that is checked, permitted and affordable before anything runs.",
+        blocks=[
+            dict(type="steps", title="From question to SQL", items=[
+                ("Router", "Decides how the question should be handled", "ai"),
+                ("Planner", "Plans which data and steps are needed", "ai"),
+                ("Plan judge", "Checks the plan before any SQL is written", "ai"),
+                ("SQL composer", "Writes the SQL from the checked plan", "ai"),
+                ("SQL check", "The SQL is parsed and validated with sqlglot", "chk"),
+                ("Cost check", "The scan is estimated; over the limit, it stops", "chk"),
+                ("Data API", "Runs it with the platform's key plus the acting user"),
+                ("BigQuery", "Returns only what that person may see")],
+                note="The first four stages are nodes in a LangGraph pipeline, running on Cloud Run inside a private network."),
+            dict(type="points", title="Permissions are enforced outside the model", items=[
+                ("The AI never decides who sees what", "Every data request goes through the platform's own data API with its service key plus the person asking, so access rules are applied by the platform, not by a model."),
+                ("Customer figures are masked", "Customer numbers are masked before a model writes anything, and sensitive answers run on a separate Vertex AI route."),
+                ("A private network", "The engine runs on Cloud Run inside a private network (VPC)."),
+                ("Every step is traced", "LangSmith records each stage, so any answer can be traced back to its plan and SQL.")]),
+            dict(type="calls", title="A query stopped for cost", in_label="The question", out_label="What the user sees", items=[
+                ("Full order history export", 'Show me every order line for every customer\nsince 2019, broken down by day.', "Not run: over the cost limit\n\nThis query would scan about 3.1 TB. Your limit is\n200 GB per question, so nothing was charged.\n\nTwo cheaper ways to get what you're likely after:\n  1. Monthly order totals per customer since 2019   38 GB\n  2. Every order line, by day, last 90 days         64 GB")],
+                note="Example with made-up figures, matching the screen above. Nothing is charged when a query is stopped."),
+            dict(type="points", title="Stopping incorrect or unauthorised SQL", items=[
+                ("A checked plan before any SQL", "The plan judge reviews each plan before SQL is written, and the plan is shown before anything runs."),
+                ("SQL validated before it runs", "Generated SQL is parsed and validated with sqlglot before it runs."),
+                ("Only permitted data comes back", "Even a valid query runs as the person asking, through the platform's data API."),
+                ("Three safe trial modes", "Dry runs with a stand-in model, plan-only runs that validate SQL without running it, and consent runs where a person approves each query.")])])),
     "sales-assistant": dict(deep=dict(
         title="Under the hood",
         intro="The tools, calls and read/write rules below come straight from the open-source version of this assistant.",
         links=[("View the code on GitHub", GH + "crm-mcp-server")],
-        tools=[("search_deals", "Find deals by company, stage, owner, value, inactivity or close date", "Read-only", "r"),
+        blocks=[
+            dict(type="table", title="The six MCP tools", cols=("Tool", "What it does", "Access"), rows=[("search_deals", "Find deals by company, stage, owner, value, inactivity or close date", "Read-only", "r"),
                ("get_account", "One company: contacts, decision makers, deals and the 10 latest activities", "Read-only", "r"),
                ("get_pipeline_summary", "Totals by stage, open pipeline, weighted forecast and win rate", "Read-only", "r"),
                ("get_deals_needing_attention", "Open deals that need action, ranked, each with plain-English reasons", "Read-only", "r"),
                ("log_activity", "Record a call, email, meeting or note, and set the next step", "Writes", "w"),
                ("update_deal", "Change a deal's stage, value or close date, with a preview first", "Writes · preview first", "d")],
-        tools_note="Alongside the tools, the server offers the sales playbook as a resource (crm://playbook) and a weekly pipeline review as a prompt.",
-        calls=[("1. Which deals need attention?", '{\n  "tool": "get_deals_needing_attention",\n  "arguments": { "limit": 2 }\n}', '{\n  "as_of": "2026-12-12",\n  "flagged_deals": 13,\n  "value_at_risk": 417000,\n  "deals": [\n    {\n      "deal_id": 24,\n      "company": "Meridian Hotels",\n      "value": 72000,\n      "stage": "proposal",\n      "owner": "Sofia Alvarez",\n      "priority": "high",\n      "reasons": [\n        "No activity for 15 days (limit for \'proposal\' is 10)",\n        "Expected close date passed 4 days ago",\n        "No next step scheduled"\n      ]\n    },\n    ...\n  ]\n}'),
+                 note="Alongside the tools, the server offers the sales playbook as a resource (crm://playbook) and a weekly pipeline review as a prompt."),
+            dict(type="calls", title="A real call and response", items=[("1. Which deals need attention?", '{\n  "tool": "get_deals_needing_attention",\n  "arguments": { "limit": 2 }\n}', '{\n  "as_of": "2026-12-12",\n  "flagged_deals": 13,\n  "value_at_risk": 417000,\n  "deals": [\n    {\n      "deal_id": 24,\n      "company": "Meridian Hotels",\n      "value": 72000,\n      "stage": "proposal",\n      "owner": "Sofia Alvarez",\n      "priority": "high",\n      "reasons": [\n        "No activity for 15 days (limit for \'proposal\' is 10)",\n        "Expected close date passed 4 days ago",\n        "No next step scheduled"\n      ]\n    },\n    ...\n  ]\n}'),
                ("2. Move a deal to negotiation", '{\n  "tool": "update_deal",\n  "arguments": { "deal_id": 24, "stage": "negotiation" }\n}', '{\n  "status": "preview",\n  "deal_id": 24,\n  "company": "Meridian Hotels",\n  "changes": {\n    "stage": { "from": "proposal", "to": "negotiation" }\n  },\n  "forecast_impact": 18000,\n  "next": "Show this to the user. If they approve, call\n           update_deal again with confirm=true."\n}')],
-        calls_note="Real responses from the server's built-in sample CRM, shortened. The second call changes nothing: it returns a preview, including the effect on the weighted forecast.",
-        separation=[("Every tool is labelled", "Each tool carries MCP annotations. Four are marked read-only; the two that change data are marked as writes, and update_deal also as destructive, so Claude can ask the rep before using them."),
+                 note="Real responses from the server's built-in sample CRM, shortened. The second call changes nothing: it returns a preview, including the effect on the weighted forecast."),
+            dict(type="points", title="How reads and writes are kept apart", items=[("Every tool is labelled", "Each tool carries MCP annotations. Four are marked read-only; the two that change data are marked as writes, and update_deal also as destructive, so Claude can ask the rep before using them."),
                     ("Preview, then confirm", "update_deal is two-step by design. Without confirm=true it only returns a preview of the change; it writes to the CRM only when called again after the rep approves."),
                     ("A server-side read-only switch", "With CRM_READ_ONLY=1, both write tools refuse to run on the server, whatever the client asks. It's how the demo is shared safely."),
-                    ("Inputs are checked in code", "Write tools reject past dates, next steps on closed deals, empty or overlong notes, and changes that would reopen a won or lost deal.")]))
+                    ("Inputs are checked in code", "Write tools reject past dates, next steps on closed deals, empty or overlong notes, and changes that would reopen a won or lost deal.")])]))
 }
 for _p in PROJECTS:
     _p.update(STACKS.get(_p["slug"], {}))

@@ -86,6 +86,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -173,10 +175,17 @@ body{background:#F8F8F5}
 .c3-deep .acc{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .c3-deep .acc.r{background:#E6F2EF;color:#0E7C6B}.c3-deep .acc.w{background:#FFF4E0;color:#8A5A00}.c3-deep .acc.d{background:#FDE8E4;color:#A23B26}
 .c3-deep .calls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.c3-deep .calls.one{grid-template-columns:1fr;max-width:760px}
 .c3-deep .call{background:#fff;border:1px solid #DDE3E1;border-radius:12px;padding:18px 20px;min-width:0}
 .c3-deep .call h4{margin:0 0 10px;font-size:16.5px}
 .c3-deep .lbl{margin:12px 0 6px;font-size:12.5px;font-weight:700;color:#0E7C6B}
 .c3-deep pre{margin:0;background:#F3F6F4;border-radius:8px;padding:12px 14px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#13233A;overflow-x:auto;white-space:pre}
+.c3-deep .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:st}
+.c3-deep .steps li{counter-increment:st;background:#fff;border:1px solid #DDE3E1;border-radius:12px;padding:16px 18px}
+.c3-deep .steps li::before{content:counter(st,decimal-leading-zero);display:block;font-size:13px;font-weight:700;color:#0E7C6B;margin-bottom:6px}
+.c3-deep .steps li.ai{background:#13233A;border-color:#13233A}.c3-deep .steps li.ai b{color:#fff}.c3-deep .steps li.ai span{color:#C7D3DD}.c3-deep .steps li.ai::before{color:#7FD1BF}
+.c3-deep .steps li.chk{background:#FFF4E0;border-color:#EBCB8B}
+.c3-deep .steps b{display:block;font-size:16px;color:#13233A}.c3-deep .steps span{display:block;margin-top:4px;font-size:14.5px;line-height:1.5;color:#3A4757}
 .c3-deep .sep{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 40px}
 .c3-deep .sep div{border-top:2px solid #0E7C6B;padding-top:14px}
 .c3-deep .sep h4{margin:0 0 6px;font-size:17px}.c3-deep .sep p{margin:0;font-size:16px;line-height:1.6;color:#3A4757}
@@ -226,7 +235,7 @@ body{background:#F8F8F5}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
 @media (max-width:980px){.c3-arch{grid-template-columns:1fr}.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:860px){.c3-deep .calls,.c3-deep .sep{grid-template-columns:1fr}.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.c3-deep .calls,.c3-deep .sep{grid-template-columns:1fr}.c3-deep .steps{grid-template-columns:1fr 1fr}.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.c3-big b{white-space:normal;font-size:clamp(52px,15vw,72px)}.c3-alist{grid-template-columns:1fr}.c3-layers .ly{grid-template-columns:1fr;gap:10px}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 
 a.pf-zoom{display:block;cursor:zoom-in}
@@ -249,11 +258,11 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Claude needed a safe way to reach the platform's features and data. Customer figures are sensitive, and access differs per user.</p><p class="c3-lead">Warehouse queries cost money, and the AI can misread a question.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">An MCP connector gives Claude a short list of safe actions. Each question goes to the platform's AI engine, which works out the question, plans the query, checks the plan and writes the SQL for the person asking.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the MCP server, the query-planning engine and the per-user access layer.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 377" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Answers from company data in seconds, straight from Claude" font-family="Inter,system-ui,sans-serif">
+<div class="c3-diagram"><svg viewBox="0 0 1200 401" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Answers from company data in seconds, straight from Claude" font-family="Inter,system-ui,sans-serif">
 <defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
 <g class="nd" style="animation-delay:0.0s">
 <text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Where users ask</text>
-<rect x="40" y="44" width="197" height="213" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="40" y="44" width="197" height="237" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Claude</text>
 <line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
@@ -261,52 +270,55 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <circle cx="62" cy="141" r="3" fill="#0E7C6B"/>
 <text x="72" y="145" font-size="13" fill="#3A4757">Claude Code</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M240 150.5 L268 150.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.1s" d="M240 162.5 L268 162.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.12s">
 <text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Agent interface</text>
-<rect x="271" y="44" width="197" height="213" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="271" y="44" width="197" height="237" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="289" y="78" font-size="16.5" font-weight="700" fill="#13233A">MCP server</text>
 <line x1="289" y1="101" x2="450" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="293" cy="117" r="3" fill="#0E7C6B"/>
 <text x="303" y="121" font-size="13" fill="#3A4757">A short list of safe</text>
 <text x="303" y="138" font-size="13" fill="#3A4757">actions</text>
 </g>
-<path class="ln" style="animation-delay:0.22s" d="M471 150.5 L499 150.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.22s" d="M471 162.5 L499 162.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.24s">
 <text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">AI engine</text>
-<rect x="502" y="44" width="197" height="213" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<rect x="502" y="44" width="197" height="237" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
 <text x="520" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">LangGraph on Cloud</text>
 <text x="520" y="99" font-size="16.5" font-weight="700" fill="#FFFFFF">Run</text>
 <line x1="520" y1="122" x2="680" y2="122" stroke="#2E4560" stroke-width="1"/>
 <circle cx="524" cy="138" r="3" fill="#7FD1BF"/>
-<text x="534" y="142" font-size="13" fill="#C7D3DD">Understands the</text>
-<text x="534" y="159" font-size="13" fill="#C7D3DD">question</text>
-<circle cx="524" cy="179" r="3" fill="#7FD1BF"/>
-<text x="534" y="183" font-size="13" fill="#C7D3DD">Plans the query</text>
-<circle cx="524" cy="203" r="3" fill="#7FD1BF"/>
-<text x="534" y="207" font-size="13" fill="#C7D3DD">Checks the plan</text>
-<circle cx="524" cy="227" r="3" fill="#7FD1BF"/>
-<text x="534" y="231" font-size="13" fill="#C7D3DD">Writes the SQL</text>
+<text x="534" y="142" font-size="13" fill="#C7D3DD">Router</text>
+<circle cx="524" cy="162" r="3" fill="#7FD1BF"/>
+<text x="534" y="166" font-size="13" fill="#C7D3DD">Planner</text>
+<circle cx="524" cy="186" r="3" fill="#7FD1BF"/>
+<text x="534" y="190" font-size="13" fill="#C7D3DD">Plan judge</text>
+<circle cx="524" cy="210" r="3" fill="#7FD1BF"/>
+<text x="534" y="214" font-size="13" fill="#C7D3DD">SQL composer</text>
+<circle cx="524" cy="234" r="3" fill="#7FD1BF"/>
+<text x="534" y="238" font-size="13" fill="#C7D3DD">SQL validated with</text>
+<text x="534" y="255" font-size="13" fill="#C7D3DD">sqlglot</text>
 </g>
-<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 150.5 L729 150.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 162.5 L729 162.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.36s">
 <text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Access layer</text>
-<rect x="732" y="44" width="197" height="213" rx="14" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
+<rect x="732" y="44" width="197" height="237" rx="14" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
 <text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">Data API</text>
 <line x1="750" y1="101" x2="911" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="754" cy="117" r="3" fill="#0E7C6B"/>
-<text x="764" y="121" font-size="13" fill="#3A4757">Knows who is asking</text>
-<circle cx="754" cy="141" r="3" fill="#0E7C6B"/>
-<text x="764" y="145" font-size="13" fill="#3A4757">Masks customer</text>
-<text x="764" y="162" font-size="13" fill="#3A4757">figures</text>
-<circle cx="754" cy="182" r="3" fill="#0E7C6B"/>
-<text x="764" y="186" font-size="13" fill="#3A4757">Estimates query cost</text>
-<text x="764" y="203" font-size="13" fill="#3A4757">first</text>
+<text x="764" y="121" font-size="13" fill="#3A4757">Service key plus the</text>
+<text x="764" y="138" font-size="13" fill="#3A4757">acting user</text>
+<circle cx="754" cy="158" r="3" fill="#0E7C6B"/>
+<text x="764" y="162" font-size="13" fill="#3A4757">Masks customer</text>
+<text x="764" y="179" font-size="13" fill="#3A4757">figures</text>
+<circle cx="754" cy="199" r="3" fill="#0E7C6B"/>
+<text x="764" y="203" font-size="13" fill="#3A4757">Estimates query cost</text>
+<text x="764" y="220" font-size="13" fill="#3A4757">first</text>
 </g>
-<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 150.5 L960 150.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 162.5 L960 162.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.48s">
 <text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Warehouse</text>
-<rect x="963" y="44" width="197" height="213" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="963" y="44" width="197" height="237" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">Google BigQuery</text>
 <line x1="981" y1="101" x2="1142" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="985" cy="117" r="3" fill="#0E7C6B"/>
@@ -316,16 +328,26 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="995" y="162" font-size="13" fill="#3A4757">Returns only</text>
 <text x="995" y="179" font-size="13" fill="#3A4757">permitted data</text>
 </g>
-<g class="nd" style="animation-delay:0.6s"><rect x="40" y="291" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
-<text x="600" y="326" text-anchor="middle" font-size="13.5" fill="#24313F">OpenAI GPT, and Vertex AI Gemini for sensitive answers  ·  Postgres and Qdrant  ·  every step traced in LangSmith</text></g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="315" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="350" text-anchor="middle" font-size="13.5" fill="#24313F">OpenAI GPT, and Vertex AI Gemini for sensitive answers  ·  Postgres and Qdrant  ·  every step traced in LangSmith</text></g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where the company data lives</span></p><ul><li>Google BigQuery</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">A short list of safe actions Claude can call</span></p><ul><li>Claude over MCP</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Works out the question, plans, checks and writes the SQL</span></p><ul><li>Python</li><li>LangGraph</li><li>FastAPI</li><li>Google Cloud Run</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Understand the question and write the query and answer</span></p><ul><li>OpenAI GPT</li><li>Vertex AI Gemini, a separate route for sensitive answers</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">Platform data and search</span></p><ul><li>Postgres</li><li>Qdrant</li></ul></div><div class="ly"><p class="ln2">Observability<span class="lyd">Every step can be traced</span></p><ul><li>LangSmith tracing</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>User identity carried on every data request</li><li>Customer figures masked before generation</li><li>Query cost estimated before execution</li><li>Dry-run, plan-only and approval trial modes</li></ul></div></div></div></section>
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where the company data lives</span></p><ul><li>Google BigQuery</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">A short list of safe actions Claude can call</span></p><ul><li>MCP server</li><li>Named tools: briefing, about, usage</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Works out the question, plans, checks and writes the SQL</span></p><ul><li>Python</li><li>LangGraph</li><li>FastAPI</li><li>sqlglot SQL validation</li><li>Google Cloud Run (private network)</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Understand the question and write the query and answer</span></p><ul><li>OpenAI GPT</li><li>Vertex AI Gemini, a separate route for sensitive answers</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">Platform data and search</span></p><ul><li>Postgres</li><li>Qdrant</li></ul></div><div class="ly"><p class="ln2">Observability<span class="lyd">Every step can be traced</span></p><ul><li>LangSmith tracing</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>User identity carried on every data request</li><li>Customer figures masked before generation</li><li>Query cost estimated before execution</li><li>Dry-run, plan-only and approval trial modes</li></ul></div></div></div></section>
+<section class="c3-sec c3-deep"><h2>Under the hood</h2><p class="c3-lead">How a plain-English question becomes a query that is checked, permitted and affordable before anything runs.</p><h3>From question to SQL</h3><ol class="steps"><li class="ai"><b>Router</b><span>Decides how the question should be handled</span></li><li class="ai"><b>Planner</b><span>Plans which data and steps are needed</span></li><li class="ai"><b>Plan judge</b><span>Checks the plan before any SQL is written</span></li><li class="ai"><b>SQL composer</b><span>Writes the SQL from the checked plan</span></li><li class="chk"><b>SQL check</b><span>The SQL is parsed and validated with sqlglot</span></li><li class="chk"><b>Cost check</b><span>The scan is estimated; over the limit, it stops</span></li><li class=""><b>Data API</b><span>Runs it with the platform's key plus the acting user</span></li><li class=""><b>BigQuery</b><span>Returns only what that person may see</span></li></ol><p class="c3-note">The first four stages are nodes in a LangGraph pipeline, running on Cloud Run inside a private network.</p><h3>Permissions are enforced outside the model</h3><div class="sep"><div><h4>The AI never decides who sees what</h4><p>Every data request goes through the platform's own data API with its service key plus the person asking, so access rules are applied by the platform, not by a model.</p></div><div><h4>Customer figures are masked</h4><p>Customer numbers are masked before a model writes anything, and sensitive answers run on a separate Vertex AI route.</p></div><div><h4>A private network</h4><p>The engine runs on Cloud Run inside a private network (VPC).</p></div><div><h4>Every step is traced</h4><p>LangSmith records each stage, so any answer can be traced back to its plan and SQL.</p></div></div><h3>A query stopped for cost</h3><div class="calls one"><div class="call"><h4>Full order history export</h4><p class="lbl">The question</p><pre>Show me every order line for every customer
+since 2019, broken down by day.</pre><p class="lbl">What the user sees</p><pre>Not run: over the cost limit
 
+This query would scan about 3.1 TB. Your limit is
+200 GB per question, so nothing was charged.
+
+Two cheaper ways to get what you&#x27;re likely after:
+  1. Monthly order totals per customer since 2019   38 GB
+  2. Every order line, by day, last 90 days         64 GB</pre></div></div><p class="c3-note">Example with made-up figures, matching the screen above. Nothing is charged when a query is stopped.</p><h3>Stopping incorrect or unauthorised SQL</h3><div class="sep"><div><h4>A checked plan before any SQL</h4><p>The plan judge reviews each plan before SQL is written, and the plan is shown before anything runs.</p></div><div><h4>SQL validated before it runs</h4><p>Generated SQL is parsed and validated with sqlglot before it runs.</p></div><div><h4>Only permitted data comes back</h4><p>Even a valid query runs as the person asking, through the platform's data API.</p></div><div><h4>Three safe trial modes</h4><p>Dry runs with a stand-in model, plan-only runs that validate SQL without running it, and consent runs where a person approves each query.</p></div></div></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>People see only what they're allowed to</h3><p>Every data request carries the person asking, so each user sees only their own data.</p></div><div><h3>Figures masked from the model</h3><p>Customer numbers are masked before a model writes, and sensitive answers run on a separate route.</p></div><div><h3>No surprise query bills</h3><p>A query over the cost limit is stopped with a clear message, and cheaper options are offered.</p></div></div></section>
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 

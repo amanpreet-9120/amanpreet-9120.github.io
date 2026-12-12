@@ -91,10 +91,17 @@ body{background:#F8F8F5}
 .c3-deep .acc{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .c3-deep .acc.r{background:#E6F2EF;color:#0E7C6B}.c3-deep .acc.w{background:#FFF4E0;color:#8A5A00}.c3-deep .acc.d{background:#FDE8E4;color:#A23B26}
 .c3-deep .calls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.c3-deep .calls.one{grid-template-columns:1fr;max-width:760px}
 .c3-deep .call{background:#fff;border:1px solid #DDE3E1;border-radius:12px;padding:18px 20px;min-width:0}
 .c3-deep .call h4{margin:0 0 10px;font-size:16.5px}
 .c3-deep .lbl{margin:12px 0 6px;font-size:12.5px;font-weight:700;color:#0E7C6B}
 .c3-deep pre{margin:0;background:#F3F6F4;border-radius:8px;padding:12px 14px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#13233A;overflow-x:auto;white-space:pre}
+.c3-deep .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:st}
+.c3-deep .steps li{counter-increment:st;background:#fff;border:1px solid #DDE3E1;border-radius:12px;padding:16px 18px}
+.c3-deep .steps li::before{content:counter(st,decimal-leading-zero);display:block;font-size:13px;font-weight:700;color:#0E7C6B;margin-bottom:6px}
+.c3-deep .steps li.ai{background:#13233A;border-color:#13233A}.c3-deep .steps li.ai b{color:#fff}.c3-deep .steps li.ai span{color:#C7D3DD}.c3-deep .steps li.ai::before{color:#7FD1BF}
+.c3-deep .steps li.chk{background:#FFF4E0;border-color:#EBCB8B}
+.c3-deep .steps b{display:block;font-size:16px;color:#13233A}.c3-deep .steps span{display:block;margin-top:4px;font-size:14.5px;line-height:1.5;color:#3A4757}
 .c3-deep .sep{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 40px}
 .c3-deep .sep div{border-top:2px solid #0E7C6B;padding-top:14px}
 .c3-deep .sep h4{margin:0 0 6px;font-size:17px}.c3-deep .sep p{margin:0;font-size:16px;line-height:1.6;color:#3A4757}
@@ -144,7 +151,7 @@ body{background:#F8F8F5}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
 @media (max-width:980px){.c3-arch{grid-template-columns:1fr}.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:860px){.c3-deep .calls,.c3-deep .sep{grid-template-columns:1fr}.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.c3-deep .calls,.c3-deep .sep{grid-template-columns:1fr}.c3-deep .steps{grid-template-columns:1fr 1fr}.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.c3-big b{white-space:normal;font-size:clamp(52px,15vw,72px)}.c3-alist{grid-template-columns:1fr}.c3-layers .ly{grid-template-columns:1fr;gap:10px}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 """
 
@@ -453,15 +460,27 @@ def render(p, img, cta):
     deep_html = ""
     if p.get("deep"):
         dp = p["deep"]
-        rows = "".join(f'<tr><td><code>{n}</code></td><td>{d}</td><td><span class="acc {c}">{a}</span></td></tr>' for n, d, a, c in dp["tools"])
-        calls = "".join(f'<div class="call"><h4>{t}</h4><p class="lbl">Tool call</p><pre>{html.escape(rq)}</pre><p class="lbl">Response</p><pre>{html.escape(rs)}</pre></div>' for t, rq, rs in dp["calls"])
-        sep = "".join(f"<div><h4>{a}</h4><p>{b}</p></div>" for a, b in dp["separation"])
+        parts = []
+        for b in dp["blocks"]:
+            kind = b["type"]
+            h = f'<h3>{b["title"]}</h3>' if b.get("title") else ""
+            if kind == "table":
+                rows = "".join(f'<tr><td><code>{n}</code></td><td>{d}</td><td><span class="acc {c}">{a}</span></td></tr>' for n, d, a, c in b["rows"])
+                body = f'<div class="tbl"><table><thead><tr><th>{b["cols"][0]}</th><th>{b["cols"][1]}</th><th>{b["cols"][2]}</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            elif kind == "calls":
+                body = f'<div class="calls{" one" if len(b["items"]) == 1 else ""}">' + "".join(
+                    f'<div class="call"><h4>{t}</h4><p class="lbl">{b.get("in_label", "Tool call")}</p><pre>{html.escape(rq)}</pre><p class="lbl">{b.get("out_label", "Response")}</p><pre>{html.escape(rs)}</pre></div>'
+                    for t, rq, rs in b["items"]) + "</div>"
+            elif kind == "steps":
+                body = '<ol class="steps">' + "".join(
+                    f'<li class="{c[2] if len(c) > 2 else ""}"><b>{c[0]}</b><span>{c[1]}</span></li>' for c in b["items"]) + "</ol>"
+            else:  # points
+                body = '<div class="sep">' + "".join(f"<div><h4>{a}</h4><p>{t}</p></div>" for a, t in b["items"]) + "</div>"
+            note = f'<p class="c3-note">{b["note"]}</p>' if b.get("note") else ""
+            parts.append(h + body + note)
         lk = "".join(f'<a class="c3-link" href="{h}">{l}</a>' for l, h in dp.get("links", []))
-        deep_html = f"""<section class="c3-sec c3-deep"><h2>{dp['title']}</h2><p class="c3-lead">{dp['intro']}</p>{f'<p class="c3-links">{lk}</p>' if lk else ''}
-<h3>The six MCP tools</h3><div class="tbl"><table><thead><tr><th>Tool</th><th>What it does</th><th>Access</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p class="c3-note">{dp['tools_note']}</p>
-<h3>A real call and response</h3><div class="calls">{calls}</div><p class="c3-note">{dp['calls_note']}</p>
-<h3>How reads and writes are kept apart</h3><div class="sep">{sep}</div></section>"""
+        deep_html = (f'<section class="c3-sec c3-deep"><h2>{dp["title"]}</h2><p class="c3-lead">{dp["intro"]}</p>'
+                     + (f'<p class="c3-links">{lk}</p>' if lk else "") + "".join(parts) + "</section>")
     problem = "".join(f'<p class="c3-lead">{x}</p>' for x in p["problem"])
     if cta[2]:
         btn = f'<a href="{cta[2]}">{cta[3]}</a>'
