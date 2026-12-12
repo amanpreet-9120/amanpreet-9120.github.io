@@ -283,38 +283,6 @@ PROJECTS.append(dict(
           ("Unreadable means flagged", "A page that can't be read is reported for a person instead of guessed.")],
 ))
 
-PROJECTS.append(dict(
-    slug="retail-forecasting",
-    tag="Retail · Machine learning · Open source",
-    title="Retail sales forecasts every 15 minutes, per location and department",
-    sub="A LightGBM model forecasts sales from point-of-sale data enriched with weather, opening hours and holidays, and is judged against a standard baseline.",
-    meta=("Type", "Open-source notebooks; the sales data is not included"),
-    impact_title="What it delivers",
-    impact=[("15 min", "Forecast resolution, per location and department"),
-            ("Baseline", "Judged against Prophet on held-out data"),
-            ("Context", "Weather, opening hours and holiday windows"),
-            ("Reusable", "Notebooks that run in Google Colab or locally")],
-    links=[("View the code", GH + "time-series-forecasting")],
-    problem=["Retail and restaurant sales move with the time of day, the weather and holidays, and staffing and stock decisions need forecasts every 15 minutes.",
-             "Raw point-of-sale data had gaps, and holidays shift demand on the days around them, not just on the day."],
-    solution="A feature pipeline that turns raw sales into a complete, enriched dataset, and a LightGBM model trained on it, with its errors reported side by side with a Prophet baseline.",
-    built="I built the feature pipeline and the model in two notebooks, and measured them against a Prophet baseline on held-out data.",
-    stages=[("Raw sales", "15-minute point-of-sale data"),
-            ("Fill the gaps", "A complete series for every location"),
-            ("Add context", "Weather, opening hours, holiday windows"),
-            ("Train", "A LightGBM regression model", "ai"),
-            ("Compare", "Against Prophet on held-out data")],
-    layers=[("Data", ["Point-of-sale data", "Hourly weather", "Holiday calendars"]),
-            ("Code", ["Python", "pandas", "numpy"]),
-            ("Models", ["LightGBM", "Prophet (baseline)"]),
-            ("Runs on", ["Google Colab or locally"])],
-    controls=["Held-out data for every comparison", "Always measured against a baseline", "Missing intervals filled before training"],
-    controls_title="Validation",
-    safe_title="Modelling choices",
-    safe=[("Holiday windows, not just holidays", "Days before and after each holiday get their own features."),
-          ("Business-hours flags", "Closed periods are marked, so they don't distort the model."),
-          ("Always against a baseline", "The model is judged against a standard forecast on the same held-out data.")],
-))
 
 
 # Technology stacks, reviewed: one standard layer order on every page
@@ -386,12 +354,6 @@ STACKS = {
                 ("AI model", ["Claude API", "Structured outputs to a strict JSON schema"]),
                 ("Application", ["Python", "PDF and HTML claim package"])],
         controls=["Source check on every value: page and exact text", "Rule checks in code: maths, dates, limits, deductible", "Approval blocked while issues are open", "Tests with fake Drive, Gmail and model", "Every run scored against an answer key"]),
-    "retail-forecasting": dict(
-        layers=[("Data sources", ["Point-of-sale data", "Hourly weather", "Holiday calendars", "Opening hours"]),
-                ("Models", ["LightGBM", "Prophet (baseline)"]),
-                ("Application", ["Python", "pandas", "numpy"]),
-                ("Infrastructure", ["Google Colab or local"])],
-        controls=["Held-out test data", "Prophet baseline on the same data", "Average absolute percentage error"]),
 }
 for _p in PROJECTS:
     _p.update(STACKS.get(_p["slug"], {}))
