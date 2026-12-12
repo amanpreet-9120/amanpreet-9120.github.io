@@ -374,7 +374,7 @@ BACKOFFICE = dict(
     impact_note="The monthly figure is the client's operational estimate across the group and individual travel teams. Itinerary planning is the one area still in progress: it needs some manual review.",
     problem=["Every trip the client sells involves dozens of suppliers, each confirming by email in its own format. Itineraries, group menus and payment matching were done by hand, and mistakes often surfaced weeks later.",
              "Rule-based automation couldn't cope, because the work needs judgement. And any AI had to be safe: it could never move money, cancel a booking or send a wrong itinerary on its own."],
-    solution="Thirteen specialist agents, each owning one part of the back office, coordinated by an orchestrator agent, Oskar. The client's team now runs them day to day.",
+    solution="A team of AI agents that runs the back office end to end: reading supplier emails, making bookings, planning itineraries and menus, checking contracts and matching payments. The team only sees the work that needs a decision, and now runs the system day to day.",
     automated=[("Bookings", "supplier confirmations logged, transfers and supplier bookings made, by API or on supplier websites"),
                ("Itineraries", "group itineraries generated, individual itineraries built in chat, spreadsheets imported and exported"),
                ("Group dining", "menus planned against each restaurant's allergen list"),
@@ -411,7 +411,7 @@ BACKOFFICE = dict(
                 ("Master Email · Inbox management", "Keeps the shared inboxes in order so every email reaches the right agent."),
                 ("Ada · Operations assistant", "Answers the team's questions about bookings in chat.")],
 
-    demo_lead="A working version of the system, built on sample data so it can be shown without client information.",
+    demo_lead="A working version of the system, built on sample data so it can be shown without client information. It shows seven of the fourteen agents.",
     figures=[("backoffice-routing.jpg", "A supplier booking confirmation: what arrived, the checks the AI ran, and the booking update and reply it sent on its own.", "Agent orchestration", "A routine supplier confirmation is routed to the booking agent, checked against the booking system and completed with no one involved."),
              ("backoffice-queue.jpg", "The staff review queue: nine items waiting for a person, four finished by the AI, and zero actions taken without approval on money, allergies or contracts.", "Operations dashboard", "The review queue shows the team only the work that needs a person, already prepared, with the agent that raised it and why."),
              ("backoffice-scam.jpg", "An inbox where a suspicious email asking to mark an invoice paid is held for a person to review.", "Exception handling: a fraudulent payment request", "An email tries to trick the AI into marking an invoice paid and refunding money. It is held for a person, and the instructions are not followed."),
