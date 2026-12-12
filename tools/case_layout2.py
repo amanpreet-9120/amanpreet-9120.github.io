@@ -62,9 +62,10 @@ body{background:#F8F8F5}
 .c3-tech b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:6px}
 .c3-arch{display:grid;grid-template-columns:1fr 260px;gap:12px}
 .c3-layers{display:flex;flex-direction:column;gap:12px}
-.c3-layers .ly{display:grid;grid-template-columns:200px 1fr;align-items:center;gap:20px;background:#FFFFFF;border:1px solid #DDE3E1;border-radius:12px;padding:18px 22px}
+.c3-layers .ly{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:20px;background:#FFFFFF;border:1px solid #DDE3E1;border-radius:12px;padding:18px 22px}
 .c3-layers .ly.hl{background:#E6F2EF;border-color:#BFDCD4}
 .c3-arch .ln2{margin:0;font-size:15.5px;font-weight:700;color:#13233A}
+.c3-arch .lyd{display:block;margin-top:4px;font-size:13.5px;font-weight:400;line-height:1.45;color:#5B6675}
 .c3-arch ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .c3-arch li{font-size:14.5px;padding:6px 12px;border-radius:999px;background:#F3F6F4;color:#24313F;border:1px solid #E1E7E5}
 .c3-layers .ly.hl li{background:#FFFFFF}
@@ -321,9 +322,12 @@ def render(p, img, cta):
         dg = diagram(p["agent_tags"])
     else:
         dg = flow_diagram(p["stages"], p["title"])
-    layers = "".join(
-        f'<div class="ly{" hl" if n.startswith(("AI", "Models", "Orchestration")) else ""}"><p class="ln2">{n}</p><ul>' + "".join(f"<li>{c}</li>" for c in chips) + "</ul></div>"
-        for n, chips in p["layers"])
+    def _layer(l):
+        n, chips = l[0], l[1]
+        desc = f'<span class="lyd">{l[2]}</span>' if len(l) > 2 else ""
+        hl = " hl" if n.startswith(("AI", "Models", "Orchestration", "Agent runtime")) else ""
+        return f'<div class="ly{hl}"><p class="ln2">{n}{desc}</p><ul>' + "".join(f"<li>{c}</li>" for c in chips) + "</ul></div>"
+    layers = "".join(_layer(l) for l in p["layers"])
     ctrl = "".join(f"<li>{c}</li>" for c in p["controls"])
     ctitle = p.get("controls_title", "Engineering controls")
     stack_html = f'<div class="c3-arch"><div class="c3-layers">{layers}</div><div class="c3-ctrl"><p class="ln2">{ctitle}</p><ul>{ctrl}</ul></div></div>'
