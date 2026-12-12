@@ -390,5 +390,64 @@ STACKS = {
         controls_title="Reliability and governance",
         controls=["Source check on every value: page and exact text", "Rule checks in code: maths, dates, limits, deductible", "Approval blocked while issues are open", "Tests with fake Drive, Gmail and model", "Every run scored against an answer key"]),
 }
+ARCH = {
+    "vendor-negotiations": dict(
+        arch=[("Operations team", "Rate desk chat", ["Starts each negotiation round", "Confirms the winning rate"], "human"),
+              ("AI agent", "Gemini or OpenAI GPT", ["Drafts vendor emails", "Decides the next step", "Compares quotes"], "ai"),
+              ("Send", "n8n send workflow", ["Sends from the right Outlook mailbox", "Sent-email check before every send", "Trial-mode redirect"]),
+              ("Receive", "n8n receive workflow", ["Checks 5 mailboxes every minute", "Reads PDF quotes with OCR"]),
+              ("Records", "MySQL", ["Negotiation batches", "Vendor records", "Chat memory"])],
+        arch_band="Microsoft Graph for Outlook  ·  a person signs off every winning rate  ·  trace ID on every step, logs kept 14 days"),
+    "sales-assistant": dict(
+        arch=[("Where reps work", "Claude", ["Claude Desktop and Claude Code", "Web and mobile", "Plain-English questions"]),
+              ("Agent interface", "MCP server", ["6 tools", "Sales playbook prompt", "Weekly review prompt", "stdio or Streamable HTTP"], "ai"),
+              ("Business rules", "Python", ["Deal risk", "Priority", "Weighted forecast"]),
+              ("Data layer", "Reads and writes", ["Parallel reads", "Caching", "Rate-limit retries"]),
+              ("CRM", "HubSpot", ["Deals", "Companies", "Contacts", "Activity"])],
+        arch_band="Every change is previewed and written only after the rep approves  ·  read-only mode for demos  ·  every tool call logged"),
+    "mcp-bigquery": dict(
+        arch=[("Where users ask", "Claude", ["Claude Desktop", "Claude Code"]),
+              ("Agent interface", "MCP server", ["A short list of safe actions"]),
+              ("AI engine", "LangGraph on Cloud Run", ["Understands the question", "Plans the query", "Checks the plan", "Writes the SQL"], "ai"),
+              ("Access layer", "Data API", ["Knows who is asking", "Masks customer figures", "Estimates query cost first"], "human"),
+              ("Warehouse", "Google BigQuery", ["Runs only within cost limits", "Returns only permitted data"])],
+        arch_band="OpenAI GPT, and Vertex AI Gemini for sensitive answers  ·  Postgres and Qdrant  ·  every step traced in LangSmith"),
+    "product-discovery": dict(
+        arch=[("Buyer", "Chat on the store", ["A brief in plain English", "Follow-ups like \"make it red\""]),
+              ("Intent", "Small, fast GPT model", ["Returns search text", "Returns 7 hard filters as JSON"], "ai"),
+              ("Search", "Qdrant vector search", ["Semantic search", "Hard filters always applied", "70,000 products"]),
+              ("Answer", "Larger GPT model", ["Uses only the products returned", "Never invents product data"], "ai"),
+              ("Store", "Product panel", ["Refreshes instantly", "No form to resubmit"])],
+        arch_band="Built directly on the model and vector APIs, no orchestration framework  ·  every prompt, reply and filter logged"),
+    "creative-engine": dict(
+        arch=[("Team", "Brief", ["Plain English", "Minimal input"]),
+              ("Agent 1", "Input agent", ["Checks the brief", "Fills the gaps"]),
+              ("Agent 2", "Research agent", ["Finds past winners in ChromaDB"]),
+              ("Agent 3", "Creative agent", ["Writes the copy", "Writes a precise visual blueprint"], "ai"),
+              ("Agents 4 and 5", "Designer and QA agents", ["Generate the image with Gemini", "Check clarity, logo and size", "Redo anything that fails"])],
+        arch_band="CrewAI team on Python and FastAPI  ·  called from the client's PHP app  ·  10-25 checked assets per brief"),
+    "front-desk-agents": dict(
+        arch=[("Comes in", "Faxes and messages", ["Faxed referrals", "Patient SMS and web chat"]),
+              ("Document reading", "OpenCV and RapidOCR", ["Cleans up poor faxes", "Validates each field"]),
+              ("Agents", "Claude, OpenAI or Bedrock", ["Draft patient records", "Answer from clinic policy only", "Safety rules run first"], "ai"),
+              ("Agent interface", "Shared MCP server", ["Scoped, audited tools", "Used by agents and staff"]),
+              ("Staff", "Approve or edit", ["Uncertain fields highlighted", "Each approval saved once"], "human")],
+        arch_band="Python, FastAPI and SQLite  ·  logs redacted to record IDs  ·  release blocked if a hand-checked case fails"),
+    "voice-receptionist": dict(
+        arch=[("Caller", "Patient calls", ["Any time, any day"]),
+              ("Voice", "Vapi and Deepgram", ["Phone line", "Speech to text", "Voice replies"]),
+              ("AI agent", "Claude", ["Patient intake", "Urgency triage", "Doctor matching"], "ai"),
+              ("Booking tools", "FastAPI", ["Checks the live calendar", "Books the slot"]),
+              ("Staff", "Live dashboard", ["Every call and transcript", "Hand-offs with a summary"], "human")],
+        arch_band="Emergency keywords stop the booking and tell the caller to contact emergency services  ·  configurable per clinic"),
+    "claims-extraction": dict(
+        arch=[("Intake", "Drive and Gmail", ["Google Drive (read-only)", "Gmail attachments (read-only)"]),
+              ("Document reading", "Claude or offline parser", ["PDFs, photos and scans", "Structured JSON output"], "ai"),
+              ("Source check", "Every value", ["Page and exact text", "Confirmed by code"]),
+              ("Rule checks", "In code", ["Line maths and duplicates", "Dates, limits, deductible"]),
+              ("Reviewer", "Approves the package", ["Blocked while issues are open"], "human")],
+        arch_band="Python pipeline  ·  MCP tools for Claude Code  ·  every run scored against an answer key"),
+}
 for _p in PROJECTS:
     _p.update(STACKS.get(_p["slug"], {}))
+    _p.update(ARCH.get(_p["slug"], {}))

@@ -267,6 +267,58 @@ def hub_diagram(groups):
     return "\n".join(o)
 
 
+def _wrap(t, maxc):
+    lines = [""]
+    for w_ in t.split():
+        if len(lines[-1]) + len(w_) + 1 > maxc: lines.append(w_)
+        else: lines[-1] = (lines[-1] + " " + w_).strip()
+    return lines
+
+
+def arch_diagram(cols, band, title):
+    """Architecture: labelled component boxes left to right, each listing what it does, with a shared band below."""
+    wrap = _wrap
+    n = len(cols); W = 1200; gap = 34; bw = (W - 80 - gap * (n - 1)) / n
+    def _need(c):
+        h = 34 + 21 * len(wrap(c[1], int(bw / 10.2))[:2]) + 10
+        for it in c[2]: h += 17 * len(wrap(it, int((bw - 46) / 7.1))) + 7
+        return h + 14
+    top = 44
+    bh = max(150, max(_need(c) for c in cols)); H = top + bh + (120 if band else 30)
+    o = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: {_esc(title)}" font-family="Inter,system-ui,sans-serif">',
+         '<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>']
+    for i, c in enumerate(cols):
+        role, name, items = c[0], c[1], c[2]; kind = c[3] if len(c) > 3 else ""
+        x = 40 + i * (bw + gap); d = 0.12 * i
+        fill, stroke, tc, ic, rc = "#FFFFFF", "#C9D2D0", "#13233A", "#3A4757", "#0E7C6B"
+        if kind == "ai": fill, stroke, tc, ic, rc = "#13233A", "#13233A", "#FFFFFF", "#C7D3DD", "#7FD1BF"
+        if kind == "human": fill, stroke = "#FFF4E0", "#EBCB8B"
+        o.append(f'<g class="nd" style="animation-delay:{d}s">')
+        o.append(f'<text x="{x:.0f}" y="{top-14}" font-size="12.5" font-weight="700" fill="#0E7C6B">{_esc(role)}</text>')
+        o.append(f'<rect x="{x:.0f}" y="{top}" width="{bw:.0f}" height="{bh}" rx="14" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>')
+        yy = top + 34
+        for ln in wrap(name, int(bw / 10.2))[:2]:
+            o.append(f'<text x="{x+18:.0f}" y="{yy}" font-size="16.5" font-weight="700" fill="{tc}">{_esc(ln)}</text>'); yy += 21
+        yy += 10
+        o.append(f'<line x1="{x+18:.0f}" y1="{yy-8}" x2="{x+bw-18:.0f}" y2="{yy-8}" stroke="{"#2E4560" if kind=="ai" else "#E1E7E5"}" stroke-width="1"/>')
+        for it in items:
+            ls = wrap(it, int((bw - 46) / 7.1))
+            o.append(f'<circle cx="{x+22:.0f}" cy="{yy+8}" r="3" fill="{rc}"/>')
+            for ln in ls:
+                yy += 0
+                o.append(f'<text x="{x+32:.0f}" y="{yy+12}" font-size="13" fill="{ic}">{_esc(ln)}</text>'); yy += 17
+            yy += 7
+        o.append('</g>')
+        if i < n - 1:
+            o.append(f'<path class="ln" style="animation-delay:{d+0.1}s" d="M{x+bw+3:.0f} {top+bh/2} L{x+bw+gap-3:.0f} {top+bh/2}" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>')
+    if band:
+        by = top + bh + 34
+        o.append(f'<g class="nd" style="animation-delay:{0.12*n}s"><rect x="40" y="{by}" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>')
+        o.append(f'<text x="600" y="{by+35}" text-anchor="middle" font-size="13.5" fill="#24313F">{_esc(band)}</text></g>')
+    o.append('</svg>')
+    return "\n".join(o)
+
+
 def flow_diagram(stages, title):
     """Five-ish stages left to right. A stage may be marked 'ai' (navy) or 'human' (amber)."""
     n = len(stages); W = 1200; gap = 36; bw = (W - 80 - gap * (n - 1)) / n; bh = 128; y = 40
@@ -318,6 +370,8 @@ def render(p, img, cta):
         demo = f'<section class="c3-sec"><h2>{p.get("demo_title", "Inside the system")}</h2>{lead}<div class="c3-figs">{figs}</div><p class="c3-note">{p["fig_note"]}</p></section>'
     if p.get("agent_groups"):
         dg = hub_diagram(p["agent_groups"])
+    elif p.get("arch"):
+        dg = arch_diagram(p["arch"], p.get("arch_band", ""), p["title"])
     elif p.get("agent_tags"):
         dg = diagram(p["agent_tags"])
     else:

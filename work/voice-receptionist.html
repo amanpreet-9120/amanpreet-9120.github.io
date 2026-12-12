@@ -79,6 +79,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -225,41 +227,69 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Calls outside office hours went to voicemail, and front-desk staff spent much of the day on scheduling calls.</p><p class="c3-lead">Each receptionist collected intake details differently.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">A voice agent that answers every call, runs the same intake each time, judges urgency, matches the caller to the right doctor and books the slot. Staff see every call, transcript and booking on a live dashboard.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built it as a demo product, configurable per clinic: doctors, opening hours and triage rules.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A voice receptionist that answers every call on the first ring" font-family="Inter,system-ui,sans-serif">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
-<g class="nd" style="animation-delay:0.0s"><rect x="40" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="58" y="70" font-size="13" font-weight="700" fill="#0E7C6B">01</text>
-<text x="58" y="96" font-size="16" font-weight="700" fill="#13233A">Patient calls</text>
-<text x="58" y="120" font-size="13.5" fill="#5B6675">Any time, any day</text>
+<div class="c3-diagram"><svg viewBox="0 0 1200 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: A voice receptionist that answers every call on the first ring" font-family="Inter,system-ui,sans-serif">
+<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
+<g class="nd" style="animation-delay:0.0s">
+<text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Caller</text>
+<rect x="40" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Patient calls</text>
+<line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
+<text x="72" y="121" font-size="13" fill="#3A4757">Any time, any day</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M239 104.0 L267 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.15s"><rect x="271" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="289" y="70" font-size="13" font-weight="700" fill="#0E7C6B">02</text>
-<text x="289" y="96" font-size="16" font-weight="700" fill="#13233A">Vapi</text>
-<text x="289" y="120" font-size="13.5" fill="#5B6675">Phone line, speech to</text>
-<text x="289" y="138" font-size="13.5" fill="#5B6675">text and voice</text>
+<path class="ln" style="animation-delay:0.1s" d="M240 124.5 L268 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.12s">
+<text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Voice</text>
+<rect x="271" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="289" y="78" font-size="16.5" font-weight="700" fill="#13233A">Vapi and Deepgram</text>
+<line x1="289" y1="101" x2="450" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="293" cy="117" r="3" fill="#0E7C6B"/>
+<text x="303" y="121" font-size="13" fill="#3A4757">Phone line</text>
+<circle cx="293" cy="141" r="3" fill="#0E7C6B"/>
+<text x="303" y="145" font-size="13" fill="#3A4757">Speech to text</text>
+<circle cx="293" cy="165" r="3" fill="#0E7C6B"/>
+<text x="303" y="169" font-size="13" fill="#3A4757">Voice replies</text>
 </g>
-<path class="ln" style="animation-delay:0.25s" d="M470 104.0 L498 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.3s"><rect x="502" y="40" width="195" height="128" rx="12" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="520" y="70" font-size="13" font-weight="700" fill="#7FD1BF">03</text>
-<text x="520" y="96" font-size="16" font-weight="700" fill="#FFFFFF">Claude</text>
-<text x="520" y="120" font-size="13.5" fill="#C7D3DD">Intake, urgency triage,</text>
-<text x="520" y="138" font-size="13.5" fill="#C7D3DD">doctor matching</text>
+<path class="ln" style="animation-delay:0.22s" d="M471 124.5 L499 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.24s">
+<text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">AI agent</text>
+<rect x="502" y="44" width="197" height="161" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="520" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Claude</text>
+<line x1="520" y1="101" x2="680" y2="101" stroke="#2E4560" stroke-width="1"/>
+<circle cx="524" cy="117" r="3" fill="#7FD1BF"/>
+<text x="534" y="121" font-size="13" fill="#C7D3DD">Patient intake</text>
+<circle cx="524" cy="141" r="3" fill="#7FD1BF"/>
+<text x="534" y="145" font-size="13" fill="#C7D3DD">Urgency triage</text>
+<circle cx="524" cy="165" r="3" fill="#7FD1BF"/>
+<text x="534" y="169" font-size="13" fill="#C7D3DD">Doctor matching</text>
 </g>
-<path class="ln" style="animation-delay:0.4s" d="M702 104.0 L730 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.44999999999999996s"><rect x="734" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="752" y="70" font-size="13" font-weight="700" fill="#0E7C6B">04</text>
-<text x="752" y="96" font-size="16" font-weight="700" fill="#13233A">Booking tools</text>
-<text x="752" y="120" font-size="13.5" fill="#5B6675">Checks the live calendar</text>
-<text x="752" y="138" font-size="13.5" fill="#5B6675">and books the slot</text>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 124.5 L729 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.36s">
+<text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Booking tools</text>
+<rect x="732" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">FastAPI</text>
+<line x1="750" y1="101" x2="911" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="754" cy="117" r="3" fill="#0E7C6B"/>
+<text x="764" y="121" font-size="13" fill="#3A4757">Checks the live</text>
+<text x="764" y="138" font-size="13" fill="#3A4757">calendar</text>
+<circle cx="754" cy="158" r="3" fill="#0E7C6B"/>
+<text x="764" y="162" font-size="13" fill="#3A4757">Books the slot</text>
 </g>
-<path class="ln" style="animation-delay:0.5499999999999999s" d="M933 104.0 L961 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.6s"><rect x="965" y="40" width="195" height="128" rx="12" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
-<text x="983" y="70" font-size="13" font-weight="700" fill="#0E7C6B">05</text>
-<text x="983" y="96" font-size="16" font-weight="700" fill="#13233A">Dashboard</text>
-<text x="983" y="120" font-size="13.5" fill="#5B6675">Booking, transcript and</text>
-<text x="983" y="138" font-size="13.5" fill="#5B6675">every action, for staff</text>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 124.5 L960 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.48s">
+<text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Staff</text>
+<rect x="963" y="44" width="197" height="161" rx="14" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
+<text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">Live dashboard</text>
+<line x1="981" y1="101" x2="1142" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="985" cy="117" r="3" fill="#0E7C6B"/>
+<text x="995" y="121" font-size="13" fill="#3A4757">Every call and</text>
+<text x="995" y="138" font-size="13" fill="#3A4757">transcript</text>
+<circle cx="985" cy="158" r="3" fill="#0E7C6B"/>
+<text x="995" y="162" font-size="13" fill="#3A4757">Hand-offs with a</text>
+<text x="995" y="179" font-size="13" fill="#3A4757">summary</text>
 </g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="239" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="274" text-anchor="middle" font-size="13.5" fill="#24313F">Emergency keywords stop the booking and tell the caller to contact emergency services  ·  configurable per clinic</text></g>
 </svg></div>
 
 <div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where calls come in and bookings are made</span></p><ul><li>Phone line</li><li>Google Calendar API</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">The tools the agent calls to check and book</span></p><ul><li>Python</li><li>FastAPI booking tools</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Runs intake, urgency triage and doctor matching</span></p><ul><li>Claude</li></ul></div><div class="ly"><p class="ln2">Voice<span class="lyd">Turns speech into text and replies into speech</span></p><ul><li>Vapi: phone line, speech and voice</li><li>Deepgram speech recognition</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Emergency keyword detection</li><li>Hand-off to staff with a call summary</li><li>Live staff dashboard: every call, transcript and tool call</li><li>Per-clinic configuration: doctors, hours, triage</li></ul></div></div></div></section>
@@ -267,6 +297,8 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 

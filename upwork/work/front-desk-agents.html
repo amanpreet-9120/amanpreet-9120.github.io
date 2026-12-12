@@ -80,6 +80,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -226,42 +228,73 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Front desks re-type faxed referrals into the patient record system, and many are poor scans or handwritten.</p><p class="c3-lead">The same questions about hours, parking and what to bring take up much of the day, and agents that touch patient records need approvals and an audit trail.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">Agents read faxed referrals into draft patient records for staff to approve, and answer routine patient texts only from the clinic's policy documents. Clinical, upset, urgent and billing messages go straight to staff.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the demo end to end: fax reading, the agents, a shared MCP tool server and the staff app, with release checks on hand-checked sample cases.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Front desk agents for physical therapy clinics" font-family="Inter,system-ui,sans-serif">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
-<g class="nd" style="animation-delay:0.0s"><rect x="40" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="58" y="70" font-size="13" font-weight="700" fill="#0E7C6B">01</text>
-<text x="58" y="96" font-size="16" font-weight="700" fill="#13233A">Fax or text</text>
-<text x="58" y="120" font-size="13.5" fill="#5B6675">Faxed referrals and</text>
-<text x="58" y="138" font-size="13.5" fill="#5B6675">patient messages</text>
+<div class="c3-diagram"><svg viewBox="0 0 1200 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Front desk agents for physical therapy clinics" font-family="Inter,system-ui,sans-serif">
+<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
+<g class="nd" style="animation-delay:0.0s">
+<text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Comes in</text>
+<rect x="40" y="44" width="197" height="206" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Faxes and messages</text>
+<line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
+<text x="72" y="121" font-size="13" fill="#3A4757">Faxed referrals</text>
+<circle cx="62" cy="141" r="3" fill="#0E7C6B"/>
+<text x="72" y="145" font-size="13" fill="#3A4757">Patient SMS and web</text>
+<text x="72" y="162" font-size="13" fill="#3A4757">chat</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M239 104.0 L267 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.15s"><rect x="271" y="40" width="195" height="128" rx="12" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="289" y="70" font-size="13" font-weight="700" fill="#7FD1BF">02</text>
-<text x="289" y="96" font-size="16" font-weight="700" fill="#FFFFFF">Agent reads</text>
-<text x="289" y="120" font-size="13.5" fill="#C7D3DD">OCR, field checks, policy</text>
-<text x="289" y="138" font-size="13.5" fill="#C7D3DD">search, safety rules</text>
+<path class="ln" style="animation-delay:0.1s" d="M240 147.0 L268 147.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.12s">
+<text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Document reading</text>
+<rect x="271" y="44" width="197" height="206" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="289" y="78" font-size="16.5" font-weight="700" fill="#13233A">OpenCV and RapidOCR</text>
+<line x1="289" y1="101" x2="450" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="293" cy="117" r="3" fill="#0E7C6B"/>
+<text x="303" y="121" font-size="13" fill="#3A4757">Cleans up poor faxes</text>
+<circle cx="293" cy="141" r="3" fill="#0E7C6B"/>
+<text x="303" y="145" font-size="13" fill="#3A4757">Validates each field</text>
 </g>
-<path class="ln" style="animation-delay:0.25s" d="M470 104.0 L498 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.3s"><rect x="502" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="520" y="70" font-size="13" font-weight="700" fill="#0E7C6B">03</text>
-<text x="520" y="96" font-size="16" font-weight="700" fill="#13233A">Shared tools</text>
-<text x="520" y="120" font-size="13.5" fill="#5B6675">One MCP server with</text>
-<text x="520" y="138" font-size="13.5" fill="#5B6675">scoped, audited tools</text>
+<path class="ln" style="animation-delay:0.22s" d="M471 147.0 L499 147.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.24s">
+<text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Agents</text>
+<rect x="502" y="44" width="197" height="206" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="520" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Claude, OpenAI or</text>
+<text x="520" y="99" font-size="16.5" font-weight="700" fill="#FFFFFF">Bedrock</text>
+<line x1="520" y1="122" x2="680" y2="122" stroke="#2E4560" stroke-width="1"/>
+<circle cx="524" cy="138" r="3" fill="#7FD1BF"/>
+<text x="534" y="142" font-size="13" fill="#C7D3DD">Draft patient records</text>
+<circle cx="524" cy="162" r="3" fill="#7FD1BF"/>
+<text x="534" y="166" font-size="13" fill="#C7D3DD">Answer from clinic</text>
+<text x="534" y="183" font-size="13" fill="#C7D3DD">policy only</text>
+<circle cx="524" cy="203" r="3" fill="#7FD1BF"/>
+<text x="534" y="207" font-size="13" fill="#C7D3DD">Safety rules run</text>
+<text x="534" y="224" font-size="13" fill="#C7D3DD">first</text>
 </g>
-<path class="ln" style="animation-delay:0.4s" d="M702 104.0 L730 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.44999999999999996s"><rect x="734" y="40" width="195" height="128" rx="12" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
-<text x="752" y="70" font-size="13" font-weight="700" fill="#0E7C6B">04</text>
-<text x="752" y="96" font-size="16" font-weight="700" fill="#13233A">Staff approve</text>
-<text x="752" y="120" font-size="13.5" fill="#5B6675">Drafts approved or edited</text>
-<text x="752" y="138" font-size="13.5" fill="#5B6675">by a person</text>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 147.0 L729 147.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.36s">
+<text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Agent interface</text>
+<rect x="732" y="44" width="197" height="206" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">Shared MCP server</text>
+<line x1="750" y1="101" x2="911" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="754" cy="117" r="3" fill="#0E7C6B"/>
+<text x="764" y="121" font-size="13" fill="#3A4757">Scoped, audited tools</text>
+<circle cx="754" cy="141" r="3" fill="#0E7C6B"/>
+<text x="764" y="145" font-size="13" fill="#3A4757">Used by agents and</text>
+<text x="764" y="162" font-size="13" fill="#3A4757">staff</text>
 </g>
-<path class="ln" style="animation-delay:0.5499999999999999s" d="M933 104.0 L961 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.6s"><rect x="965" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="983" y="70" font-size="13" font-weight="700" fill="#0E7C6B">05</text>
-<text x="983" y="96" font-size="16" font-weight="700" fill="#13233A">Record updated</text>
-<text x="983" y="120" font-size="13.5" fill="#5B6675">Each approved action</text>
-<text x="983" y="138" font-size="13.5" fill="#5B6675">saved exactly once</text>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 147.0 L960 147.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.48s">
+<text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Staff</text>
+<rect x="963" y="44" width="197" height="206" rx="14" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
+<text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">Approve or edit</text>
+<line x1="981" y1="101" x2="1142" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="985" cy="117" r="3" fill="#0E7C6B"/>
+<text x="995" y="121" font-size="13" fill="#3A4757">Uncertain fields</text>
+<text x="995" y="138" font-size="13" fill="#3A4757">highlighted</text>
+<circle cx="985" cy="158" r="3" fill="#0E7C6B"/>
+<text x="995" y="162" font-size="13" fill="#3A4757">Each approval saved</text>
+<text x="995" y="179" font-size="13" fill="#3A4757">once</text>
 </g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="284" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="319" text-anchor="middle" font-size="13.5" fill="#24313F">Python, FastAPI and SQLite  ·  logs redacted to record IDs  ·  release blocked if a hand-checked case fails</text></g>
 </svg></div>
 
 <div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where referrals and patient messages come in</span></p><ul><li>Faxed referral PDFs</li><li>Patient SMS and web chat</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">One shared tool server for agents and staff</span></p><ul><li>MCP (stdio and OAuth HTTP)</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs the agents and the staff app</span></p><ul><li>Python</li><li>FastAPI</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Draft records and replies, with the provider swappable</span></p><ul><li>Claude</li><li>OpenAI</li><li>AWS Bedrock</li></ul></div><div class="ly"><p class="ln2">Document reading<span class="lyd">Cleans up and reads faxed referrals</span></p><ul><li>OpenCV</li><li>RapidOCR</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">Patient records and approvals</span></p><ul><li>SQLite</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Field validators: provider ID, diagnosis code, dates, insurer ID</li><li>Idempotent approvals: each saved exactly once</li><li>Audit log of every approval</li><li>Redacted logs with record IDs only</li><li>Release gate on hand-checked cases</li></ul></div></div></div></section>
@@ -269,6 +302,8 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><p><b>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</b></p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 

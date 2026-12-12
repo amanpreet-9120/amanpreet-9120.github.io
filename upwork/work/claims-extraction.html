@@ -80,6 +80,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -226,42 +228,71 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">A claim file mixes long estimates, policies, reports, scanned forms, photos and ledgers, and mistakes like wrong line maths or a deductible applied twice are easy to miss by hand.</p><p class="c3-lead">A wrong number sent to a carrier is costly, so every figure needs a source a person can check.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">A pipeline where Claude reads every document, every value comes back with the page and exact text it came from, and code checks the maths, dates, limits and deductible. The package stays a draft until a reviewer approves it.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the pipeline, the checks and the scoring against an answer key, so every run is measured.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Insurance claim files read, sourced and checked before they reach a carrier" font-family="Inter,system-ui,sans-serif">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
-<g class="nd" style="animation-delay:0.0s"><rect x="40" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="58" y="70" font-size="13" font-weight="700" fill="#0E7C6B">01</text>
-<text x="58" y="96" font-size="16" font-weight="700" fill="#13233A">Intake</text>
-<text x="58" y="120" font-size="13.5" fill="#5B6675">Read-only from Google</text>
-<text x="58" y="138" font-size="13.5" fill="#5B6675">Drive or Gmail</text>
+<div class="c3-diagram"><svg viewBox="0 0 1200 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Insurance claim files read, sourced and checked before they reach a carrier" font-family="Inter,system-ui,sans-serif">
+<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
+<g class="nd" style="animation-delay:0.0s">
+<text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Intake</text>
+<rect x="40" y="44" width="197" height="182" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Drive and Gmail</text>
+<line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
+<text x="72" y="121" font-size="13" fill="#3A4757">Google Drive</text>
+<text x="72" y="138" font-size="13" fill="#3A4757">(read-only)</text>
+<circle cx="62" cy="158" r="3" fill="#0E7C6B"/>
+<text x="72" y="162" font-size="13" fill="#3A4757">Gmail attachments</text>
+<text x="72" y="179" font-size="13" fill="#3A4757">(read-only)</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M239 104.0 L267 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.15s"><rect x="271" y="40" width="195" height="128" rx="12" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="289" y="70" font-size="13" font-weight="700" fill="#7FD1BF">02</text>
-<text x="289" y="96" font-size="16" font-weight="700" fill="#FFFFFF">Read</text>
-<text x="289" y="120" font-size="13.5" fill="#C7D3DD">Claude reads PDFs, photos</text>
-<text x="289" y="138" font-size="13.5" fill="#C7D3DD">and scans</text>
+<path class="ln" style="animation-delay:0.1s" d="M240 135.0 L268 135.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.12s">
+<text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Document reading</text>
+<rect x="271" y="44" width="197" height="182" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="289" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Claude or offline</text>
+<text x="289" y="99" font-size="16.5" font-weight="700" fill="#FFFFFF">parser</text>
+<line x1="289" y1="122" x2="450" y2="122" stroke="#2E4560" stroke-width="1"/>
+<circle cx="293" cy="138" r="3" fill="#7FD1BF"/>
+<text x="303" y="142" font-size="13" fill="#C7D3DD">PDFs, photos and</text>
+<text x="303" y="159" font-size="13" fill="#C7D3DD">scans</text>
+<circle cx="293" cy="179" r="3" fill="#7FD1BF"/>
+<text x="303" y="183" font-size="13" fill="#C7D3DD">Structured JSON</text>
+<text x="303" y="200" font-size="13" fill="#C7D3DD">output</text>
 </g>
-<path class="ln" style="animation-delay:0.25s" d="M470 104.0 L498 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.3s"><rect x="502" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="520" y="70" font-size="13" font-weight="700" fill="#0E7C6B">03</text>
-<text x="520" y="96" font-size="16" font-weight="700" fill="#13233A">Source every value</text>
-<text x="520" y="120" font-size="13.5" fill="#5B6675">Page and exact text,</text>
-<text x="520" y="138" font-size="13.5" fill="#5B6675">confirmed by code</text>
+<path class="ln" style="animation-delay:0.22s" d="M471 135.0 L499 135.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.24s">
+<text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Source check</text>
+<rect x="502" y="44" width="197" height="182" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="520" y="78" font-size="16.5" font-weight="700" fill="#13233A">Every value</text>
+<line x1="520" y1="101" x2="680" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="524" cy="117" r="3" fill="#0E7C6B"/>
+<text x="534" y="121" font-size="13" fill="#3A4757">Page and exact text</text>
+<circle cx="524" cy="141" r="3" fill="#0E7C6B"/>
+<text x="534" y="145" font-size="13" fill="#3A4757">Confirmed by code</text>
 </g>
-<path class="ln" style="animation-delay:0.4s" d="M702 104.0 L730 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.44999999999999996s"><rect x="734" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="752" y="70" font-size="13" font-weight="700" fill="#0E7C6B">04</text>
-<text x="752" y="96" font-size="16" font-weight="700" fill="#13233A">Check in code</text>
-<text x="752" y="120" font-size="13.5" fill="#5B6675">Maths, duplicates, dates,</text>
-<text x="752" y="138" font-size="13.5" fill="#5B6675">limits, deductible</text>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 135.0 L729 135.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.36s">
+<text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Rule checks</text>
+<rect x="732" y="44" width="197" height="182" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">In code</text>
+<line x1="750" y1="101" x2="911" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="754" cy="117" r="3" fill="#0E7C6B"/>
+<text x="764" y="121" font-size="13" fill="#3A4757">Line maths and</text>
+<text x="764" y="138" font-size="13" fill="#3A4757">duplicates</text>
+<circle cx="754" cy="158" r="3" fill="#0E7C6B"/>
+<text x="764" y="162" font-size="13" fill="#3A4757">Dates, limits,</text>
+<text x="764" y="179" font-size="13" fill="#3A4757">deductible</text>
 </g>
-<path class="ln" style="animation-delay:0.5499999999999999s" d="M933 104.0 L961 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.6s"><rect x="965" y="40" width="195" height="128" rx="12" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
-<text x="983" y="70" font-size="13" font-weight="700" fill="#0E7C6B">05</text>
-<text x="983" y="96" font-size="16" font-weight="700" fill="#13233A">Reviewer approves</text>
-<text x="983" y="120" font-size="13.5" fill="#5B6675">Blocked while issues are</text>
-<text x="983" y="138" font-size="13.5" fill="#5B6675">open</text>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 135.0 L960 135.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.48s">
+<text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Reviewer</text>
+<rect x="963" y="44" width="197" height="182" rx="14" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
+<text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">Approves the</text>
+<text x="981" y="99" font-size="16.5" font-weight="700" fill="#13233A">package</text>
+<line x1="981" y1="122" x2="1142" y2="122" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="985" cy="138" r="3" fill="#0E7C6B"/>
+<text x="995" y="142" font-size="13" fill="#3A4757">Blocked while issues</text>
+<text x="995" y="159" font-size="13" fill="#3A4757">are open</text>
 </g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="260" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="295" text-anchor="middle" font-size="13.5" fill="#24313F">Python pipeline  ·  MCP tools for Claude Code  ·  every run scored against an answer key</text></g>
 </svg></div>
 
 <div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where claim files are picked up</span></p><ul><li>Google Drive API (read-only)</li><li>Gmail API (read-only)</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">Run the whole pipeline from Claude Code</span></p><ul><li>MCP tools for Claude Code</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs the pipeline end to end</span></p><ul><li>Python</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Reads every document into structured fields</span></p><ul><li>Claude API</li><li>Structured outputs to a strict JSON schema</li></ul></div><div class="ly"><p class="ln2">Document reading<span class="lyd">Live mode uses Claude; the offline parser needs no API key and produced the scored results</span></p><ul><li>PDFs read as documents</li><li>Photos read as images</li><li>Scans read from the page image</li><li>Offline parser for text PDFs</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Source check on every value: page and exact text</li><li>Rule checks in code: maths, dates, limits, deductible</li><li>Approval blocked while issues are open</li><li>Tests with fake Drive, Gmail and model</li><li>Every run scored against an answer key</li></ul></div></div></div></section>
@@ -269,6 +300,8 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><p><b>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</b></p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 

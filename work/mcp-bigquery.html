@@ -79,6 +79,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -225,42 +227,75 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Claude needed a safe way to reach the platform's features and data. Customer figures are sensitive, and access differs per user.</p><p class="c3-lead">Warehouse queries cost money, and the AI can misread a question.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">An MCP connector gives Claude a short list of safe actions. Each question goes to the platform's AI engine, which works out the question, plans the query, checks the plan and writes the SQL for the person asking.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the MCP server, the query-planning engine and the per-user access layer.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Answers from company data in seconds, straight from Claude" font-family="Inter,system-ui,sans-serif">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
-<g class="nd" style="animation-delay:0.0s"><rect x="40" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="58" y="70" font-size="13" font-weight="700" fill="#0E7C6B">01</text>
-<text x="58" y="96" font-size="16" font-weight="700" fill="#13233A">Claude</text>
-<text x="58" y="120" font-size="13.5" fill="#5B6675">Desktop or Claude Code</text>
+<div class="c3-diagram"><svg viewBox="0 0 1200 377" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Answers from company data in seconds, straight from Claude" font-family="Inter,system-ui,sans-serif">
+<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
+<g class="nd" style="animation-delay:0.0s">
+<text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Where users ask</text>
+<rect x="40" y="44" width="197" height="213" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Claude</text>
+<line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
+<text x="72" y="121" font-size="13" fill="#3A4757">Claude Desktop</text>
+<circle cx="62" cy="141" r="3" fill="#0E7C6B"/>
+<text x="72" y="145" font-size="13" fill="#3A4757">Claude Code</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M239 104.0 L267 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.15s"><rect x="271" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="289" y="70" font-size="13" font-weight="700" fill="#0E7C6B">02</text>
-<text x="289" y="96" font-size="16" font-weight="700" fill="#13233A">MCP server</text>
-<text x="289" y="120" font-size="13.5" fill="#5B6675">A short list of safe</text>
-<text x="289" y="138" font-size="13.5" fill="#5B6675">actions</text>
+<path class="ln" style="animation-delay:0.1s" d="M240 150.5 L268 150.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.12s">
+<text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Agent interface</text>
+<rect x="271" y="44" width="197" height="213" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="289" y="78" font-size="16.5" font-weight="700" fill="#13233A">MCP server</text>
+<line x1="289" y1="101" x2="450" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="293" cy="117" r="3" fill="#0E7C6B"/>
+<text x="303" y="121" font-size="13" fill="#3A4757">A short list of safe</text>
+<text x="303" y="138" font-size="13" fill="#3A4757">actions</text>
 </g>
-<path class="ln" style="animation-delay:0.25s" d="M470 104.0 L498 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.3s"><rect x="502" y="40" width="195" height="128" rx="12" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="520" y="70" font-size="13" font-weight="700" fill="#7FD1BF">03</text>
-<text x="520" y="96" font-size="16" font-weight="700" fill="#FFFFFF">AI engine</text>
-<text x="520" y="120" font-size="13.5" fill="#C7D3DD">Understands, plans,</text>
-<text x="520" y="138" font-size="13.5" fill="#C7D3DD">checks, then writes the</text>
-<text x="520" y="156" font-size="13.5" fill="#C7D3DD">SQL</text>
+<path class="ln" style="animation-delay:0.22s" d="M471 150.5 L499 150.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.24s">
+<text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">AI engine</text>
+<rect x="502" y="44" width="197" height="213" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="520" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">LangGraph on Cloud</text>
+<text x="520" y="99" font-size="16.5" font-weight="700" fill="#FFFFFF">Run</text>
+<line x1="520" y1="122" x2="680" y2="122" stroke="#2E4560" stroke-width="1"/>
+<circle cx="524" cy="138" r="3" fill="#7FD1BF"/>
+<text x="534" y="142" font-size="13" fill="#C7D3DD">Understands the</text>
+<text x="534" y="159" font-size="13" fill="#C7D3DD">question</text>
+<circle cx="524" cy="179" r="3" fill="#7FD1BF"/>
+<text x="534" y="183" font-size="13" fill="#C7D3DD">Plans the query</text>
+<circle cx="524" cy="203" r="3" fill="#7FD1BF"/>
+<text x="534" y="207" font-size="13" fill="#C7D3DD">Checks the plan</text>
+<circle cx="524" cy="227" r="3" fill="#7FD1BF"/>
+<text x="534" y="231" font-size="13" fill="#C7D3DD">Writes the SQL</text>
 </g>
-<path class="ln" style="animation-delay:0.4s" d="M702 104.0 L730 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.44999999999999996s"><rect x="734" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="752" y="70" font-size="13" font-weight="700" fill="#0E7C6B">04</text>
-<text x="752" y="96" font-size="16" font-weight="700" fill="#13233A">Data API</text>
-<text x="752" y="120" font-size="13.5" fill="#5B6675">Knows who is asking and</text>
-<text x="752" y="138" font-size="13.5" fill="#5B6675">what they may see</text>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 150.5 L729 150.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.36s">
+<text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Access layer</text>
+<rect x="732" y="44" width="197" height="213" rx="14" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
+<text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">Data API</text>
+<line x1="750" y1="101" x2="911" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="754" cy="117" r="3" fill="#0E7C6B"/>
+<text x="764" y="121" font-size="13" fill="#3A4757">Knows who is asking</text>
+<circle cx="754" cy="141" r="3" fill="#0E7C6B"/>
+<text x="764" y="145" font-size="13" fill="#3A4757">Masks customer</text>
+<text x="764" y="162" font-size="13" fill="#3A4757">figures</text>
+<circle cx="754" cy="182" r="3" fill="#0E7C6B"/>
+<text x="764" y="186" font-size="13" fill="#3A4757">Estimates query cost</text>
+<text x="764" y="203" font-size="13" fill="#3A4757">first</text>
 </g>
-<path class="ln" style="animation-delay:0.5499999999999999s" d="M933 104.0 L961 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.6s"><rect x="965" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="983" y="70" font-size="13" font-weight="700" fill="#0E7C6B">05</text>
-<text x="983" y="96" font-size="16" font-weight="700" fill="#13233A">BigQuery</text>
-<text x="983" y="120" font-size="13.5" fill="#5B6675">Query runs within cost</text>
-<text x="983" y="138" font-size="13.5" fill="#5B6675">limits</text>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 150.5 L960 150.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.48s">
+<text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Warehouse</text>
+<rect x="963" y="44" width="197" height="213" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">Google BigQuery</text>
+<line x1="981" y1="101" x2="1142" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="985" cy="117" r="3" fill="#0E7C6B"/>
+<text x="995" y="121" font-size="13" fill="#3A4757">Runs only within cost</text>
+<text x="995" y="138" font-size="13" fill="#3A4757">limits</text>
+<circle cx="985" cy="158" r="3" fill="#0E7C6B"/>
+<text x="995" y="162" font-size="13" fill="#3A4757">Returns only</text>
+<text x="995" y="179" font-size="13" fill="#3A4757">permitted data</text>
 </g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="291" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="326" text-anchor="middle" font-size="13.5" fill="#24313F">OpenAI GPT, and Vertex AI Gemini for sensitive answers  ·  Postgres and Qdrant  ·  every step traced in LangSmith</text></g>
 </svg></div>
 
 <div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where the company data lives</span></p><ul><li>Google BigQuery</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">A short list of safe actions Claude can call</span></p><ul><li>Claude over MCP</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Works out the question, plans, checks and writes the SQL</span></p><ul><li>Python</li><li>LangGraph</li><li>FastAPI</li><li>Google Cloud Run</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Understand the question and write the query and answer</span></p><ul><li>OpenAI GPT</li><li>Vertex AI Gemini, a separate route for sensitive answers</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">Platform data and search</span></p><ul><li>Postgres</li><li>Qdrant</li></ul></div><div class="ly"><p class="ln2">Observability<span class="lyd">Every step can be traced</span></p><ul><li>LangSmith tracing</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>User identity carried on every data request</li><li>Customer figures masked before generation</li><li>Query cost estimated before execution</li><li>Dry-run, plan-only and approval trial modes</li></ul></div></div></div></section>
@@ -268,6 +303,8 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 

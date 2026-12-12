@@ -79,6 +79,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -225,43 +227,81 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Reps spent time digging through the CRM to find which deals needed attention, and logging calls and next steps was manual and often skipped.</p><p class="c3-lead">Forecasts drifted from what the deal board showed.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">An assistant reps use inside Claude. Six tools search deals, look up accounts, summarise the pipeline, flag deals at risk, log calls and emails, and update deals, with the sales team's rules applied in code.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I wrote the Python MCP server, the HubSpot data layer and the business rules, using Claude Code as my coding agent, with a 29-test suite run on every change.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A sales assistant inside Claude that keeps HubSpot up to date" font-family="Inter,system-ui,sans-serif">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
-<g class="nd" style="animation-delay:0.0s"><rect x="40" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="58" y="70" font-size="13" font-weight="700" fill="#0E7C6B">01</text>
-<text x="58" y="96" font-size="16" font-weight="700" fill="#13233A">Rep in Claude</text>
-<text x="58" y="120" font-size="13.5" fill="#5B6675">Web, desktop, mobile or</text>
-<text x="58" y="138" font-size="13.5" fill="#5B6675">Claude Code</text>
+<div class="c3-diagram"><svg viewBox="0 0 1200 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: A sales assistant inside Claude that keeps HubSpot up to date" font-family="Inter,system-ui,sans-serif">
+<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
+<g class="nd" style="animation-delay:0.0s">
+<text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Where reps work</text>
+<rect x="40" y="44" width="197" height="192" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Claude</text>
+<line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
+<text x="72" y="121" font-size="13" fill="#3A4757">Claude Desktop and</text>
+<text x="72" y="138" font-size="13" fill="#3A4757">Claude Code</text>
+<circle cx="62" cy="158" r="3" fill="#0E7C6B"/>
+<text x="72" y="162" font-size="13" fill="#3A4757">Web and mobile</text>
+<circle cx="62" cy="182" r="3" fill="#0E7C6B"/>
+<text x="72" y="186" font-size="13" fill="#3A4757">Plain-English</text>
+<text x="72" y="203" font-size="13" fill="#3A4757">questions</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M239 104.0 L267 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.15s"><rect x="271" y="40" width="195" height="128" rx="12" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="289" y="70" font-size="13" font-weight="700" fill="#7FD1BF">02</text>
-<text x="289" y="96" font-size="16" font-weight="700" fill="#FFFFFF">MCP server</text>
-<text x="289" y="120" font-size="13.5" fill="#C7D3DD">Six tools, a sales</text>
-<text x="289" y="138" font-size="13.5" fill="#C7D3DD">playbook and a weekly</text>
-<text x="289" y="156" font-size="13.5" fill="#C7D3DD">review</text>
+<path class="ln" style="animation-delay:0.1s" d="M240 140.0 L268 140.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.12s">
+<text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Agent interface</text>
+<rect x="271" y="44" width="197" height="192" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="289" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">MCP server</text>
+<line x1="289" y1="101" x2="450" y2="101" stroke="#2E4560" stroke-width="1"/>
+<circle cx="293" cy="117" r="3" fill="#7FD1BF"/>
+<text x="303" y="121" font-size="13" fill="#C7D3DD">6 tools</text>
+<circle cx="293" cy="141" r="3" fill="#7FD1BF"/>
+<text x="303" y="145" font-size="13" fill="#C7D3DD">Sales playbook prompt</text>
+<circle cx="293" cy="165" r="3" fill="#7FD1BF"/>
+<text x="303" y="169" font-size="13" fill="#C7D3DD">Weekly review prompt</text>
+<circle cx="293" cy="189" r="3" fill="#7FD1BF"/>
+<text x="303" y="193" font-size="13" fill="#C7D3DD">stdio or Streamable</text>
+<text x="303" y="210" font-size="13" fill="#C7D3DD">HTTP</text>
 </g>
-<path class="ln" style="animation-delay:0.25s" d="M470 104.0 L498 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.3s"><rect x="502" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="520" y="70" font-size="13" font-weight="700" fill="#0E7C6B">03</text>
-<text x="520" y="96" font-size="16" font-weight="700" fill="#13233A">Business rules</text>
-<text x="520" y="120" font-size="13.5" fill="#5B6675">Risk, priority and</text>
-<text x="520" y="138" font-size="13.5" fill="#5B6675">forecast logic in code</text>
+<path class="ln" style="animation-delay:0.22s" d="M471 140.0 L499 140.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.24s">
+<text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Business rules</text>
+<rect x="502" y="44" width="197" height="192" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="520" y="78" font-size="16.5" font-weight="700" fill="#13233A">Python</text>
+<line x1="520" y1="101" x2="680" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="524" cy="117" r="3" fill="#0E7C6B"/>
+<text x="534" y="121" font-size="13" fill="#3A4757">Deal risk</text>
+<circle cx="524" cy="141" r="3" fill="#0E7C6B"/>
+<text x="534" y="145" font-size="13" fill="#3A4757">Priority</text>
+<circle cx="524" cy="165" r="3" fill="#0E7C6B"/>
+<text x="534" y="169" font-size="13" fill="#3A4757">Weighted forecast</text>
 </g>
-<path class="ln" style="animation-delay:0.4s" d="M702 104.0 L730 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.44999999999999996s"><rect x="734" y="40" width="195" height="128" rx="12" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
-<text x="752" y="70" font-size="13" font-weight="700" fill="#0E7C6B">04</text>
-<text x="752" y="96" font-size="16" font-weight="700" fill="#13233A">Rep approves</text>
-<text x="752" y="120" font-size="13.5" fill="#5B6675">Every change previewed</text>
-<text x="752" y="138" font-size="13.5" fill="#5B6675">before it is written</text>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 140.0 L729 140.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.36s">
+<text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Data layer</text>
+<rect x="732" y="44" width="197" height="192" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">Reads and writes</text>
+<line x1="750" y1="101" x2="911" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="754" cy="117" r="3" fill="#0E7C6B"/>
+<text x="764" y="121" font-size="13" fill="#3A4757">Parallel reads</text>
+<circle cx="754" cy="141" r="3" fill="#0E7C6B"/>
+<text x="764" y="145" font-size="13" fill="#3A4757">Caching</text>
+<circle cx="754" cy="165" r="3" fill="#0E7C6B"/>
+<text x="764" y="169" font-size="13" fill="#3A4757">Rate-limit retries</text>
 </g>
-<path class="ln" style="animation-delay:0.5499999999999999s" d="M933 104.0 L961 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.6s"><rect x="965" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="983" y="70" font-size="13" font-weight="700" fill="#0E7C6B">05</text>
-<text x="983" y="96" font-size="16" font-weight="700" fill="#13233A">HubSpot</text>
-<text x="983" y="120" font-size="13.5" fill="#5B6675">Deals, companies,</text>
-<text x="983" y="138" font-size="13.5" fill="#5B6675">contacts and activity</text>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 140.0 L960 140.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.48s">
+<text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">CRM</text>
+<rect x="963" y="44" width="197" height="192" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">HubSpot</text>
+<line x1="981" y1="101" x2="1142" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="985" cy="117" r="3" fill="#0E7C6B"/>
+<text x="995" y="121" font-size="13" fill="#3A4757">Deals</text>
+<circle cx="985" cy="141" r="3" fill="#0E7C6B"/>
+<text x="995" y="145" font-size="13" fill="#3A4757">Companies</text>
+<circle cx="985" cy="165" r="3" fill="#0E7C6B"/>
+<text x="995" y="169" font-size="13" fill="#3A4757">Contacts</text>
+<circle cx="985" cy="189" r="3" fill="#0E7C6B"/>
+<text x="995" y="193" font-size="13" fill="#3A4757">Activity</text>
 </g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="270" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="305" text-anchor="middle" font-size="13.5" fill="#24313F">Every change is previewed and written only after the rep approves  ·  read-only mode for demos  ·  every tool call logged</text></g>
 </svg></div>
 
 <div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">The live CRM the assistant reads and updates</span></p><ul><li>HubSpot CRM API (v3)</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">How Claude reaches the CRM</span></p><ul><li>MCP server</li><li>6 tools</li><li>Sales playbook prompt</li><li>Weekly review prompt</li><li>stdio and Streamable HTTP</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs the tools and the sales team's business rules</span></p><ul><li>Python</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Understands the rep's question and calls the right tool</span></p><ul><li>Claude</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">Where every answer comes from</span></p><ul><li>HubSpot (live)</li><li>SQLite sample CRM</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Tools tagged read-only or data-changing</li><li>Bearer-token access on the hosted endpoint</li><li>Parallel reads, caching and rate-limit retries</li><li>Tool-call logging: time, size, errors</li><li>29 tests through a real MCP client</li></ul></div></div></div></section>
@@ -269,6 +309,8 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 
