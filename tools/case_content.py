@@ -392,12 +392,14 @@ STACKS = {
 }
 ARCH = {
     "vendor-negotiations": dict(
-        arch=[("Operations team", "Rate desk chat", ["Starts each negotiation round", "Confirms the winning rate"], "human"),
-              ("AI agent", "Gemini or OpenAI GPT", ["Drafts vendor emails", "Decides the next step", "Compares quotes"], "ai"),
-              ("Send", "n8n send workflow", ["Sends from the right Outlook mailbox", "Sent-email check before every send", "Trial-mode redirect"]),
-              ("Receive", "n8n receive workflow", ["Checks 5 mailboxes every minute", "Reads PDF quotes with OCR"]),
-              ("Records", "MySQL", ["Negotiation batches", "Vendor records", "Chat memory"])],
-        arch_band="Microsoft Graph for Outlook  ·  a person signs off every winning rate  ·  trace ID on every step, logs kept 14 days"),
+        cycle=[("Team asks", "Starts a round from the rate desk chat", "human"),
+               ("Agent drafts", "Gemini or GPT writes each vendor request", "ai"),
+               ("Send", "n8n checks it hasn't already been sent, then sends from the right mailbox"),
+               ("Vendors reply", "By email, often with a PDF quote"),
+               ("Receive and read", "n8n checks 5 mailboxes every minute; OCR reads the PDF"),
+               ("Compare", "The agent compares rates and holds unclear quotes", "ai"),
+               ("Team approves", "A person confirms the winning rate", "human")],
+        arch_band="Microsoft Graph for Outlook  ·  MySQL keeps every round, vendor and conversation  ·  trace ID on every step, logs kept 14 days"),
     "sales-assistant": dict(
         arch=[("Where reps work", "Claude", ["Claude Desktop and Claude Code", "Web and mobile", "Plain-English questions"]),
               ("Agent interface", "MCP server", ["6 tools", "Sales playbook prompt", "Weekly review prompt", "stdio or Streamable HTTP"], "ai"),

@@ -81,6 +81,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -227,78 +229,61 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Negotiations ran across long email threads and several mailboxes, and quotes arrived as PDF attachments that were compared by hand.</p><p class="c3-lead">Mistakes with real vendors, like sending the same request twice, were costly.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">One chat workspace where the operations team starts each round. The agent drafts and sends the requests, reads every reply and PDF quote, compares the rates, and holds anything unclear until the team confirms.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the agent, the n8n send and receive workflows and the Outlook integration, and took it to production in about 3-4 months.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 349" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Hotel rate negotiations that close in days, not weeks" font-family="Inter,system-ui,sans-serif">
-<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
-<g class="nd" style="animation-delay:0.0s">
-<text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Operations team</text>
-<rect x="40" y="44" width="197" height="185" rx="14" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
-<text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Rate desk chat</text>
-<line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
-<circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
-<text x="72" y="121" font-size="13" fill="#3A4757">Starts each</text>
-<text x="72" y="138" font-size="13" fill="#3A4757">negotiation round</text>
-<circle cx="62" cy="158" r="3" fill="#0E7C6B"/>
-<text x="72" y="162" font-size="13" fill="#3A4757">Confirms the winning</text>
-<text x="72" y="179" font-size="13" fill="#3A4757">rate</text>
+<div class="c3-diagram"><svg viewBox="0 0 1200 456" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Workflow: Hotel rate negotiations that close in days, not weeks" font-family="Inter,system-ui,sans-serif">
+<defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
+<g class="nd" style="animation-delay:0.0s"><rect x="40" y="40" width="250" height="118" rx="12" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
+<text x="56" y="66" font-size="12.5" font-weight="700" fill="#0E7C6B">01</text>
+<text x="56" y="90" font-size="15.5" font-weight="700" fill="#13233A">Team asks</text>
+<text x="56" y="112" font-size="13" fill="#5B6675">Starts a round from the rate</text>
+<text x="56" y="129" font-size="13" fill="#5B6675">desk chat</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M240 136.5 L268 136.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
-<g class="nd" style="animation-delay:0.12s">
-<text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">AI agent</text>
-<rect x="271" y="44" width="197" height="185" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="289" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Gemini or OpenAI</text>
-<text x="289" y="99" font-size="16.5" font-weight="700" fill="#FFFFFF">GPT</text>
-<line x1="289" y1="122" x2="450" y2="122" stroke="#2E4560" stroke-width="1"/>
-<circle cx="293" cy="138" r="3" fill="#7FD1BF"/>
-<text x="303" y="142" font-size="13" fill="#C7D3DD">Drafts vendor emails</text>
-<circle cx="293" cy="162" r="3" fill="#7FD1BF"/>
-<text x="303" y="166" font-size="13" fill="#C7D3DD">Decides the next step</text>
-<circle cx="293" cy="186" r="3" fill="#7FD1BF"/>
-<text x="303" y="190" font-size="13" fill="#C7D3DD">Compares quotes</text>
+<path class="ln" style="animation-delay:0.05s" d="M293 99 L327 99" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ca)"/>
+<g class="nd" style="animation-delay:0.1s"><rect x="330" y="40" width="250" height="118" rx="12" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="346" y="66" font-size="12.5" font-weight="700" fill="#7FD1BF">02</text>
+<text x="346" y="90" font-size="15.5" font-weight="700" fill="#FFFFFF">Agent drafts</text>
+<text x="346" y="112" font-size="13" fill="#C7D3DD">Gemini or GPT writes each</text>
+<text x="346" y="129" font-size="13" fill="#C7D3DD">vendor request</text>
 </g>
-<path class="ln" style="animation-delay:0.22s" d="M471 136.5 L499 136.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
-<g class="nd" style="animation-delay:0.24s">
-<text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Send</text>
-<rect x="502" y="44" width="197" height="185" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="520" y="78" font-size="16.5" font-weight="700" fill="#13233A">n8n send workflow</text>
-<line x1="520" y1="101" x2="680" y2="101" stroke="#E1E7E5" stroke-width="1"/>
-<circle cx="524" cy="117" r="3" fill="#0E7C6B"/>
-<text x="534" y="121" font-size="13" fill="#3A4757">Sends from the right</text>
-<text x="534" y="138" font-size="13" fill="#3A4757">Outlook mailbox</text>
-<circle cx="524" cy="158" r="3" fill="#0E7C6B"/>
-<text x="534" y="162" font-size="13" fill="#3A4757">Sent-email check</text>
-<text x="534" y="179" font-size="13" fill="#3A4757">before every send</text>
-<circle cx="524" cy="199" r="3" fill="#0E7C6B"/>
-<text x="534" y="203" font-size="13" fill="#3A4757">Trial-mode redirect</text>
+<path class="ln" style="animation-delay:0.15000000000000002s" d="M583 99 L617 99" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ca)"/>
+<g class="nd" style="animation-delay:0.2s"><rect x="620" y="40" width="250" height="118" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="636" y="66" font-size="12.5" font-weight="700" fill="#0E7C6B">03</text>
+<text x="636" y="90" font-size="15.5" font-weight="700" fill="#13233A">Send</text>
+<text x="636" y="112" font-size="13" fill="#5B6675">n8n checks it hasn't already</text>
+<text x="636" y="129" font-size="13" fill="#5B6675">been sent, then sends from the</text>
+<text x="636" y="146" font-size="13" fill="#5B6675">right mailbox</text>
 </g>
-<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 136.5 L729 136.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
-<g class="nd" style="animation-delay:0.36s">
-<text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Receive</text>
-<rect x="732" y="44" width="197" height="185" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">n8n receive</text>
-<text x="750" y="99" font-size="16.5" font-weight="700" fill="#13233A">workflow</text>
-<line x1="750" y1="122" x2="911" y2="122" stroke="#E1E7E5" stroke-width="1"/>
-<circle cx="754" cy="138" r="3" fill="#0E7C6B"/>
-<text x="764" y="142" font-size="13" fill="#3A4757">Checks 5 mailboxes</text>
-<text x="764" y="159" font-size="13" fill="#3A4757">every minute</text>
-<circle cx="754" cy="179" r="3" fill="#0E7C6B"/>
-<text x="764" y="183" font-size="13" fill="#3A4757">Reads PDF quotes with</text>
-<text x="764" y="200" font-size="13" fill="#3A4757">OCR</text>
+<path class="ln" style="animation-delay:0.25s" d="M873 99 L907 99" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ca)"/>
+<g class="nd" style="animation-delay:0.30000000000000004s"><rect x="910" y="40" width="250" height="118" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="926" y="66" font-size="12.5" font-weight="700" fill="#0E7C6B">04</text>
+<text x="926" y="90" font-size="15.5" font-weight="700" fill="#13233A">Vendors reply</text>
+<text x="926" y="112" font-size="13" fill="#5B6675">By email, often with a PDF</text>
+<text x="926" y="129" font-size="13" fill="#5B6675">quote</text>
 </g>
-<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 136.5 L960 136.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
-<g class="nd" style="animation-delay:0.48s">
-<text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Records</text>
-<rect x="963" y="44" width="197" height="185" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">MySQL</text>
-<line x1="981" y1="101" x2="1142" y2="101" stroke="#E1E7E5" stroke-width="1"/>
-<circle cx="985" cy="117" r="3" fill="#0E7C6B"/>
-<text x="995" y="121" font-size="13" fill="#3A4757">Negotiation batches</text>
-<circle cx="985" cy="141" r="3" fill="#0E7C6B"/>
-<text x="995" y="145" font-size="13" fill="#3A4757">Vendor records</text>
-<circle cx="985" cy="165" r="3" fill="#0E7C6B"/>
-<text x="995" y="169" font-size="13" fill="#3A4757">Chat memory</text>
+<path class="ln" style="animation-delay:0.4s" d="M1035 161 L1035 225" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ca)"/>
+<g class="nd" style="animation-delay:0.4s"><rect x="910" y="228" width="250" height="118" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="926" y="254" font-size="12.5" font-weight="700" fill="#0E7C6B">05</text>
+<text x="926" y="278" font-size="15.5" font-weight="700" fill="#13233A">Receive and read</text>
+<text x="926" y="300" font-size="13" fill="#5B6675">n8n checks 5 mailboxes every</text>
+<text x="926" y="317" font-size="13" fill="#5B6675">minute; OCR reads the PDF</text>
 </g>
-<g class="nd" style="animation-delay:0.6s"><rect x="40" y="263" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
-<text x="600" y="298" text-anchor="middle" font-size="13.5" fill="#24313F">Microsoft Graph for Outlook  ·  a person signs off every winning rate  ·  trace ID on every step, logs kept 14 days</text></g>
+<path class="ln" style="animation-delay:0.45s" d="M907 287 L873 287" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ca)"/>
+<g class="nd" style="animation-delay:0.5s"><rect x="620" y="228" width="250" height="118" rx="12" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="636" y="254" font-size="12.5" font-weight="700" fill="#7FD1BF">06</text>
+<text x="636" y="278" font-size="15.5" font-weight="700" fill="#FFFFFF">Compare</text>
+<text x="636" y="300" font-size="13" fill="#C7D3DD">The agent compares rates and</text>
+<text x="636" y="317" font-size="13" fill="#C7D3DD">holds unclear quotes</text>
+</g>
+<path class="ln" style="animation-delay:0.55s" d="M617 287 L583 287" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ca)"/>
+<g class="nd" style="animation-delay:0.6000000000000001s"><rect x="330" y="228" width="250" height="118" rx="12" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
+<text x="346" y="254" font-size="12.5" font-weight="700" fill="#0E7C6B">07</text>
+<text x="346" y="278" font-size="15.5" font-weight="700" fill="#13233A">Team approves</text>
+<text x="346" y="300" font-size="13" fill="#5B6675">A person confirms the winning</text>
+<text x="346" y="317" font-size="13" fill="#5B6675">rate</text>
+</g>
+<path class="loop" d="M327 287 L18 287 L18 99 L37 99" stroke="#0E7C6B" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#ca)"/>
+<text x="164" y="198" font-size="12.5" font-weight="700" fill="#0E7C6B">Next round</text>
+<g class="nd"><rect x="40" y="382" width="1120" height="56" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="416" text-anchor="middle" font-size="13.5" fill="#24313F">Microsoft Graph for Outlook  ·  MySQL keeps every round, vendor and conversation  ·  trace ID on every step, logs kept 14 days</text></g>
 </svg></div>
 
 <div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where requests come in and where results are written back</span></p><ul><li>Microsoft Graph</li><li>5 Outlook mailboxes, checked every minute</li><li>Client's platform (PHP)</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs each negotiation round, from request to comparison</span></p><ul><li>n8n send workflow</li><li>n8n receive workflow</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Draft the emails and decide the next step, switchable per deployment</span></p><ul><li>Gemini</li><li>OpenAI GPT</li></ul></div><div class="ly"><p class="ln2">Document reading<span class="lyd">Turns PDF quotes into rates the agent can compare</span></p><ul><li>OCR for PDF quotes</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">Keeps every round, vendor and conversation</span></p><ul><li>MySQL: batches, vendor records, chat memory</li></ul></div><div class="ly"><p class="ln2">Observability<span class="lyd">Every step of every round can be traced</span></p><ul><li>Trace ID on every step</li><li>14-day log retention</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Trial-mode redirect for all outgoing mail</li><li>Sent-email check before every send</li><li>Actions paused when quote details are missing</li></ul></div></div></div></section>
@@ -306,6 +291,8 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 

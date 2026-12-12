@@ -275,6 +275,48 @@ def _wrap(t, maxc):
     return lines
 
 
+def cycle_diagram(nodes, band, title):
+    """A loop: top row left to right, bottom row right to left, then back to the start."""
+    W = 1200; top_n = (len(nodes) + 1) // 2; bot = nodes[top_n:]; topr = nodes[:top_n]
+    gap = 40; bw = (W - 80 - gap * (top_n - 1)) / top_n; bh = 118
+    y1, y2 = 40, 40 + bh + 70; H = y2 + bh + (110 if band else 30)
+    o = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Workflow: {_esc(title)}" font-family="Inter,system-ui,sans-serif">',
+         '<defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>']
+    def node(x, y, i, nd):
+        t, sub = nd[0], nd[1]; kind = nd[2] if len(nd) > 2 else ""
+        fill, stroke, tc, sc, nc = "#FFFFFF", "#C9D2D0", "#13233A", "#5B6675", "#0E7C6B"
+        if kind == "ai": fill, stroke, tc, sc, nc = "#13233A", "#13233A", "#FFFFFF", "#C7D3DD", "#7FD1BF"
+        if kind == "human": fill, stroke = "#FFF4E0", "#EBCB8B"
+        o.append(f'<g class="nd" style="animation-delay:{0.1*i}s"><rect x="{x:.0f}" y="{y}" width="{bw:.0f}" height="{bh}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>')
+        o.append(f'<text x="{x+16:.0f}" y="{y+26}" font-size="12.5" font-weight="700" fill="{nc}">{i+1:02d}</text>')
+        o.append(f'<text x="{x+16:.0f}" y="{y+50}" font-size="15.5" font-weight="700" fill="{tc}">{_esc(t)}</text>')
+        for k, ln in enumerate(_wrap(sub, int((bw - 30) / 7.2))[:3]):
+            o.append(f'<text x="{x+16:.0f}" y="{y+72+k*17}" font-size="13" fill="{sc}">{_esc(ln)}</text>')
+        o.append('</g>')
+    def arrow(x1, y1_, x2, y2_, dl, d=0):
+        o.append(f'<path class="ln" style="animation-delay:{d}s" d="M{x1:.0f} {y1_:.0f} L{x2:.0f} {y2_:.0f}" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ca)"/>')
+    xs = [40 + i * (bw + gap) for i in range(top_n)]
+    for i, nd in enumerate(topr):
+        node(xs[i], y1, i, nd)
+        if i < top_n - 1: arrow(xs[i] + bw + 3, y1 + bh / 2, xs[i + 1] - 3, y1 + bh / 2, 0, 0.1 * i + 0.05)
+    # bottom row runs right to left, starting under the last top node
+    bx = [xs[top_n - 1 - k] for k in range(len(bot))]
+    arrow(xs[top_n - 1] + bw / 2, y1 + bh + 3, bx[0] + bw / 2, y2 - 3, 0, 0.1 * top_n)
+    for k, nd in enumerate(bot):
+        node(bx[k], y2, top_n + k, nd)
+        if k < len(bot) - 1: arrow(bx[k] - 3, y2 + bh / 2, bx[k + 1] + bw + 3, y2 + bh / 2, 0, 0.1 * (top_n + k) + 0.05)
+    # loop back
+    lx = bx[-1]
+    o.append(f'<path class="loop" d="M{lx - 3:.0f} {y2 + bh/2:.0f} L{18} {y2 + bh/2:.0f} L18 {y1 + bh/2:.0f} L{xs[0] - 3:.0f} {y1 + bh/2:.0f}" stroke="#0E7C6B" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#ca)"/>')
+    o.append(f'<text x="{(18 + xs[1])/2 - 10:.0f}" y="{(y1 + y2 + bh)/2 + 5:.0f}" font-size="12.5" font-weight="700" fill="#0E7C6B">Next round</text>')
+    if band:
+        by = y2 + bh + 36
+        o.append(f'<g class="nd"><rect x="40" y="{by}" width="1120" height="56" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>')
+        o.append(f'<text x="600" y="{by+34}" text-anchor="middle" font-size="13.5" fill="#24313F">{_esc(band)}</text></g>')
+    o.append('</svg>')
+    return "\n".join(o)
+
+
 def arch_diagram(cols, band, title):
     """Architecture: labelled component boxes left to right, each listing what it does, with a shared band below."""
     wrap = _wrap
@@ -370,6 +412,8 @@ def render(p, img, cta):
         demo = f'<section class="c3-sec"><h2>{p.get("demo_title", "Inside the system")}</h2>{lead}<div class="c3-figs">{figs}</div><p class="c3-note">{p["fig_note"]}</p></section>'
     if p.get("agent_groups"):
         dg = hub_diagram(p["agent_groups"])
+    elif p.get("cycle"):
+        dg = cycle_diagram(p["cycle"], p.get("arch_band", ""), p["title"])
     elif p.get("arch"):
         dg = arch_diagram(p["arch"], p.get("arch_band", ""), p["title"])
     elif p.get("agent_tags"):
