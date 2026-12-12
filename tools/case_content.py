@@ -129,7 +129,7 @@ PROJECTS.append(dict(
     fig_note="Example screens with a made-up store and products. Click any screen to see it full size.",
     problem=["70,000 products from 200+ suppliers, and filters alone can't capture a brief like \"eco-friendly gifts for 200 staff, under $15, by March\".",
              "Changing one detail meant resubmitting the form and losing the context."],
-    solution="An AI advisor that turns a buyer's brief into a product search. What the buyer wants is kept separate from hard limits like price, quantity and delivery date, so each follow-up refines the same search instead of starting over.",
+    solution="An AI advisor, written in Python, that turns a buyer's brief into a product search. What the buyer wants is kept separate from hard limits like price, quantity and delivery date, so each follow-up refines the same search instead of starting over.",
     built="I built it directly on the model and vector search APIs, without an orchestration framework, for speed and full control.",
     stages=[("Buyer message", "A brief, then follow-ups"),
             ("Intent", "A small, fast model returns the search and filters", "ai"),
@@ -344,7 +344,7 @@ STACKS = {
         controls=["User identity carried on every data request", "Customer figures masked before generation", "Query cost estimated before execution", "Dry-run, plan-only and approval trial modes"]),
     "product-discovery": dict(
         layers=[("Integrations", ["Client's PHP / Laravel store"], "Where buyers ask and products are shown"),
-                ("Agent runtime and orchestration", ["Direct model and vector APIs", "No orchestration framework"], "Built straight on the APIs, for speed and full control"),
+                ("Agent runtime and orchestration", ["Python", "Direct calls to the model and vector APIs"], "No orchestration framework, for speed and full control"),
                 ("AI models", ["Small, fast GPT model for intent", "Larger GPT model for answers", "OpenAI embeddings"], "Each step uses the right-sized model"),
                 ("Data and retrieval", ["Qdrant vector search", "Index updated on every product change"], "Finds matching products among 70,000")],
         controls_title="Reliability and governance",
