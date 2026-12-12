@@ -76,6 +76,7 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -260,11 +261,12 @@ a.pf-zoom{display:block;cursor:zoom-in}
 </g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations</p><ul><li>Claude over MCP</li><li>Google BigQuery</li></ul></div><div class="ly hl"><p class="ln2">AI models</p><ul><li>OpenAI GPT</li><li>Vertex AI Gemini</li></ul></div><div class="ly"><p class="ln2">Application</p><ul><li>Python</li><li>LangGraph</li><li>FastAPI</li></ul></div><div class="ly"><p class="ln2">Data</p><ul><li>Postgres</li><li>Qdrant</li></ul></div><div class="ly"><p class="ln2">Infrastructure</p><ul><li>Google Cloud Run</li><li>LangSmith tracing</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Engineering controls</p><ul><li>User identity carried on every data request</li><li>Customer figures masked before generation</li><li>Query cost estimated before execution</li><li>Dry-run, plan-only and approval trial modes</li></ul></div></div></div></section>
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where the company data lives</span></p><ul><li>Google BigQuery</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">A short list of safe actions Claude can call</span></p><ul><li>Claude over MCP</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Works out the question, plans, checks and writes the SQL</span></p><ul><li>Python</li><li>LangGraph</li><li>FastAPI</li><li>Google Cloud Run</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Understand the question and write the query and answer</span></p><ul><li>OpenAI GPT</li><li>Vertex AI Gemini</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">Platform data and search</span></p><ul><li>Postgres</li><li>Qdrant</li></ul></div><div class="ly"><p class="ln2">Observability<span class="lyd">Every step can be traced</span></p><ul><li>LangSmith tracing</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>User identity carried on every data request</li><li>Customer figures masked before generation</li><li>Query cost estimated before execution</li><li>Dry-run, plan-only and approval trial modes</li></ul></div></div></div></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>People see only what they're allowed to</h3><p>Every data request carries the person asking, so each user sees only their own data.</p></div><div><h3>Figures masked from the model</h3><p>Customer numbers are masked before a model writes, and sensitive answers run on a separate route.</p></div><div><h3>No surprise query bills</h3><p>A query over the cost limit is stopped with a clear message, and cheaper options are offered.</p></div></div></section>
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
 
 
 
