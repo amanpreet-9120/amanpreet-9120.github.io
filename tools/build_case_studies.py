@@ -53,6 +53,8 @@ def build(p, version):
     q = dict(p)
     if version == "upwork":  # no links that leave the site
         q["links"] = [(l, h) for l, h in p.get("links", []) if not h.startswith("http")]
+        if p.get("deep"):
+            q["deep"] = dict(p["deep"], links=[(l, h) for l, h in p["deep"].get("links", []) if not h.startswith("http")])
     main = L.render(q, v["img"], v["cta"](p))
     html = re.sub(r"<main>.*?</main>", lambda m: "<main>" + main + "</main>", html, flags=re.S)
     html = html.replace("</head>", f'<style id="c3css">{L.CSS}{LB_CSS}</style>\n</head>', 1)

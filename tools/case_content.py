@@ -327,7 +327,7 @@ STACKS = {
               ("Safe to test", "New versions are tried in a mode where no email can reach a real vendor.")]),
     "sales-assistant": dict(
         layers=[("Integrations", ["HubSpot CRM API (v3)"], "The live CRM the assistant reads and updates"),
-                ("Agent interface", ["MCP server", "6 tools", "Sales playbook prompt", "Weekly review prompt", "stdio and Streamable HTTP"], "How Claude reaches the CRM"),
+                ("Agent interface", ["MCP server", "6 tools", "Sales playbook resource", "Weekly review prompt", "stdio and Streamable HTTP"], "How Claude reaches the CRM"),
                 ("Agent runtime and orchestration", ["Python"], "Runs the tools and the sales team's business rules"),
                 ("AI models", ["Claude"], "Understands the rep's question and calls the right tool"),
                 ("Data and retrieval", ["HubSpot (live)", "SQLite sample CRM"], "Where every answer comes from")],
@@ -404,7 +404,7 @@ ARCH = {
         arch_band="Microsoft Graph for Outlook  ·  MySQL keeps every round, vendor and conversation  ·  trace ID on every step, logs kept 14 days"),
     "sales-assistant": dict(
         arch=[("Where reps work", "Claude", ["Claude Desktop and Claude Code", "Web and mobile", "Plain-English questions"]),
-              ("Agent interface", "MCP server", ["6 tools", "Sales playbook prompt", "Weekly review prompt", "stdio or Streamable HTTP"], "ai"),
+              ("Agent interface", "MCP server", ["6 tools", "Sales playbook resource", "Weekly review prompt", "stdio or Streamable HTTP"], "ai"),
               ("Business rules", "Python", ["Deal risk", "Priority", "Weighted forecast"]),
               ("Data layer", "Reads and writes", ["Parallel reads", "Caching", "Rate-limit retries"]),
               ("CRM", "HubSpot", ["Deals", "Companies", "Contacts", "Activity"])],
@@ -452,6 +452,28 @@ ARCH = {
               ("Reviewer", "Approves the package", ["Blocked while issues are open"], "human")],
         arch_band="Python pipeline  ·  MCP tools for Claude Code  ·  every run scored against an answer key"),
 }
+
+DEEP = {
+    "sales-assistant": dict(deep=dict(
+        title="Under the hood",
+        intro="The tools, calls and read/write rules below come straight from the open-source version of this assistant.",
+        links=[("View the code on GitHub", GH + "crm-mcp-server")],
+        tools=[("search_deals", "Find deals by company, stage, owner, value, inactivity or close date", "Read-only", "r"),
+               ("get_account", "One company: contacts, decision makers, deals and the 10 latest activities", "Read-only", "r"),
+               ("get_pipeline_summary", "Totals by stage, open pipeline, weighted forecast and win rate", "Read-only", "r"),
+               ("get_deals_needing_attention", "Open deals that need action, ranked, each with plain-English reasons", "Read-only", "r"),
+               ("log_activity", "Record a call, email, meeting or note, and set the next step", "Writes", "w"),
+               ("update_deal", "Change a deal's stage, value or close date, with a preview first", "Writes · preview first", "d")],
+        tools_note="Alongside the tools, the server offers the sales playbook as a resource (crm://playbook) and a weekly pipeline review as a prompt.",
+        calls=[("1. Which deals need attention?", '{\n  "tool": "get_deals_needing_attention",\n  "arguments": { "limit": 2 }\n}', '{\n  "as_of": "2026-12-12",\n  "flagged_deals": 13,\n  "value_at_risk": 417000,\n  "deals": [\n    {\n      "deal_id": 24,\n      "company": "Meridian Hotels",\n      "value": 72000,\n      "stage": "proposal",\n      "owner": "Sofia Alvarez",\n      "priority": "high",\n      "reasons": [\n        "No activity for 15 days (limit for \'proposal\' is 10)",\n        "Expected close date passed 4 days ago",\n        "No next step scheduled"\n      ]\n    },\n    ...\n  ]\n}'),
+               ("2. Move a deal to negotiation", '{\n  "tool": "update_deal",\n  "arguments": { "deal_id": 24, "stage": "negotiation" }\n}', '{\n  "status": "preview",\n  "deal_id": 24,\n  "company": "Meridian Hotels",\n  "changes": {\n    "stage": { "from": "proposal", "to": "negotiation" }\n  },\n  "forecast_impact": 18000,\n  "next": "Show this to the user. If they approve, call\n           update_deal again with confirm=true."\n}')],
+        calls_note="Real responses from the server's built-in sample CRM, shortened. The second call changes nothing: it returns a preview, including the effect on the weighted forecast.",
+        separation=[("Every tool is labelled", "Each tool carries MCP annotations. Four are marked read-only; the two that change data are marked as writes, and update_deal also as destructive, so Claude can ask the rep before using them."),
+                    ("Preview, then confirm", "update_deal is two-step by design. Without confirm=true it only returns a preview of the change; it writes to the CRM only when called again after the rep approves."),
+                    ("A server-side read-only switch", "With CRM_READ_ONLY=1, both write tools refuse to run on the server, whatever the client asks. It's how the demo is shared safely."),
+                    ("Inputs are checked in code", "Write tools reject past dates, next steps on closed deals, empty or overlong notes, and changes that would reopen a won or lost deal.")]))
+}
 for _p in PROJECTS:
     _p.update(STACKS.get(_p["slug"], {}))
+    _p.update(DEEP.get(_p["slug"], {}))
     _p.update(ARCH.get(_p["slug"], {}))

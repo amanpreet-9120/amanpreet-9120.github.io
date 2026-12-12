@@ -85,6 +85,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -162,6 +164,23 @@ body{background:#F8F8F5}
 .c3-links{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:12px}
 .c3-link{display:inline-block;padding:10px 18px;border-radius:999px;border:1.5px solid #0E7C6B;color:#0E7C6B;font-weight:600;text-decoration:none;font-size:15.5px}
 .c3-link:hover{background:#E6F2EF}
+.c3-deep h3{font-size:19px;margin:40px 0 14px}
+.c3-deep .tbl{overflow-x:auto;border:1px solid #DDE3E1;border-radius:12px;background:#fff}
+.c3-deep table{width:100%;border-collapse:collapse;font-size:15px}
+.c3-deep th{text-align:left;font-size:13.5px;color:#5B6675;font-weight:600;padding:12px 16px;border-bottom:1px solid #DDE3E1;background:#F7F9F8}
+.c3-deep td{padding:12px 16px;border-top:1px solid #EDF1EF;vertical-align:top;color:#24313F;line-height:1.5}
+.c3-deep tr:first-child td{border-top:0}
+.c3-deep code{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#13233A;white-space:nowrap}
+.c3-deep .acc{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.c3-deep .acc.r{background:#E6F2EF;color:#0E7C6B}.c3-deep .acc.w{background:#FFF4E0;color:#8A5A00}.c3-deep .acc.d{background:#FDE8E4;color:#A23B26}
+.c3-deep .calls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.c3-deep .call{background:#fff;border:1px solid #DDE3E1;border-radius:12px;padding:18px 20px;min-width:0}
+.c3-deep .call h4{margin:0 0 10px;font-size:16.5px}
+.c3-deep .lbl{margin:12px 0 6px;font-size:12.5px;font-weight:700;color:#0E7C6B}
+.c3-deep pre{margin:0;background:#F3F6F4;border-radius:8px;padding:12px 14px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#13233A;overflow-x:auto;white-space:pre}
+.c3-deep .sep{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 40px}
+.c3-deep .sep div{border-top:2px solid #0E7C6B;padding-top:14px}
+.c3-deep .sep h4{margin:0 0 6px;font-size:17px}.c3-deep .sep p{margin:0;font-size:16px;line-height:1.6;color:#3A4757}
 .c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
 .c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
 .c3-strip li:first-child{padding-left:0;border-left:0}
@@ -208,7 +227,7 @@ body{background:#F8F8F5}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
 @media (max-width:980px){.c3-arch{grid-template-columns:1fr}.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:860px){.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.c3-deep .calls,.c3-deep .sep{grid-template-columns:1fr}.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.c3-big b{white-space:normal;font-size:clamp(52px,15vw,72px)}.c3-alist{grid-template-columns:1fr}.c3-layers .ly{grid-template-columns:1fr;gap:10px}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 
 a.pf-zoom{display:block;cursor:zoom-in}
@@ -231,11 +250,11 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Reps spent time digging through the CRM to find which deals needed attention, and logging calls and next steps was manual and often skipped.</p><p class="c3-lead">Forecasts drifted from what the deal board showed.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">An assistant reps use inside Claude. Six tools search deals, look up accounts, summarise the pipeline, flag deals at risk, log calls and emails, and update deals, with the sales team's rules applied in code.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I wrote the Python MCP server, the HubSpot data layer and the business rules, using Claude Code as my coding agent, with a 29-test suite run on every change.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: A sales assistant inside Claude that keeps HubSpot up to date" font-family="Inter,system-ui,sans-serif">
+<div class="c3-diagram"><svg viewBox="0 0 1200 373" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: A sales assistant inside Claude that keeps HubSpot up to date" font-family="Inter,system-ui,sans-serif">
 <defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
 <g class="nd" style="animation-delay:0.0s">
 <text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Where reps work</text>
-<rect x="40" y="44" width="197" height="192" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="40" y="44" width="197" height="209" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Claude</text>
 <line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
@@ -247,26 +266,27 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="72" y="186" font-size="13" fill="#3A4757">Plain-English</text>
 <text x="72" y="203" font-size="13" fill="#3A4757">questions</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M240 140.0 L268 140.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.1s" d="M240 148.5 L268 148.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.12s">
 <text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Agent interface</text>
-<rect x="271" y="44" width="197" height="192" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<rect x="271" y="44" width="197" height="209" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
 <text x="289" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">MCP server</text>
 <line x1="289" y1="101" x2="450" y2="101" stroke="#2E4560" stroke-width="1"/>
 <circle cx="293" cy="117" r="3" fill="#7FD1BF"/>
 <text x="303" y="121" font-size="13" fill="#C7D3DD">6 tools</text>
 <circle cx="293" cy="141" r="3" fill="#7FD1BF"/>
-<text x="303" y="145" font-size="13" fill="#C7D3DD">Sales playbook prompt</text>
-<circle cx="293" cy="165" r="3" fill="#7FD1BF"/>
-<text x="303" y="169" font-size="13" fill="#C7D3DD">Weekly review prompt</text>
-<circle cx="293" cy="189" r="3" fill="#7FD1BF"/>
-<text x="303" y="193" font-size="13" fill="#C7D3DD">stdio or Streamable</text>
-<text x="303" y="210" font-size="13" fill="#C7D3DD">HTTP</text>
+<text x="303" y="145" font-size="13" fill="#C7D3DD">Sales playbook</text>
+<text x="303" y="162" font-size="13" fill="#C7D3DD">resource</text>
+<circle cx="293" cy="182" r="3" fill="#7FD1BF"/>
+<text x="303" y="186" font-size="13" fill="#C7D3DD">Weekly review prompt</text>
+<circle cx="293" cy="206" r="3" fill="#7FD1BF"/>
+<text x="303" y="210" font-size="13" fill="#C7D3DD">stdio or Streamable</text>
+<text x="303" y="227" font-size="13" fill="#C7D3DD">HTTP</text>
 </g>
-<path class="ln" style="animation-delay:0.22s" d="M471 140.0 L499 140.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.22s" d="M471 148.5 L499 148.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.24s">
 <text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Business rules</text>
-<rect x="502" y="44" width="197" height="192" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="502" y="44" width="197" height="209" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="520" y="78" font-size="16.5" font-weight="700" fill="#13233A">Python</text>
 <line x1="520" y1="101" x2="680" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="524" cy="117" r="3" fill="#0E7C6B"/>
@@ -276,10 +296,10 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <circle cx="524" cy="165" r="3" fill="#0E7C6B"/>
 <text x="534" y="169" font-size="13" fill="#3A4757">Weighted forecast</text>
 </g>
-<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 140.0 L729 140.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 148.5 L729 148.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.36s">
 <text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Data layer</text>
-<rect x="732" y="44" width="197" height="192" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="732" y="44" width="197" height="209" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">Reads and writes</text>
 <line x1="750" y1="101" x2="911" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="754" cy="117" r="3" fill="#0E7C6B"/>
@@ -289,10 +309,10 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <circle cx="754" cy="165" r="3" fill="#0E7C6B"/>
 <text x="764" y="169" font-size="13" fill="#3A4757">Rate-limit retries</text>
 </g>
-<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 140.0 L960 140.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 148.5 L960 148.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.48s">
 <text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">CRM</text>
-<rect x="963" y="44" width="197" height="192" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="963" y="44" width="197" height="209" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">HubSpot</text>
 <line x1="981" y1="101" x2="1142" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="985" cy="117" r="3" fill="#0E7C6B"/>
@@ -304,15 +324,58 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <circle cx="985" cy="189" r="3" fill="#0E7C6B"/>
 <text x="995" y="193" font-size="13" fill="#3A4757">Activity</text>
 </g>
-<g class="nd" style="animation-delay:0.6s"><rect x="40" y="270" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
-<text x="600" y="305" text-anchor="middle" font-size="13.5" fill="#24313F">Every change is previewed and written only after the rep approves  ·  read-only mode for demos  ·  every tool call logged</text></g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="287" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="322" text-anchor="middle" font-size="13.5" fill="#24313F">Every change is previewed and written only after the rep approves  ·  read-only mode for demos  ·  every tool call logged</text></g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">The live CRM the assistant reads and updates</span></p><ul><li>HubSpot CRM API (v3)</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">How Claude reaches the CRM</span></p><ul><li>MCP server</li><li>6 tools</li><li>Sales playbook prompt</li><li>Weekly review prompt</li><li>stdio and Streamable HTTP</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs the tools and the sales team's business rules</span></p><ul><li>Python</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Understands the rep's question and calls the right tool</span></p><ul><li>Claude</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">Where every answer comes from</span></p><ul><li>HubSpot (live)</li><li>SQLite sample CRM</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Tools tagged read-only or data-changing</li><li>Bearer-token access on the hosted endpoint</li><li>Parallel reads, caching and rate-limit retries</li><li>Tool-call logging: time, size, errors</li><li>29 tests through a real MCP client</li></ul></div></div></div></section>
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">The live CRM the assistant reads and updates</span></p><ul><li>HubSpot CRM API (v3)</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">How Claude reaches the CRM</span></p><ul><li>MCP server</li><li>6 tools</li><li>Sales playbook resource</li><li>Weekly review prompt</li><li>stdio and Streamable HTTP</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs the tools and the sales team's business rules</span></p><ul><li>Python</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Understands the rep's question and calls the right tool</span></p><ul><li>Claude</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">Where every answer comes from</span></p><ul><li>HubSpot (live)</li><li>SQLite sample CRM</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Tools tagged read-only or data-changing</li><li>Bearer-token access on the hosted endpoint</li><li>Parallel reads, caching and rate-limit retries</li><li>Tool-call logging: time, size, errors</li><li>29 tests through a real MCP client</li></ul></div></div></div></section>
+<section class="c3-sec c3-deep"><h2>Under the hood</h2><p class="c3-lead">The tools, calls and read/write rules below come straight from the open-source version of this assistant.</p>
+<h3>The six MCP tools</h3><div class="tbl"><table><thead><tr><th>Tool</th><th>What it does</th><th>Access</th></tr></thead><tbody><tr><td><code>search_deals</code></td><td>Find deals by company, stage, owner, value, inactivity or close date</td><td><span class="acc r">Read-only</span></td></tr><tr><td><code>get_account</code></td><td>One company: contacts, decision makers, deals and the 10 latest activities</td><td><span class="acc r">Read-only</span></td></tr><tr><td><code>get_pipeline_summary</code></td><td>Totals by stage, open pipeline, weighted forecast and win rate</td><td><span class="acc r">Read-only</span></td></tr><tr><td><code>get_deals_needing_attention</code></td><td>Open deals that need action, ranked, each with plain-English reasons</td><td><span class="acc r">Read-only</span></td></tr><tr><td><code>log_activity</code></td><td>Record a call, email, meeting or note, and set the next step</td><td><span class="acc w">Writes</span></td></tr><tr><td><code>update_deal</code></td><td>Change a deal's stage, value or close date, with a preview first</td><td><span class="acc d">Writes · preview first</span></td></tr></tbody></table></div>
+<p class="c3-note">Alongside the tools, the server offers the sales playbook as a resource (crm://playbook) and a weekly pipeline review as a prompt.</p>
+<h3>A real call and response</h3><div class="calls"><div class="call"><h4>1. Which deals need attention?</h4><p class="lbl">Tool call</p><pre>{
+  &quot;tool&quot;: &quot;get_deals_needing_attention&quot;,
+  &quot;arguments&quot;: { &quot;limit&quot;: 2 }
+}</pre><p class="lbl">Response</p><pre>{
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;flagged_deals&quot;: 13,
+  &quot;value_at_risk&quot;: 417000,
+  &quot;deals&quot;: [
+    {
+      &quot;deal_id&quot;: 24,
+      &quot;company&quot;: &quot;Meridian Hotels&quot;,
+      &quot;value&quot;: 72000,
+      &quot;stage&quot;: &quot;proposal&quot;,
+      &quot;owner&quot;: &quot;Sofia Alvarez&quot;,
+      &quot;priority&quot;: &quot;high&quot;,
+      &quot;reasons&quot;: [
+        &quot;No activity for 15 days (limit for &#x27;proposal&#x27; is 10)&quot;,
+        &quot;Expected close date passed 4 days ago&quot;,
+        &quot;No next step scheduled&quot;
+      ]
+    },
+    ...
+  ]
+}</pre></div><div class="call"><h4>2. Move a deal to negotiation</h4><p class="lbl">Tool call</p><pre>{
+  &quot;tool&quot;: &quot;update_deal&quot;,
+  &quot;arguments&quot;: { &quot;deal_id&quot;: 24, &quot;stage&quot;: &quot;negotiation&quot; }
+}</pre><p class="lbl">Response</p><pre>{
+  &quot;status&quot;: &quot;preview&quot;,
+  &quot;deal_id&quot;: 24,
+  &quot;company&quot;: &quot;Meridian Hotels&quot;,
+  &quot;changes&quot;: {
+    &quot;stage&quot;: { &quot;from&quot;: &quot;proposal&quot;, &quot;to&quot;: &quot;negotiation&quot; }
+  },
+  &quot;forecast_impact&quot;: 18000,
+  &quot;next&quot;: &quot;Show this to the user. If they approve, call
+           update_deal again with confirm=true.&quot;
+}</pre></div></div><p class="c3-note">Real responses from the server's built-in sample CRM, shortened. The second call changes nothing: it returns a preview, including the effect on the weighted forecast.</p>
+<h3>How reads and writes are kept apart</h3><div class="sep"><div><h4>Every tool is labelled</h4><p>Each tool carries MCP annotations. Four are marked read-only; the two that change data are marked as writes, and update_deal also as destructive, so Claude can ask the rep before using them.</p></div><div><h4>Preview, then confirm</h4><p>update_deal is two-step by design. Without confirm=true it only returns a preview of the change; it writes to the CRM only when called again after the rep approves.</p></div><div><h4>A server-side read-only switch</h4><p>With CRM_READ_ONLY=1, both write tools refuse to run on the server, whatever the client asks. It's how the demo is shared safely.</p></div><div><h4>Inputs are checked in code</h4><p>Write tools reject past dates, next steps on closed deals, empty or overlong notes, and changes that would reopen a won or lost deal.</p></div></div></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>Asks before changing anything</h3><p>Claude asks the rep before it changes anything in HubSpot.</p></div><div><h3>Preview, then approve</h3><p>Deal updates are shown first and only written after the rep approves.</p></div><div><h3>Read-only mode</h3><p>A read-only mode lets anyone try it safely, for example in demos.</p></div></div></section>
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><p><b>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</b></p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 
