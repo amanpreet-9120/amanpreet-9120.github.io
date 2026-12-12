@@ -17,7 +17,7 @@ body{background:#F8F8F5}
 .c3-kicker{margin:0 0 28px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
 .c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
-.c3-big b small{font-size:.34em;letter-spacing:-0.01em;margin-left:8px}
+.c3-big b small{font-size:.34em;letter-spacing:-0.01em}
 .c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
 .c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
 .c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
@@ -288,7 +288,7 @@ BACKOFFICE = dict(
     title="An AI workforce powering complex back-office operations",
     sub="Fourteen AI agents automate supplier communications, bookings, document processing and day-to-day operations, with people in control where it matters.",
     client="An award-winning inbound tour operator for Australia and New Zealand",
-    impact=[("~400<small>hours</small>", "Estimated staff hours saved per month across two operations teams"),
+    impact=[("~400 <small>hours</small>", "Estimated staff hours saved per month across two operations teams"),
             ("45 → 5", "Minutes · Transfer bookings"),
             ("60 → 10", "Minutes · Supplier emails"),
             ("45 → 10", "Minutes · Menu preparation"),

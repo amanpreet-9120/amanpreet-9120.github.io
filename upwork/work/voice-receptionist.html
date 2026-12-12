@@ -69,6 +69,7 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -83,7 +84,7 @@ body{background:#F8F8F5}
 .c3-kicker{margin:0 0 28px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
 .c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
-.c3-big b small{font-size:.34em;letter-spacing:-0.01em;margin-left:8px}
+.c3-big b small{font-size:.34em;letter-spacing:-0.01em}
 .c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
 .c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
 .c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
@@ -208,9 +209,9 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <p class="c3-client"><b>Type:</b> Demo product, configurable per clinic</p></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What it does</h2>
 <div class="c3-imp"><div class="c3-big"><b>24/7</b><span>Calls answered on the first ring</span></div>
-<ul class="c3-stats"><li><b>Live calendar</b><span>Checks availability and books the slot</span></li><li><b>Emergencies</b><span>Sent to emergency services straight away</span></li><li><b>Hand-offs</b><span>Calls it can't resolve go to staff with a summary</span></li></ul></div>
+<ul class="c3-stats"><li><b>Live calendar</b><span>Checks availability and books the slot</span></li><li><b>Emergencies</b><span>Callers told to contact emergency services right away</span></li><li><b>Hand-offs</b><span>Calls it can't resolve go to staff with a summary</span></li></ul></div>
 </section>
-<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/voice-receptionist-dashboard.jpg" aria-label="Open full size: The staff dashboard"><img src="../../images/work/voice-receptionist-dashboard.jpg" alt="A clinic's live call dashboard. A list of the day's calls shows bookings, one call sent to staff and one emergency directed to emergency services." loading="lazy"></a><figcaption><h3>The staff dashboard</h3><p>After an evening call: intake, urgency check, booking and confirmation, with nothing left for staff to do.</p></figcaption></figure></div><p class="c3-note">Example screen with a made-up clinic and callers. Click the screen to see it full size.</p></section>
+<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/voice-receptionist-dashboard.jpg" aria-label="Open full size: The staff dashboard"><img src="../../images/work/voice-receptionist-dashboard.jpg" alt="A clinic's live call dashboard. A list of the day's calls shows bookings, one call sent to staff and one caller told to contact emergency services." loading="lazy"></a><figcaption><h3>The staff dashboard</h3><p>After an evening call: intake, urgency check, booking and confirmation, with nothing left for staff to do.</p></figcaption></figure></div><p class="c3-note">Example screen with a made-up clinic and callers. Click the screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Calls outside office hours went to voicemail, and front-desk staff spent much of the day on scheduling calls.</p><p class="c3-lead">Each receptionist collected intake details differently.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">A voice agent that answers every call, runs the same intake each time, judges urgency, matches the caller to the right doctor and books the slot. Staff see every call, transcript and booking on a live dashboard.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built it as a demo product, configurable per clinic: doctors, opening hours and triage rules.</p>
@@ -252,10 +253,11 @@ a.pf-zoom{display:block;cursor:zoom-in}
 </svg></div>
 
 <div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations</p><ul><li>Phone line via Vapi</li><li>Google Calendar API</li></ul></div><div class="ly hl"><p class="ln2">AI models</p><ul><li>Claude</li><li>Deepgram speech recognition</li><li>Vapi voice</li></ul></div><div class="ly"><p class="ln2">Application</p><ul><li>FastAPI booking tools</li><li>Live staff dashboard</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Engineering controls</p><ul><li>Emergency keyword detection</li><li>Hand-off to staff with a call summary</li><li>Tool calls logged with inputs and outputs</li><li>Per-clinic configuration: doctors, hours, triage</li></ul></div></div></div></section>
-<section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>Emergencies first</h3><p>Emergency keywords send the caller to emergency services immediately.</p></div><div><h3>A person when it's unsure</h3><p>Any call the agent can't resolve goes to staff, with a full summary.</p></div><div><h3>Nothing hidden from staff</h3><p>Every call, transcript and booking shows on a live dashboard.</p></div></div></section>
+<section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>Emergencies first</h3><p>Emergency keywords stop the booking and tell the caller to contact emergency services immediately.</p></div><div><h3>A person when it's unsure</h3><p>Any call the agent can't resolve goes to staff, with a full summary.</p></div><div><h3>Nothing hidden from staff</h3><p>Every call, transcript and booking shows on a live dashboard.</p></div></div></section>
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
 
 
 
