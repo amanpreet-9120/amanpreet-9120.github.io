@@ -290,11 +290,20 @@ PROJECTS.append(dict(
 # only tools from the original stack lists, and controls that say how, not what (the guardrails say what).
 STACKS = {
     "back-office-agents": dict(
-        layers=[("Integrations", ["Outlook email", "Supplier APIs", "Supplier websites", "Client's booking platform"]),
-                ("AI models", ["Claude", "OpenAI GPT", "Gemini"]),
-                ("Application", ["Python agents", "Job queue and workers", "Constraint solver for itineraries", "Playwright browser automation", "n8n workflows"]),
-                ("Data", ["MySQL booking data", "Qdrant retrieval over reference data"])],
-        controls=["Retries and automatic fallback across AI providers", "Every output validated against booking data", "Tracing on every agent run", "Personal data redacted from logs"]),
+        built="I led the solution architecture and end-to-end development. Oskar, the central orchestrator, receives every request and routes it to one of thirteen specialist agents, grouped by area of the business. Their output goes through code checks, and a person approves anything risky.",
+        agent_groups=[("Bookings", [("Emily", "Booking emails"), ("Alex", "API bookings"), ("Onyx", "Online bookings"), ("Travis", "Transfers"), ("Holly", "Hotels")]),
+                      ("Finance and contracts", [("Connor", "Contracts"), ("Penny", "Payments")]),
+                      ("Itineraries and quotes", [("Eva", "Itineraries"), ("Iris", "Import/export"), ("Sally", "Validation")]),
+                      ("Operations", [("Reshma", "Menus"), ("Master Email", "Inboxes"), ("Ada", "Ops assistant")])],
+        layers=[("Channels and integrations", ["Outlook email (supplier, customer, bank)", "Supplier APIs", "Supplier websites", "Client's booking platform", "Spreadsheet import and export"]),
+                ("Orchestration", ["Oskar, the central orchestrator", "13 specialist agents", "Python", "Job queue and workers"]),
+                ("AI models", ["Claude", "OpenAI GPT", "Gemini", "Automatic fallback across providers"]),
+                ("Agent tools", ["Playwright browser automation", "n8n workflows", "Deterministic time solver for itineraries"]),
+                ("Validation", ["Schema validation with one repair attempt", "Checks against bookings, allergens and contracts", "Verbatim quote checks", "Staff review queue"]),
+                ("Data and retrieval", ["MySQL booking data", "Qdrant retrieval over reference data"]),
+                ("Observability", ["Trace ID on every model call", "Tokens, latency and cost per call", "Cost ledger", "Redacted logs", "Regression test suite"])],
+        controls_title="Fail-safes",
+        controls=["Retries and shared circuit breakers skip a provider that is down", "If every AI provider fails, the work goes to a person", "Itineraries that can't fit real opening hours go to a person, never faked", "Nothing involving money or cancellations happens without approval"]),
     "vendor-negotiations": dict(
         layers=[("Integrations", ["Microsoft Graph (Outlook)", "Client's platform (PHP)"]),
                 ("AI models", ["Gemini", "OpenAI GPT"]),

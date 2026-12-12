@@ -198,6 +198,74 @@ def diagram(agents):
     return "\n".join(out)
 
 
+def hub_diagram(groups):
+    """Central orchestrator with specialist agents grouped around it."""
+    W, H = 1200, 760
+    o = [f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hgt hgd" font-family="Inter,system-ui,sans-serif">',
+         '<title id="hgt">Multi-agent architecture with one central orchestrator</title>',
+         '<desc id="hgd">Requests from Outlook email, supplier systems and staff chat go to Oskar, the central orchestrator. '
+         'Oskar routes each request to one of thirteen specialist agents in four groups: bookings, itineraries and quotes, operations, and finance and contracts. '
+         'Agent output goes through booking-system checks, a person approves anything risky, and the result is sent and saved. All agents share one AI platform.</desc>',
+         '<defs><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>']
+
+    def rect(x, y, w, h, fill, stroke, rx=12, dash=""):
+        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="1.5"{dash}/>')
+
+    def text(x, y, t, size=14, weight=500, fill="#13233A", anchor="start"):
+        o.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">{_esc(t)}</text>')
+
+    def line(x1, y1, x2, y2, both=False, d=0):
+        ms = ' marker-start="url(#ha)"' if both else ""
+        o.append(f'<path class="ln" style="animation-delay:{d}s" d="M{x1} {y1} L{x2} {y2}" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ha)"{ms}/>')
+
+    # inputs
+    for i, (t, sub) in enumerate([("Outlook email", "Supplier, customer, bank"), ("Supplier systems", "APIs and websites"), ("Staff chat", "Operations team")]):
+        x = 330 + i * 190
+        o.append('<g class="nd">'); rect(x, 30, 160, 64, "#FFFFFF", "#C9D2D0")
+        text(x + 80, 57, t, 14.5, 700, anchor="middle"); text(x + 80, 77, sub, 12.5, 500, "#5B6675", "middle"); o.append('</g>')
+        line(x + 80, 96, 600, 226, d=0.1)
+    # Oskar
+    o.append('<g class="nd" style="animation-delay:.15s">'); rect(470, 228, 260, 176, "#13233A", "#13233A", 16)
+    text(600, 268, "Central orchestrator", 13, 700, "#7FD1BF", "middle")
+    text(600, 304, "Oskar", 30, 700, "#FFFFFF", "middle")
+    for k, ln in enumerate(["Reads every request and", "routes it to the right specialist,", "with the context it needs"]):
+        text(600, 334 + k * 19, ln, 13.5, 500, "#C7D3DD", "middle")
+    o.append('</g>')
+    # groups: (title, agents, side, y)
+    pos = [("L", 140), ("L", 372), ("R", 140), ("R", 330)]
+    for gi, ((gt, agents), (side, gy)) in enumerate(zip(groups, pos)):
+        rows = (len(agents) + 1) // 2
+        gh = 46 + rows * 52 + 6
+        gx = 40 if side == "L" else 830
+        d = 0.3 + gi * 0.1
+        o.append(f'<g class="nd" style="animation-delay:{d}s">'); rect(gx, gy, 330, gh, "#F3F8F6", "#BFDCD4", 14)
+        text(gx + 16, gy + 28, gt, 14, 700, "#0E7C6B")
+        for ai, (name, job) in enumerate(agents):
+            px = gx + 14 + (ai % 2) * 155; py = gy + 42 + (ai // 2) * 52
+            rect(px, py, 147, 44, "#FFFFFF", "#D3E6E0", 10)
+            text(px + 12, py + 19, name, 14, 700); text(px + 12, py + 35, job, 12, 500, "#3A4757")
+        o.append('</g>')
+        cy = gy + gh / 2
+        if side == "L": line(468, min(max(cy, 250), 380), 372, cy, both=True, d=d)
+        else: line(732, min(max(cy, 250), 380), 828, cy, both=True, d=d)
+    # checks chain
+    chain = [("Booking system checks", "Records, allergens, contracts", "#FFFFFF", "#C9D2D0"),
+             ("Human approval", "Money and cancellations", "#FFF4E0", "#EBCB8B"),
+             ("Sent and saved", "Replies, bookings, records", "#FFFFFF", "#C9D2D0")]
+    for i, (t, sub, f, st) in enumerate(chain):
+        x = 250 + i * 250
+        o.append(f'<g class="nd" style="animation-delay:{0.8 + i * 0.1}s">'); rect(x, 560, 210, 70, f, st)
+        text(x + 105, 590, t, 14.5, 700, anchor="middle"); text(x + 105, 611, sub, 12.5, 500, "#5B6675", "middle"); o.append('</g>')
+        if i < 2: line(x + 212, 595, x + 248, 595, d=0.9 + i * 0.1)
+    line(600, 406, 355, 558, d=0.8)
+    # platform
+    o.append('<g class="nd" style="animation-delay:1.1s">'); rect(40, 664, 1120, 64, "#FFFFFF", "#13233A")
+    text(600, 691, "Shared AI platform", 14.5, 700, anchor="middle")
+    text(600, 712, "Claude, OpenAI GPT and Gemini · fallback chain with shared circuit breakers · tracing and cost per call · redacted logs", 12.5, 500, "#5B6675", "middle")
+    o.append('</g></svg>')
+    return "\n".join(o)
+
+
 def flow_diagram(stages, title):
     """Five-ish stages left to right. A stage may be marked 'ai' (navy) or 'human' (amber)."""
     n = len(stages); W = 1200; gap = 36; bw = (W - 80 - gap * (n - 1)) / n; bh = 128; y = 40
@@ -247,9 +315,14 @@ def render(p, img, cta):
     if figs:
         lead = f'<p class="c3-lead">{p["demo_lead"]}</p>' if p.get("demo_lead") else ""
         demo = f'<section class="c3-sec"><h2>{p.get("demo_title", "Inside the system")}</h2>{lead}<div class="c3-figs">{figs}</div><p class="c3-note">{p["fig_note"]}</p></section>'
-    dg = diagram(p["agent_tags"]) if p.get("agent_tags") else flow_diagram(p["stages"], p["title"])
+    if p.get("agent_groups"):
+        dg = hub_diagram(p["agent_groups"])
+    elif p.get("agent_tags"):
+        dg = diagram(p["agent_tags"])
+    else:
+        dg = flow_diagram(p["stages"], p["title"])
     layers = "".join(
-        f'<div class="ly{" hl" if n.startswith(("AI", "Models")) else ""}"><p class="ln2">{n}</p><ul>' + "".join(f"<li>{c}</li>" for c in chips) + "</ul></div>"
+        f'<div class="ly{" hl" if n.startswith(("AI", "Models", "Orchestration")) else ""}"><p class="ln2">{n}</p><ul>' + "".join(f"<li>{c}</li>" for c in chips) + "</ul></div>"
         for n, chips in p["layers"])
     ctrl = "".join(f"<li>{c}</li>" for c in p["controls"])
     ctitle = p.get("controls_title", "Engineering controls")

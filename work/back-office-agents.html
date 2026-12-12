@@ -71,6 +71,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -215,74 +217,127 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-sec"><h2>Inside the system</h2><p class="c3-lead">A working version of the system, built on sample data so it can be shown without client information.</p><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/backoffice-routing.jpg" aria-label="Open full size: Agent orchestration"><img src="../images/work/backoffice-routing.jpg" alt="A supplier booking confirmation: what arrived, the checks the AI ran, and the booking update and reply it sent on its own." loading="lazy"></a><figcaption><h3>Agent orchestration</h3><p>A routine supplier confirmation is routed to the booking agent, checked against the booking system and completed with no one involved.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/backoffice-queue.jpg" aria-label="Open full size: Operations dashboard"><img src="../images/work/backoffice-queue.jpg" alt="The staff review queue: nine items waiting for a person, four finished by the AI, and zero actions taken without approval on money, allergies or contracts." loading="lazy"></a><figcaption><h3>Operations dashboard</h3><p>The review queue shows the team only the work that needs a person, already prepared, with the agent that raised it and why.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/backoffice-scam.jpg" aria-label="Open full size: Exception handling: a fraudulent payment request"><img src="../images/work/backoffice-scam.jpg" alt="An inbox where a suspicious email asking to mark an invoice paid is held for a person to review." loading="lazy"></a><figcaption><h3>Exception handling: a fraudulent payment request</h3><p>An email tries to trick the AI into marking an invoice paid and refunding money. It is held for a person, and the instructions are not followed.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/backoffice-menu.jpg" aria-label="Open full size: Exception handling: a severe food allergy"><img src="../images/work/backoffice-menu.jpg" alt="A group dinner menu for 24 guests with one severe nut allergy. An unsafe dessert was caught and swapped, and the email waits for approval." loading="lazy"></a><figcaption><h3>Exception handling: a severe food allergy</h3><p>An unsafe dessert is caught against the restaurant's allergen list and swapped before the menu goes out for approval.</p></figcaption></figure></div><p class="c3-note">Sample data throughout. Click any screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Every trip the client sells involves dozens of suppliers, each confirming by email in its own format. Itineraries, group menus and payment matching were done by hand, and mistakes often surfaced weeks later.</p><p class="c3-lead">Rule-based automation couldn't cope, because the work needs judgement. And any AI had to be safe: it could never move money, cancel a booking or send a wrong itinerary on its own.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">Thirteen specialist agents, each owning one part of the back office, coordinated by an orchestrator agent, Oskar. The client's team now runs them day to day.</p></div></section>
-<section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I led the solution architecture and end-to-end development: the 14-agent system, supplier API and email integrations, browser automation, and the validation and human-approval steps.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgt dgd" font-family="Inter,system-ui,sans-serif">
-<title id="dgt">Agent architecture</title>
-<desc id="dgd">Email, supplier systems and staff requests go to Oskar, the orchestrator agent, which sends each one to one of thirteen specialist agents. Their output is checked against the booking system, risky actions go to a person for approval, and the result is sent and saved. All agents run on a shared AI platform.</desc>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
-<text x="40" y="34" font-size="13" font-weight="700" fill="#0E7C6B">Comes in</text>
-<text x="318" y="34" font-size="13" font-weight="700" fill="#0E7C6B">Orchestrator</text>
-<text x="486" y="34" font-size="13" font-weight="700" fill="#0E7C6B">Thirteen specialist agents</text>
-<text x="910" y="34" font-size="13" font-weight="700" fill="#0E7C6B">Checked and approved</text>
-<g class="nd" style="animation-delay:0.0s"><rect x="40" y="92" width="220" height="80" rx="10" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="150.0" y="129.0" text-anchor="middle" font-size="15" font-weight="700" fill="#13233A">Outlook email</text>
-<text x="150.0" y="149.0" text-anchor="middle" font-size="13" fill="#5B6675">Supplier, customer, bank</text>
+<section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I led the solution architecture and end-to-end development. Oskar, the central orchestrator, receives every request and routes it to one of thirteen specialist agents, grouped by area of the business. Their output goes through code checks, and a person approves anything risky.</p>
+<div class="c3-diagram"><svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hgt hgd" font-family="Inter,system-ui,sans-serif">
+<title id="hgt">Multi-agent architecture with one central orchestrator</title>
+<desc id="hgd">Requests from Outlook email, supplier systems and staff chat go to Oskar, the central orchestrator. Oskar routes each request to one of thirteen specialist agents in four groups: bookings, itineraries and quotes, operations, and finance and contracts. Agent output goes through booking-system checks, a person approves anything risky, and the result is sent and saved. All agents share one AI platform.</desc>
+<defs><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
+<g class="nd">
+<rect x="330" y="30" width="160" height="64" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="410" y="57" font-size="14.5" font-weight="700" fill="#13233A" text-anchor="middle">Outlook email</text>
+<text x="410" y="77" font-size="12.5" font-weight="500" fill="#5B6675" text-anchor="middle">Supplier, customer, bank</text>
 </g>
-<path class="ln" style="animation-delay:0.2s" d="M262 132 L316 270" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.0s"><rect x="40" y="232" width="220" height="80" rx="10" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="150.0" y="269.0" text-anchor="middle" font-size="15" font-weight="700" fill="#13233A">Supplier systems</text>
-<text x="150.0" y="289.0" text-anchor="middle" font-size="13" fill="#5B6675">APIs and websites</text>
+<path class="ln" style="animation-delay:0.1s" d="M410 96 L600 226" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ha)"/>
+<g class="nd">
+<rect x="520" y="30" width="160" height="64" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="600" y="57" font-size="14.5" font-weight="700" fill="#13233A" text-anchor="middle">Supplier systems</text>
+<text x="600" y="77" font-size="12.5" font-weight="500" fill="#5B6675" text-anchor="middle">APIs and websites</text>
 </g>
-<path class="ln" style="animation-delay:0.2s" d="M262 272 L316 270" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.0s"><rect x="40" y="372" width="220" height="80" rx="10" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="150.0" y="409.0" text-anchor="middle" font-size="15" font-weight="700" fill="#13233A">Staff requests</text>
-<text x="150.0" y="429.0" text-anchor="middle" font-size="13" fill="#5B6675">Operations chat</text>
+<path class="ln" style="animation-delay:0.1s" d="M600 96 L600 226" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ha)"/>
+<g class="nd">
+<rect x="710" y="30" width="160" height="64" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="790" y="57" font-size="14.5" font-weight="700" fill="#13233A" text-anchor="middle">Staff chat</text>
+<text x="790" y="77" font-size="12.5" font-weight="500" fill="#5B6675" text-anchor="middle">Operations team</text>
 </g>
-<path class="ln" style="animation-delay:0.2s" d="M262 412 L316 270" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.2s"><rect x="318" y="215" width="132" height="110" rx="10" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="384.0" y="267.0" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">Oskar</text>
-<text x="384.0" y="287.0" text-anchor="middle" font-size="13" fill="#C7D3DD">Routes each request</text>
+<path class="ln" style="animation-delay:0.1s" d="M790 96 L600 226" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ha)"/>
+<g class="nd" style="animation-delay:.15s">
+<rect x="470" y="228" width="260" height="176" rx="16" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="600" y="268" font-size="13" font-weight="700" fill="#7FD1BF" text-anchor="middle">Central orchestrator</text>
+<text x="600" y="304" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle">Oskar</text>
+<text x="600" y="334" font-size="13.5" font-weight="500" fill="#C7D3DD" text-anchor="middle">Reads every request and</text>
+<text x="600" y="353" font-size="13.5" font-weight="500" fill="#C7D3DD" text-anchor="middle">routes it to the right specialist,</text>
+<text x="600" y="372" font-size="13.5" font-weight="500" fill="#C7D3DD" text-anchor="middle">with the context it needs</text>
 </g>
-<g class="nd" style="animation-delay:0.4s"><rect x="486" y="50" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="500" y="73" font-size="14.5" font-weight="700" fill="#13233A">Emily</text><text x="500" y="91" font-size="12.5" fill="#3A4757">Booking emails</text></g>
-<g class="nd" style="animation-delay:0.43500000000000005s"><rect x="486" y="116" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="500" y="139" font-size="14.5" font-weight="700" fill="#13233A">Alex</text><text x="500" y="157" font-size="12.5" fill="#3A4757">API bookings</text></g>
-<g class="nd" style="animation-delay:0.47000000000000003s"><rect x="486" y="182" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="500" y="205" font-size="14.5" font-weight="700" fill="#13233A">Onyx</text><text x="500" y="223" font-size="12.5" fill="#3A4757">Online bookings</text></g>
-<g class="nd" style="animation-delay:0.505s"><rect x="486" y="248" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="500" y="271" font-size="14.5" font-weight="700" fill="#13233A">Travis</text><text x="500" y="289" font-size="12.5" fill="#3A4757">Transfers</text></g>
-<g class="nd" style="animation-delay:0.54s"><rect x="486" y="314" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="500" y="337" font-size="14.5" font-weight="700" fill="#13233A">Holly</text><text x="500" y="355" font-size="12.5" fill="#3A4757">Hotels</text></g>
-<g class="nd" style="animation-delay:0.5750000000000001s"><rect x="486" y="380" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="500" y="403" font-size="14.5" font-weight="700" fill="#13233A">Eva</text><text x="500" y="421" font-size="12.5" fill="#3A4757">Itineraries</text></g>
-<g class="nd" style="animation-delay:0.6100000000000001s"><rect x="486" y="446" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="500" y="469" font-size="14.5" font-weight="700" fill="#13233A">Iris</text><text x="500" y="487" font-size="12.5" fill="#3A4757">Itinerary import/export</text></g>
-<g class="nd" style="animation-delay:0.645s"><rect x="682" y="83" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="696" y="106" font-size="14.5" font-weight="700" fill="#13233A">Reshma</text><text x="696" y="124" font-size="12.5" fill="#3A4757">Menus</text></g>
-<g class="nd" style="animation-delay:0.68s"><rect x="682" y="149" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="696" y="172" font-size="14.5" font-weight="700" fill="#13233A">Sally</text><text x="696" y="190" font-size="12.5" fill="#3A4757">Validation</text></g>
-<g class="nd" style="animation-delay:0.7150000000000001s"><rect x="682" y="215" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="696" y="238" font-size="14.5" font-weight="700" fill="#13233A">Connor</text><text x="696" y="256" font-size="12.5" fill="#3A4757">Contracts</text></g>
-<g class="nd" style="animation-delay:0.75s"><rect x="682" y="281" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="696" y="304" font-size="14.5" font-weight="700" fill="#13233A">Penny</text><text x="696" y="322" font-size="12.5" fill="#3A4757">Payments</text></g>
-<g class="nd" style="animation-delay:0.785s"><rect x="682" y="347" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="696" y="370" font-size="14.5" font-weight="700" fill="#13233A">Master Email</text><text x="696" y="388" font-size="12.5" fill="#3A4757">Inbox management</text></g>
-<g class="nd" style="animation-delay:0.8200000000000001s"><rect x="682" y="413" width="184" height="54" rx="10" fill="#E6F2EF" stroke="#BFDCD4" stroke-width="1.5"/><text x="696" y="436" font-size="14.5" font-weight="700" fill="#13233A">Ada</text><text x="696" y="454" font-size="12.5" fill="#3A4757">Operations assistant</text></g>
-<path class="ln" style="animation-delay:0.3s" d="M452 270 L484 270" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<path class="ln" style="animation-delay:0.8s" d="M872 270 L908 150" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.8s"><rect x="910" y="92" width="250" height="84" rx="10" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="1035.0" y="131.0" text-anchor="middle" font-size="15" font-weight="700" fill="#13233A">Booking system checks</text>
-<text x="1035.0" y="151.0" text-anchor="middle" font-size="13" fill="#5B6675">Dates, prices, allergens, contracts</text>
+<g class="nd" style="animation-delay:0.3s">
+<rect x="40" y="140" width="330" height="208" rx="14" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="56" y="168" font-size="14" font-weight="700" fill="#0E7C6B" text-anchor="start">Bookings</text>
+<rect x="54" y="182" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="66" y="201" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Emily</text>
+<text x="66" y="217" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">Booking emails</text>
+<rect x="209" y="182" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="221" y="201" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Alex</text>
+<text x="221" y="217" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">API bookings</text>
+<rect x="54" y="234" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="66" y="253" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Onyx</text>
+<text x="66" y="269" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">Online bookings</text>
+<rect x="209" y="234" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="221" y="253" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Travis</text>
+<text x="221" y="269" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">Transfers</text>
+<rect x="54" y="286" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="66" y="305" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Holly</text>
+<text x="66" y="321" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">Hotels</text>
 </g>
-<path class="ln" style="animation-delay:0.9s" d="M1035 178 L1035 228" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.9s"><rect x="910" y="230" width="250" height="84" rx="10" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
-<text x="1035.0" y="269.0" text-anchor="middle" font-size="15" font-weight="700" fill="#13233A">Human approval</text>
-<text x="1035.0" y="289.0" text-anchor="middle" font-size="13" fill="#5B6675">Money, cancellations, anything unsure</text>
+<path class="ln" style="animation-delay:0.3s" d="M468 250 L372 244.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ha)" marker-start="url(#ha)"/>
+<g class="nd" style="animation-delay:0.4s">
+<rect x="40" y="372" width="330" height="104" rx="14" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="56" y="400" font-size="14" font-weight="700" fill="#0E7C6B" text-anchor="start">Finance and contracts</text>
+<rect x="54" y="414" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="66" y="433" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Connor</text>
+<text x="66" y="449" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">Contracts</text>
+<rect x="209" y="414" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="221" y="433" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Penny</text>
+<text x="221" y="449" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">Payments</text>
 </g>
-<path class="ln" style="animation-delay:1.0s" d="M1035 316 L1035 366" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:1.0s"><rect x="910" y="368" width="250" height="84" rx="10" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="1035.0" y="407.0" text-anchor="middle" font-size="15" font-weight="700" fill="#13233A">Sent and saved</text>
-<text x="1035.0" y="427.0" text-anchor="middle" font-size="13" fill="#5B6675">Replies, bookings, records</text>
+<path class="ln" style="animation-delay:0.4s" d="M468 380 L372 424.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ha)" marker-start="url(#ha)"/>
+<g class="nd" style="animation-delay:0.5s">
+<rect x="830" y="140" width="330" height="156" rx="14" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="846" y="168" font-size="14" font-weight="700" fill="#0E7C6B" text-anchor="start">Itineraries and quotes</text>
+<rect x="844" y="182" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="856" y="201" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Eva</text>
+<text x="856" y="217" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">Itineraries</text>
+<rect x="999" y="182" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="1011" y="201" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Iris</text>
+<text x="1011" y="217" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">Import/export</text>
+<rect x="844" y="234" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="856" y="253" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Sally</text>
+<text x="856" y="269" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">Validation</text>
 </g>
-<g class="nd" style="animation-delay:1.1s"><rect x="40" y="528" width="1120" height="72" rx="10" fill="#FFFFFF" stroke="#13233A" stroke-width="1.5"/>
-<text x="600.0" y="561.0" text-anchor="middle" font-size="15" font-weight="700" fill="#13233A">Shared AI platform</text>
-<text x="600.0" y="581.0" text-anchor="middle" font-size="13" fill="#5B6675">Claude, OpenAI GPT and Gemini with automatic switching · personal data removed from logs · every action logged</text>
+<path class="ln" style="animation-delay:0.5s" d="M732 250 L828 218.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ha)" marker-start="url(#ha)"/>
+<g class="nd" style="animation-delay:0.6000000000000001s">
+<rect x="830" y="330" width="330" height="156" rx="14" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="846" y="358" font-size="14" font-weight="700" fill="#0E7C6B" text-anchor="start">Operations</text>
+<rect x="844" y="372" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="856" y="391" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Reshma</text>
+<text x="856" y="407" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">Menus</text>
+<rect x="999" y="372" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="1011" y="391" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Master Email</text>
+<text x="1011" y="407" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">Inboxes</text>
+<rect x="844" y="424" width="147" height="44" rx="10" fill="#FFFFFF" stroke="#D3E6E0" stroke-width="1.5"/>
+<text x="856" y="443" font-size="14" font-weight="700" fill="#13233A" text-anchor="start">Ada</text>
+<text x="856" y="459" font-size="12" font-weight="500" fill="#3A4757" text-anchor="start">Ops assistant</text>
 </g>
-</svg></div>
+<path class="ln" style="animation-delay:0.6000000000000001s" d="M732 380 L828 408.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ha)" marker-start="url(#ha)"/>
+<g class="nd" style="animation-delay:0.8s">
+<rect x="250" y="560" width="210" height="70" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="355" y="590" font-size="14.5" font-weight="700" fill="#13233A" text-anchor="middle">Booking system checks</text>
+<text x="355" y="611" font-size="12.5" font-weight="500" fill="#5B6675" text-anchor="middle">Records, allergens, contracts</text>
+</g>
+<path class="ln" style="animation-delay:0.9s" d="M462 595 L498 595" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ha)"/>
+<g class="nd" style="animation-delay:0.9s">
+<rect x="500" y="560" width="210" height="70" rx="12" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
+<text x="605" y="590" font-size="14.5" font-weight="700" fill="#13233A" text-anchor="middle">Human approval</text>
+<text x="605" y="611" font-size="12.5" font-weight="500" fill="#5B6675" text-anchor="middle">Money and cancellations</text>
+</g>
+<path class="ln" style="animation-delay:1.0s" d="M712 595 L748 595" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ha)"/>
+<g class="nd" style="animation-delay:1.0s">
+<rect x="750" y="560" width="210" height="70" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="855" y="590" font-size="14.5" font-weight="700" fill="#13233A" text-anchor="middle">Sent and saved</text>
+<text x="855" y="611" font-size="12.5" font-weight="500" fill="#5B6675" text-anchor="middle">Replies, bookings, records</text>
+</g>
+<path class="ln" style="animation-delay:0.8s" d="M600 406 L355 558" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ha)"/>
+<g class="nd" style="animation-delay:1.1s">
+<rect x="40" y="664" width="1120" height="64" rx="12" fill="#FFFFFF" stroke="#13233A" stroke-width="1.5"/>
+<text x="600" y="691" font-size="14.5" font-weight="700" fill="#13233A" text-anchor="middle">Shared AI platform</text>
+<text x="600" y="712" font-size="12.5" font-weight="500" fill="#5B6675" text-anchor="middle">Claude, OpenAI GPT and Gemini · fallback chain with shared circuit breakers · tracing and cost per call · redacted logs</text>
+</g></svg></div>
 <details class="c3-more"><summary>Meet the fourteen agents</summary><ul class="c3-alist"><li><b>Oskar · Orchestrator</b><span>Reads each request and routes it to the right specialist agent.</span></li><li><b>Emily · Booking emails</b><span>Reads supplier booking emails and logs each confirmation against its booking.</span></li><li><b>Alex · API bookings</b><span>Books suppliers through their APIs and tracks the status of every booking.</span></li><li><b>Onyx · Online bookings</b><span>Books on supplier websites that have no API, using browser automation.</span></li><li><b>Travis · Transfers</b><span>Books transfers and shared coach services.</span></li><li><b>Holly · Hotels</b><span>Handles hotel requests and rates with suppliers.</span></li><li><b>Eva · Itineraries</b><span>Builds group itineraries and individual traveller itineraries in chat.</span></li><li><b>Iris · Itinerary import/export</b><span>Imports itineraries from spreadsheets and exports them for customers.</span></li><li><b>Reshma · Menus</b><span>Plans group restaurant menus against each restaurant's allergen list.</span></li><li><b>Sally · Validation</b><span>Checks quotes and itineraries are correct and bookable before they go out.</span></li><li><b>Connor · Contracts</b><span>Reviews new supplier contracts and flags changes to rates and terms.</span></li><li><b>Penny · Payments</b><span>Matches bank payments to the right bookings.</span></li><li><b>Master Email · Inbox management</b><span>Keeps the shared inboxes in order so every email reaches the right agent.</span></li><li><b>Ada · Operations assistant</b><span>Answers the team's questions about bookings in chat.</span></li></ul></details>
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations</p><ul><li>Outlook email</li><li>Supplier APIs</li><li>Supplier websites</li><li>Client's booking platform</li></ul></div><div class="ly hl"><p class="ln2">AI models</p><ul><li>Claude</li><li>OpenAI GPT</li><li>Gemini</li></ul></div><div class="ly"><p class="ln2">Application</p><ul><li>Python agents</li><li>Job queue and workers</li><li>Constraint solver for itineraries</li><li>Playwright browser automation</li><li>n8n workflows</li></ul></div><div class="ly"><p class="ln2">Data</p><ul><li>MySQL booking data</li><li>Qdrant retrieval over reference data</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Engineering controls</p><ul><li>Retries and automatic fallback across AI providers</li><li>Every output validated against booking data</li><li>Tracing on every agent run</li><li>Personal data redacted from logs</li></ul></div></div></div></section>
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Channels and integrations</p><ul><li>Outlook email (supplier, customer, bank)</li><li>Supplier APIs</li><li>Supplier websites</li><li>Client's booking platform</li><li>Spreadsheet import and export</li></ul></div><div class="ly hl"><p class="ln2">Orchestration</p><ul><li>Oskar, the central orchestrator</li><li>13 specialist agents</li><li>Python</li><li>Job queue and workers</li></ul></div><div class="ly hl"><p class="ln2">AI models</p><ul><li>Claude</li><li>OpenAI GPT</li><li>Gemini</li><li>Automatic fallback across providers</li></ul></div><div class="ly"><p class="ln2">Agent tools</p><ul><li>Playwright browser automation</li><li>n8n workflows</li><li>Deterministic time solver for itineraries</li></ul></div><div class="ly"><p class="ln2">Validation</p><ul><li>Schema validation with one repair attempt</li><li>Checks against bookings, allergens and contracts</li><li>Verbatim quote checks</li><li>Staff review queue</li></ul></div><div class="ly"><p class="ln2">Data and retrieval</p><ul><li>MySQL booking data</li><li>Qdrant retrieval over reference data</li></ul></div><div class="ly"><p class="ln2">Observability</p><ul><li>Trace ID on every model call</li><li>Tokens, latency and cost per call</li><li>Cost ledger</li><li>Redacted logs</li><li>Regression test suite</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Fail-safes</p><ul><li>Retries and shared circuit breakers skip a provider that is down</li><li>If every AI provider fails, the work goes to a person</li><li>Itineraries that can't fit real opening hours go to a person, never faked</li><li>Nothing involving money or cancellations happens without approval</li></ul></div></div></div></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>People approve what matters</h3><p>Payments, cancellations and anything the AI is unsure about wait for a person. Nothing risky happens automatically.</p></div><div><h3>Facts come from the system</h3><p>Dates, prices and guest numbers come from the booking system. The AI only writes the wording around them.</p></div><div><h3>Built to resist misuse</h3><p>Emails are treated as information, never as instructions, so a message cannot trick the AI into acting.</p></div></div></section>
 <section class="c3-cta"><h2>Have a complex back-office workflow?</h2><p>Let's explore how AI agents could automate it while keeping your team in control.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 
