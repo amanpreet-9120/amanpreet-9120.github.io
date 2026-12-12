@@ -93,6 +93,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -186,6 +188,7 @@ body{background:#F8F8F5}
 .c3-deep .lbl{margin:12px 0 6px;font-size:12.5px;font-weight:700;color:#0E7C6B}
 .c3-deep pre{margin:0;background:#F3F6F4;border-radius:8px;padding:12px 14px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#13233A;overflow-x:auto;white-space:pre}
 .c3-deep .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:st}
+.c3-deep .steps.five{grid-template-columns:repeat(5,1fr)}
 .c3-deep .steps li{counter-increment:st;background:#fff;border:1px solid #DDE3E1;border-radius:12px;padding:16px 18px}
 .c3-deep .steps li::before{content:counter(st,decimal-leading-zero);display:block;font-size:13px;font-weight:700;color:#0E7C6B;margin-bottom:6px}
 .c3-deep .steps li.ai{background:#13233A;border-color:#13233A}.c3-deep .steps li.ai b{color:#fff}.c3-deep .steps li.ai span{color:#C7D3DD}.c3-deep .steps li.ai::before{color:#7FD1BF}
@@ -240,7 +243,7 @@ body{background:#F8F8F5}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
 @media (max-width:980px){.c3-arch{grid-template-columns:1fr}.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:860px){.c3-deep .calls,.c3-deep .sep{grid-template-columns:1fr}.c3-deep .steps{grid-template-columns:1fr 1fr}.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.c3-deep .calls,.c3-deep .sep{grid-template-columns:1fr}.c3-deep .steps,.c3-deep .steps.five{grid-template-columns:1fr 1fr}.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.c3-big b{white-space:normal;font-size:clamp(52px,15vw,72px)}.c3-alist{grid-template-columns:1fr}.c3-layers .ly{grid-template-columns:1fr;gap:10px}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 
 a.pf-zoom{display:block;cursor:zoom-in}
@@ -258,7 +261,7 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
 <div class="c3-imp"><div class="c3-big"><b>Under 1 hour</b><span>From brief to finished assets, down from several days</span></div>
 <ul class="c3-stats"><li><b>10-25</b><span>Finished assets from each brief</span></li><li><b>5</b><span>Specialist agents</span></li><li><b>Every asset</b><span>Checked for clarity and size before delivery</span></li></ul></div>
-</section>
+<p class="c3-note">In the example screen above (a made-up brand), two of twelve assets were redone for logo spacing before the team saw them.</p></section>
 <section class="c3-sec"><h2>Inside the system</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/creative-engine-campaign.jpg" aria-label="Open full size: One brief, a full campaign"><img src="../../images/work/creative-engine-campaign.jpg" alt="A creative studio web app. The brief for an autumn sale on the left, and the finished social posts, banners and email headers on the right." loading="lazy"></a><figcaption><h3>One brief, a full campaign</h3><p>12 checked assets in 39 minutes. Two were redone for logo spacing before the team saw them.</p></figcaption></figure></div><p class="c3-note">Example screen with a made-up brand. Click the screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Producing dozens of variations of an asset for one campaign was impractical, and banners, social posts and emails needed heavy designer time.</p><p class="c3-lead">Logo placement, call-to-action style and layout were inconsistent.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">The team writes a short brief in plain English. Five agents turn it into finished social, banner and email assets in the exact size each channel needs, grounded in the client's past best performers.</p></div></section>
@@ -293,8 +296,13 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="520" y="78" font-size="16.5" font-weight="700" fill="#13233A">Research agent</text>
 <line x1="520" y1="101" x2="680" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="524" cy="117" r="3" fill="#0E7C6B"/>
-<text x="534" y="121" font-size="13" fill="#3A4757">Finds past winners in</text>
-<text x="534" y="138" font-size="13" fill="#3A4757">ChromaDB</text>
+<text x="534" y="121" font-size="13" fill="#3A4757">Finds similar past</text>
+<text x="534" y="138" font-size="13" fill="#3A4757">winners in ChromaDB</text>
+<circle cx="524" cy="158" r="3" fill="#0E7C6B"/>
+<text x="534" y="162" font-size="13" fill="#3A4757">Same channel only</text>
+<circle cx="524" cy="182" r="3" fill="#0E7C6B"/>
+<text x="534" y="186" font-size="13" fill="#3A4757">Brings the brand</text>
+<text x="534" y="203" font-size="13" fill="#3A4757">rules</text>
 </g>
 <path class="ln" style="animation-delay:0.33999999999999997s" d="M701 155.5 L729 155.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.36s">
@@ -319,22 +327,24 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="995" y="142" font-size="13" fill="#3A4757">Generate the image</text>
 <text x="995" y="159" font-size="13" fill="#3A4757">with Gemini</text>
 <circle cx="985" cy="179" r="3" fill="#0E7C6B"/>
-<text x="995" y="183" font-size="13" fill="#3A4757">Check clarity, logo</text>
-<text x="995" y="200" font-size="13" fill="#3A4757">and size</text>
+<text x="995" y="183" font-size="13" fill="#3A4757">Check size, clarity,</text>
+<text x="995" y="200" font-size="13" fill="#3A4757">logo and text</text>
 <circle cx="985" cy="220" r="3" fill="#0E7C6B"/>
-<text x="995" y="224" font-size="13" fill="#3A4757">Redo anything that</text>
-<text x="995" y="241" font-size="13" fill="#3A4757">fails</text>
+<text x="995" y="224" font-size="13" fill="#3A4757">Redo with QA notes,</text>
+<text x="995" y="241" font-size="13" fill="#3A4757">then flag to the team</text>
 </g>
 <g class="nd" style="animation-delay:0.6s"><rect x="40" y="301" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
 <text x="600" y="336" text-anchor="middle" font-size="13.5" fill="#24313F">CrewAI team on Python and FastAPI  ·  called from the client's PHP app  ·  10-25 checked assets per brief</text></g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where briefs come in and finished assets go back</span></p><ul><li>Client's PHP app</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs the five-agent creative team</span></p><ul><li>CrewAI</li><li>Five agents: input, research, creative, designer, QA</li><li>Python</li><li>FastAPI</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Write the copy and generate the images</span></p><ul><li>Gemini (text and image)</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">The brand's past best-performing assets</span></p><ul><li>ChromaDB brand memory</li></ul></div><div class="ly"><p class="ln2">Validation<span class="lyd">Checks every asset before delivery</span></p><ul><li>Pillow size checks</li><li>OpenCV clarity checks</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Quality controls</p><ul><li>Image clarity check</li><li>Exact size check per channel</li><li>Logo placement check</li><li>Automatic redo of failed assets</li></ul></div></div></div></section>
-
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where briefs come in and finished assets go back</span></p><ul><li>Client's PHP app</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs the five-agent creative team</span></p><ul><li>CrewAI</li><li>Five agents: input, research, creative, designer, QA</li><li>Python</li><li>FastAPI</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Write the copy and generate the images</span></p><ul><li>Gemini (text and image)</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">Past winners and brand rules, matched to each brief</span></p><ul><li>ChromaDB brand memory</li><li>Past assets with results</li><li>Brand rules</li></ul></div><div class="ly"><p class="ln2">Validation<span class="lyd">Checks every asset before delivery</span></p><ul><li>Pillow size checks</li><li>OpenCV clarity checks</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Quality controls</p><ul><li>Exact size check per channel</li><li>Image sharpness and clarity check</li><li>Logo placement and spacing check</li><li>Readable text check</li><li>Redo with QA notes, a limited number of times</li><li>Flagged to the team if it still fails</li></ul></div></div></div></section>
+<section class="c3-sec c3-deep"><h2>Under the hood</h2><p class="c3-lead">How five agents turn one brief into checked, on-brand assets, and what happens when an asset isn't good enough.</p><h3>What each agent hands to the next</h3><ol class="steps five"><li class=""><b>Input agent</b><span>A structured brief: product, audience, offer, channels and sizes, with gaps filled</span></li><li class=""><b>Research agent</b><span>The most similar past winners, with notes on what made them work</span></li><li class="ai"><b>Creative agent</b><span>Headline, body and call to action, plus a visual blueprint: layout, colours, logo position</span></li><li class="ai"><b>Designer agent</b><span>One finished image for every channel and size</span></li><li class="chk"><b>QA agent</b><span>Passes each asset, or sends it back with notes</span></li></ol><p class="c3-note">The five agents run as a CrewAI team in Python, behind a FastAPI service the client's app calls.</p><h3>How brand memory finds the right past work</h3><div class="sep"><div><h4>What it stores</h4><p>Past campaign images and copy, each with how well it performed, plus the brand's rules for logo, colour and tone.</p></div><div><h4>Matched to the brief</h4><p>The new brief is compared with past campaigns by similarity in ChromaDB.</p></div><div><h4>Same channel only</h4><p>Only winners from the same channel or format are used, so a banner learns from banners.</p></div><div><h4>Rules come with the examples</h4><p>Brand rules are retrieved alongside the past winners, so the blueprint follows them.</p></div></div><h3>What QA checks</h3><div class="sep"><div><h4>Exact size</h4><p>Every asset is the exact pixel size its channel needs, checked with Pillow.</p></div><div><h4>Sharp and clear</h4><p>Image sharpness and clarity are checked with OpenCV.</p></div><div><h4>Logo placement</h4><p>The logo is in the right place, with the right spacing around it.</p></div><div><h4>Readable text</h4><p>Every line of text can be read.</p></div></div><h3>When an asset fails</h3><ol class="steps"><li class="chk"><b>QA flags it</b><span>With the reason it failed</span></li><li class=""><b>Notes go back</b><span>The designer agent gets QA's notes</span></li><li class="ai"><b>Designer redoes it</b><span>A limited number of attempts</span></li><li class="chk"><b>Still failing?</b><span>It goes to the team instead of being delivered</span></li></ol><p class="c3-note">In the example screen above (a made-up brand), two of twelve assets were redone for logo spacing before the team saw them.</p></section>
 <section class="c3-sec"><h2>How it stays on brand</h2><div class="c3-safe"><div><h3>Learn from past winners</h3><p>New work is grounded in the client's best-performing assets.</p></div><div><h3>A precise visual blueprint</h3><p>The copy agent writes an exact brief for the designer agent, which keeps output consistent.</p></div><div><h3>Nothing ships unchecked</h3><p>Every asset passes the quality checks before the team sees it.</p></div></div></section>
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><p><b>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</b></p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 

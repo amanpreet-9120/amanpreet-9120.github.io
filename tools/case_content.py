@@ -356,10 +356,10 @@ STACKS = {
         layers=[("Integrations", ["Client's PHP app"], "Where briefs come in and finished assets go back"),
                 ("Agent runtime and orchestration", ["CrewAI", "Five agents: input, research, creative, designer, QA", "Python", "FastAPI"], "Runs the five-agent creative team"),
                 ("AI models", ["Gemini (text and image)"], "Write the copy and generate the images"),
-                ("Data and retrieval", ["ChromaDB brand memory"], "The brand's past best-performing assets"),
+                ("Data and retrieval", ["ChromaDB brand memory", "Past assets with results", "Brand rules"], "Past winners and brand rules, matched to each brief"),
                 ("Validation", ["Pillow size checks", "OpenCV clarity checks"], "Checks every asset before delivery")],
         controls_title="Quality controls",
-        controls=["Image clarity check", "Exact size check per channel", "Logo placement check", "Automatic redo of failed assets"],
+        controls=["Exact size check per channel", "Image sharpness and clarity check", "Logo placement and spacing check", "Readable text check", "Redo with QA notes, a limited number of times", "Flagged to the team if it still fails"],
         safe_title="How it stays on brand",
         safe=[("Learn from past winners", "New work is grounded in the client's best-performing assets."),
               ("A precise visual blueprint", "The copy agent writes an exact brief for the designer agent, which keeps output consistent."),
@@ -426,9 +426,9 @@ ARCH = {
     "creative-engine": dict(
         arch=[("Team", "Brief", ["Plain English", "Minimal input"]),
               ("Agent 1", "Input agent", ["Checks the brief", "Fills the gaps"]),
-              ("Agent 2", "Research agent", ["Finds past winners in ChromaDB"]),
+              ("Agent 2", "Research agent", ["Finds similar past winners in ChromaDB", "Same channel only", "Brings the brand rules"]),
               ("Agent 3", "Creative agent", ["Writes the copy", "Writes a precise visual blueprint"], "ai"),
-              ("Agents 4 and 5", "Designer and QA agents", ["Generate the image with Gemini", "Check clarity, logo and size", "Redo anything that fails"])],
+              ("Agents 4 and 5", "Designer and QA agents", ["Generate the image with Gemini", "Check size, clarity, logo and text", "Redo with QA notes, then flag to the team"])],
         arch_band="CrewAI team on Python and FastAPI  ·  called from the client's PHP app  ·  10-25 checked assets per brief"),
     "front-desk-agents": dict(
         arch=[("Comes in", "Faxes and messages", ["Faxed referrals", "Patient SMS and web chat"]),
@@ -454,6 +454,33 @@ ARCH = {
 }
 
 DEEP = {
+    "creative-engine": dict(deep=dict(
+        title="Under the hood",
+        intro="How five agents turn one brief into checked, on-brand assets, and what happens when an asset isn't good enough.",
+        blocks=[
+            dict(type="steps", title="What each agent hands to the next", items=[
+                ("Input agent", "A structured brief: product, audience, offer, channels and sizes, with gaps filled"),
+                ("Research agent", "The most similar past winners, with notes on what made them work"),
+                ("Creative agent", "Headline, body and call to action, plus a visual blueprint: layout, colours, logo position", "ai"),
+                ("Designer agent", "One finished image for every channel and size", "ai"),
+                ("QA agent", "Passes each asset, or sends it back with notes", "chk")],
+                note="The five agents run as a CrewAI team in Python, behind a FastAPI service the client's app calls."),
+            dict(type="points", title="How brand memory finds the right past work", items=[
+                ("What it stores", "Past campaign images and copy, each with how well it performed, plus the brand's rules for logo, colour and tone."),
+                ("Matched to the brief", "The new brief is compared with past campaigns by similarity in ChromaDB."),
+                ("Same channel only", "Only winners from the same channel or format are used, so a banner learns from banners."),
+                ("Rules come with the examples", "Brand rules are retrieved alongside the past winners, so the blueprint follows them.")]),
+            dict(type="points", title="What QA checks", items=[
+                ("Exact size", "Every asset is the exact pixel size its channel needs, checked with Pillow."),
+                ("Sharp and clear", "Image sharpness and clarity are checked with OpenCV."),
+                ("Logo placement", "The logo is in the right place, with the right spacing around it."),
+                ("Readable text", "Every line of text can be read.")]),
+            dict(type="steps", title="When an asset fails", items=[
+                ("QA flags it", "With the reason it failed", "chk"),
+                ("Notes go back", "The designer agent gets QA's notes"),
+                ("Designer redoes it", "A limited number of attempts", "ai"),
+                ("Still failing?", "It goes to the team instead of being delivered", "chk")],
+                note="In the example screen above (a made-up brand), two of twelve assets were redone for logo spacing before the team saw them.")])),
     "product-discovery": dict(deep=dict(
         title="Under the hood",
         intro="How a buyer's message becomes a filtered product search, and how each follow-up refines it instead of starting over.",
