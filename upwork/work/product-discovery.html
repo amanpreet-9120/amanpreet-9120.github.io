@@ -89,6 +89,9 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -254,16 +257,16 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
 <div class="c3-imp"><div class="c3-big"><b>Under 2 min</b><span>To find the right product, down from up to 10</span></div>
 <ul class="c3-stats"><li><b>70,000</b><span>Products searchable in plain English</span></li><li><b>200+</b><span>Suppliers</span></li><li><b>7</b><span>Hard filters always applied</span></li></ul></div>
-<p class="c3-foot">Times observed from real buyers using the platform.</p></section>
+</section>
 <section class="c3-sec"><h2>Inside the system</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/product-discovery-brief.jpg" aria-label="Open full size: A buyer's brief"><img src="../../images/work/product-discovery-brief.jpg" alt="A merchandise website with a product advisor chat. The buyer asks for eco-friendly gifts for 200 staff, under 15 dollars each, and matching products appear." loading="lazy"></a><figcaption><h3>A buyer's brief</h3><p>The advisor turns the brief into filters and shows matching products straight away.</p></figcaption></figure><figure><a class="pf-zoom" href="../../images/work/product-discovery-refine.jpg" aria-label="Open full size: Refining in conversation"><img src="../../images/work/product-discovery-refine.jpg" alt="The buyer types make it red. A colour filter is added while the other filters stay." loading="lazy"></a><figcaption><h3>Refining in conversation</h3><p>"Make it red" changes one filter. Price, quantity, delivery date and eco-friendly stay.</p></figcaption></figure></div><p class="c3-note">Example screens with a made-up store and products. Click any screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">70,000 products from 200+ suppliers, and filters alone can't capture a brief like "eco-friendly gifts for 200 staff, under $15, by March".</p><p class="c3-lead">Changing one detail meant resubmitting the form and losing the context.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">An AI advisor that turns a buyer's brief into a product search. What the buyer wants is kept separate from hard limits like price, quantity and delivery date, so each follow-up refines the same search instead of starting over.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built it directly on the model and vector search APIs, without an orchestration framework, for speed and full control.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 353" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Finding the right product in under 2 minutes, by conversation" font-family="Inter,system-ui,sans-serif">
+<div class="c3-diagram"><svg viewBox="0 0 1200 377" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Finding the right product in under 2 minutes, by conversation" font-family="Inter,system-ui,sans-serif">
 <defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
 <g class="nd" style="animation-delay:0.0s">
 <text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Buyer</text>
-<rect x="40" y="44" width="197" height="189" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="40" y="44" width="197" height="213" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Chat on the store</text>
 <line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
@@ -273,10 +276,10 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="72" y="162" font-size="13" fill="#3A4757">Follow-ups like "make</text>
 <text x="72" y="179" font-size="13" fill="#3A4757">it red"</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M240 138.5 L268 138.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.1s" d="M240 150.5 L268 150.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.12s">
 <text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Intent</text>
-<rect x="271" y="44" width="197" height="189" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<rect x="271" y="44" width="197" height="213" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
 <text x="289" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Small, fast GPT</text>
 <text x="289" y="99" font-size="16.5" font-weight="700" fill="#FFFFFF">model</text>
 <line x1="289" y1="122" x2="450" y2="122" stroke="#2E4560" stroke-width="1"/>
@@ -286,10 +289,10 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="303" y="166" font-size="13" fill="#C7D3DD">Returns 7 hard</text>
 <text x="303" y="183" font-size="13" fill="#C7D3DD">filters as JSON</text>
 </g>
-<path class="ln" style="animation-delay:0.22s" d="M471 138.5 L499 138.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.22s" d="M471 150.5 L499 150.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.24s">
 <text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Search</text>
-<rect x="502" y="44" width="197" height="189" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="502" y="44" width="197" height="213" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="520" y="78" font-size="16.5" font-weight="700" fill="#13233A">Qdrant vector</text>
 <text x="520" y="99" font-size="16.5" font-weight="700" fill="#13233A">search</text>
 <line x1="520" y1="122" x2="680" y2="122" stroke="#E1E7E5" stroke-width="1"/>
@@ -299,12 +302,14 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="534" y="166" font-size="13" fill="#3A4757">Hard filters always</text>
 <text x="534" y="183" font-size="13" fill="#3A4757">applied</text>
 <circle cx="524" cy="203" r="3" fill="#0E7C6B"/>
-<text x="534" y="207" font-size="13" fill="#3A4757">70,000 products</text>
+<text x="534" y="207" font-size="13" fill="#3A4757">Relevance cut-off</text>
+<circle cx="524" cy="227" r="3" fill="#0E7C6B"/>
+<text x="534" y="231" font-size="13" fill="#3A4757">70,000 products</text>
 </g>
-<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 138.5 L729 138.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 150.5 L729 150.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.36s">
 <text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Answer</text>
-<rect x="732" y="44" width="197" height="189" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<rect x="732" y="44" width="197" height="213" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
 <text x="750" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Larger GPT model</text>
 <line x1="750" y1="101" x2="911" y2="101" stroke="#2E4560" stroke-width="1"/>
 <circle cx="754" cy="117" r="3" fill="#7FD1BF"/>
@@ -314,10 +319,10 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="764" y="162" font-size="13" fill="#C7D3DD">Never invents product</text>
 <text x="764" y="179" font-size="13" fill="#C7D3DD">data</text>
 </g>
-<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 138.5 L960 138.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 150.5 L960 150.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.48s">
 <text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Store</text>
-<rect x="963" y="44" width="197" height="189" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="963" y="44" width="197" height="213" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">Product panel</text>
 <line x1="981" y1="101" x2="1142" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="985" cy="117" r="3" fill="#0E7C6B"/>
@@ -325,16 +330,38 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <circle cx="985" cy="141" r="3" fill="#0E7C6B"/>
 <text x="995" y="145" font-size="13" fill="#3A4757">No form to resubmit</text>
 </g>
-<g class="nd" style="animation-delay:0.6s"><rect x="40" y="267" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
-<text x="600" y="302" text-anchor="middle" font-size="13.5" fill="#24313F">Built directly on the model and vector APIs, no orchestration framework  ·  every prompt, reply and filter logged</text></g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="291" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="326" text-anchor="middle" font-size="13.5" fill="#24313F">Catalogue indexed into Qdrant on every product change  ·  built directly on the model and vector APIs  ·  every prompt, reply and filter logged</text></g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where buyers ask and products are shown</span></p><ul><li>Client's PHP / Laravel store</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Built straight on the APIs, for speed and full control</span></p><ul><li>Direct model and vector APIs</li><li>No orchestration framework</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Each step uses the right-sized model</span></p><ul><li>Small, fast GPT model for intent</li><li>Larger GPT model for answers</li><li>OpenAI embeddings</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">Finds matching products among 70,000</span></p><ul><li>Qdrant vector search</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Intent returned as structured JSON</li><li>7 hard filters applied on every search</li><li>Replies grounded only in returned products</li><li>Every prompt, reply and filter logged</li></ul></div></div></div></section>
-
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where buyers ask and products are shown</span></p><ul><li>Client's PHP / Laravel store</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Built straight on the APIs, for speed and full control</span></p><ul><li>Direct model and vector APIs</li><li>No orchestration framework</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Each step uses the right-sized model</span></p><ul><li>Small, fast GPT model for intent</li><li>Larger GPT model for answers</li><li>OpenAI embeddings</li></ul></div><div class="ly"><p class="ln2">Data and retrieval<span class="lyd">Finds matching products among 70,000</span></p><ul><li>Qdrant vector search</li><li>Index updated on every product change</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Intent returned as structured JSON</li><li>7 hard filters applied on every search</li><li>Replies grounded only in returned products</li><li>Every prompt, reply and filter logged</li></ul></div></div></div></section>
+<section class="c3-sec c3-deep"><h2>Under the hood</h2><p class="c3-lead">How a buyer's message becomes a filtered product search, and how each follow-up refines it instead of starting over.</p><h3>Retrieval pipeline</h3><ol class="steps"><li class=""><b>Buyer message</b><span>A brief, or a follow-up like "make it red"</span></li><li class="ai"><b>Intent</b><span>A small, fast GPT model returns the search text and filters as JSON</span></li><li class="chk"><b>Keep the context</b><span>New filters replace only what changed; the rest stay</span></li><li class=""><b>Embed</b><span>The search text is embedded with OpenAI embeddings</span></li><li class=""><b>Search</b><span>Qdrant finds similar products, with the hard filters applied</span></li><li class="ai"><b>Answer</b><span>A larger GPT model replies using only the products returned</span></li><li class=""><b>Product panel</b><span>Refreshes instantly, with the active filters shown</span></li></ol><h3>How a follow-up keeps earlier filters</h3><div class="calls one"><div class="call"><h4>One change, everything else kept</h4><p class="lbl">Search after the first brief</p><pre>{
+  &quot;search&quot;: &quot;eco-friendly staff gifts people will use&quot;,
+  &quot;filters&quot;: {
+    &quot;eco_friendly&quot;: true,
+    &quot;max_unit_price&quot;: 15,
+    &quot;quantity&quot;: 200,
+    &quot;deliver_by&quot;: &quot;28 Mar&quot;
+  }
+}
+→ 46 products</pre><p class="lbl">After the buyer types "make it red"</p><pre>{
+  &quot;search&quot;: &quot;eco-friendly staff gifts people will use&quot;,
+  &quot;filters&quot;: {
+    &quot;eco_friendly&quot;: true,
+    &quot;max_unit_price&quot;: 15,
+    &quot;quantity&quot;: 200,
+    &quot;deliver_by&quot;: &quot;28 Mar&quot;,
+    &quot;colour&quot;: &quot;red&quot;          ← the only change
+  }
+}
+→ 14 products</pre></div></div><p class="c3-note">Simplified example matching the screens above, with made-up products. What the buyer wants (the search text) is kept separate from hard limits (the filters), so a follow-up changes one without losing the other.</p><h3>How the catalogue is indexed</h3><div class="sep"><div><h4>What gets embedded</h4><p>Each product's name and description, its materials and features, and its supplier details are embedded with OpenAI embeddings and stored in Qdrant.</p></div><div><h4>Always in sync</h4><p>The index updates whenever a product changes, so new stock, prices and supplier details are searchable straight away.</p></div></div><h3>When results or product data fall short</h3><div class="sep"><div><h4>A relevance cut-off</h4><p>Results below a similarity score are dropped before the answer is written.</p></div><div><h4>A second check on relevance</h4><p>The answer model leaves out products that don't really fit the brief, even if they scored well.</p></div><div><h4>Honest when nothing fits</h4><p>If nothing matches, the advisor says so and suggests which filter to loosen, instead of showing poor matches.</p></div><div><h4>Missing details are marked, never invented</h4><p>If a product doesn't record a detail, such as colour, it is shown marked as not recorded. Products that clearly fall outside the limits never appear.</p></div></div></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>Never invent product data</h3><p>If a detail isn't in the product record, the advisor says so.</p></div><div><h3>Hard limits always apply</h3><p>Price, quantity, colour and delivery date are applied as filters on every search.</p></div><div><h3>Change one detail, keep the rest</h3><p>A follow-up like "make it red" changes one filter and keeps everything else.</p></div></div></section>
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><p><b>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</b></p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
+
 
 
 

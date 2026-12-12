@@ -346,7 +346,7 @@ STACKS = {
         layers=[("Integrations", ["Client's PHP / Laravel store"], "Where buyers ask and products are shown"),
                 ("Agent runtime and orchestration", ["Direct model and vector APIs", "No orchestration framework"], "Built straight on the APIs, for speed and full control"),
                 ("AI models", ["Small, fast GPT model for intent", "Larger GPT model for answers", "OpenAI embeddings"], "Each step uses the right-sized model"),
-                ("Data and retrieval", ["Qdrant vector search"], "Finds matching products among 70,000")],
+                ("Data and retrieval", ["Qdrant vector search", "Index updated on every product change"], "Finds matching products among 70,000")],
         controls_title="Reliability and governance",
         controls=["Intent returned as structured JSON", "7 hard filters applied on every search", "Replies grounded only in returned products", "Every prompt, reply and filter logged"],
         safe=[("Never invent product data", "If a detail isn't in the product record, the advisor says so."),
@@ -419,10 +419,10 @@ ARCH = {
     "product-discovery": dict(
         arch=[("Buyer", "Chat on the store", ["A brief in plain English", "Follow-ups like \"make it red\""]),
               ("Intent", "Small, fast GPT model", ["Returns search text", "Returns 7 hard filters as JSON"], "ai"),
-              ("Search", "Qdrant vector search", ["Semantic search", "Hard filters always applied", "70,000 products"]),
+              ("Search", "Qdrant vector search", ["Semantic search", "Hard filters always applied", "Relevance cut-off", "70,000 products"]),
               ("Answer", "Larger GPT model", ["Uses only the products returned", "Never invents product data"], "ai"),
               ("Store", "Product panel", ["Refreshes instantly", "No form to resubmit"])],
-        arch_band="Built directly on the model and vector APIs, no orchestration framework  ·  every prompt, reply and filter logged"),
+        arch_band="Catalogue indexed into Qdrant on every product change  ·  built directly on the model and vector APIs  ·  every prompt, reply and filter logged"),
     "creative-engine": dict(
         arch=[("Team", "Brief", ["Plain English", "Minimal input"]),
               ("Agent 1", "Input agent", ["Checks the brief", "Fills the gaps"]),
@@ -454,6 +454,29 @@ ARCH = {
 }
 
 DEEP = {
+    "product-discovery": dict(deep=dict(
+        title="Under the hood",
+        intro="How a buyer's message becomes a filtered product search, and how each follow-up refines it instead of starting over.",
+        blocks=[
+            dict(type="steps", title="Retrieval pipeline", items=[
+                ("Buyer message", "A brief, or a follow-up like \"make it red\""),
+                ("Intent", "A small, fast GPT model returns the search text and filters as JSON", "ai"),
+                ("Keep the context", "New filters replace only what changed; the rest stay", "chk"),
+                ("Embed", "The search text is embedded with OpenAI embeddings"),
+                ("Search", "Qdrant finds similar products, with the hard filters applied"),
+                ("Answer", "A larger GPT model replies using only the products returned", "ai"),
+                ("Product panel", "Refreshes instantly, with the active filters shown")]),
+            dict(type="calls", title="How a follow-up keeps earlier filters", in_label="Search after the first brief", out_label="After the buyer types \"make it red\"", items=[
+                ("One change, everything else kept", '{\n  "search": "eco-friendly staff gifts people will use",\n  "filters": {\n    "eco_friendly": true,\n    "max_unit_price": 15,\n    "quantity": 200,\n    "deliver_by": "28 Mar"\n  }\n}\n→ 46 products', '{\n  "search": "eco-friendly staff gifts people will use",\n  "filters": {\n    "eco_friendly": true,\n    "max_unit_price": 15,\n    "quantity": 200,\n    "deliver_by": "28 Mar",\n    "colour": "red"          ← the only change\n  }\n}\n→ 14 products')],
+                note="Simplified example matching the screens above, with made-up products. What the buyer wants (the search text) is kept separate from hard limits (the filters), so a follow-up changes one without losing the other."),
+            dict(type="points", title="How the catalogue is indexed", items=[
+                ("What gets embedded", "Each product's name and description, its materials and features, and its supplier details are embedded with OpenAI embeddings and stored in Qdrant."),
+                ("Always in sync", "The index updates whenever a product changes, so new stock, prices and supplier details are searchable straight away.")]),
+            dict(type="points", title="When results or product data fall short", items=[
+                ("A relevance cut-off", "Results below a similarity score are dropped before the answer is written."),
+                ("A second check on relevance", "The answer model leaves out products that don't really fit the brief, even if they scored well."),
+                ("Honest when nothing fits", "If nothing matches, the advisor says so and suggests which filter to loosen, instead of showing poor matches."),
+                ("Missing details are marked, never invented", "If a product doesn't record a detail, such as colour, it is shown marked as not recorded. Products that clearly fall outside the limits never appear.")])])),
     "mcp-bigquery": dict(deep=dict(
         title="Under the hood",
         intro="How a plain-English question becomes a query that is checked, permitted and affordable before anything runs.",
