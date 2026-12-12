@@ -290,10 +290,10 @@ PROJECTS.append(dict(
 # only tools from the original stack lists, and controls that say how, not what (the guardrails say what).
 STACKS = {
     "back-office-agents": dict(
-        layers=[("Integrations", ["Outlook email", "Supplier APIs", "Supplier websites via Playwright", "Client's booking platform (PHP)"]),
+        layers=[("Integrations", ["Outlook email", "Supplier APIs", "Supplier websites", "Client's booking platform"]),
                 ("AI models", ["Claude", "OpenAI GPT", "Gemini"]),
-                ("Application", ["Python agents", "n8n workflows"]),
-                ("Data", ["MySQL", "Qdrant vector store"])],
+                ("Application", ["Python agents", "Job queue and workers", "Constraint solver for itineraries", "Playwright browser automation", "n8n workflows"]),
+                ("Data", ["MySQL booking data", "Qdrant retrieval over reference data"])],
         controls=["Retries and automatic fallback across AI providers", "Every output validated against booking data", "Tracing on every agent run", "Personal data redacted from logs"]),
     "vendor-negotiations": dict(
         layers=[("Integrations", ["Microsoft Graph (Outlook)", "Client's platform (PHP)"]),

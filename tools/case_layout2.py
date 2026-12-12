@@ -314,7 +314,7 @@ BACKOFFICE = dict(
           ("System checks", "Against bookings, contracts and allergen lists"),
           ("Person approves", "Money, cancellations and anything uncertain")],
     stack=[],
-    layers=[("Integrations", ["Outlook email", "Supplier APIs", "Supplier websites via Playwright", "Client's booking platform (PHP, MySQL)"]),
+    layers=[("Integrations", ["Outlook email", "Supplier APIs", "Supplier websites via Playwright", "Client's booking platform"]),
             ("AI models", ["Claude", "OpenAI GPT", "Gemini"]),
             ("Agents and workflows", ["Python agents", "n8n"]),
             ("Data and retrieval", ["MySQL booking data", "Qdrant vector store"])],
