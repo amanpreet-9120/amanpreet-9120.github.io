@@ -388,7 +388,7 @@ STACKS = {
                 ("Agent interface", ["MCP tools for Claude Code"], "Run the whole pipeline from Claude Code"),
                 ("Agent runtime and orchestration", ["Python"], "Runs the pipeline end to end"),
                 ("AI models", ["Claude API", "Structured outputs to a strict JSON schema"], "Reads every document into structured fields"),
-                ("Document reading", ["PDFs read as documents", "Photos read as images", "Scans read from the page image", "Offline parser for text PDFs"], "Live mode uses Claude; the offline parser needs no API key and produced the scored results")],
+                ("Document reading", ["PDFs read as documents", "Photos read as images", "Scans read from the page image", "Offline rule-based parser, no AI"], "Live mode uses Claude Opus 5.5; the offline parser needs no API key and produced the scored results")],
         controls_title="Reliability and governance",
         controls=["Source check on every value: page and exact text", "Rule checks in code: maths, dates, limits, deductible", "Approval blocked while issues are open", "Tests with fake Drive, Gmail and model", "Every run scored against an answer key"]),
 }
@@ -454,6 +454,37 @@ ARCH = {
 }
 
 DEEP = {
+    "claims-extraction": dict(deep=dict(
+        title="Under the hood",
+        intro="Everything below comes from the open-source repository and its saved run on the sample claim.",
+        links=[("View the code on GitHub", GH + "claims-extraction-demo"), ("See the live demo", "/claims-extraction-demo/")],
+        blocks=[
+            dict(type="calls", title="Every value carries its source", in_label="What the extractor returns", out_label="What code does with it", items=[
+                ("A value from the policy", '{\n  "coverage_a": {\n    "value": 420000.0,\n    "page": 1,\n    "quote": "Coverage A - Dwelling: $420,000.00"\n  }\n}', 'Source check: verified\n  "Coverage A - Dwelling: $420,000.00"\n  is on page 1 of policy.pdf,\n  and it contains 420,000.\n\nIf the quote weren\'t on that page, the value\nwould be left out of the claim package.'),
+                ("A planted mistake, caught", 'Estimate, page 2, line 9:\n"9  DRY 1/2  1/2 in. drywall - hung, taped,\n ready for paint  412.00 SF  2.18  35.93  1,025.09"', "Finding F02 (high): Line 9 doesn't add up (Kitchen)\n412 SF x $2.18 + tax $35.93 = $934.09,\nbut the estimate says $1,025.09 ($91.00 more).\n\nChecked by code, not by the model.")],
+                note="Real output from the offline run on the fictional sample claim, shortened."),
+            dict(type="results", title="The result, explained", cols=("Measure", "What it means", "Result"), rows=[
+                ("fields.correct", "Values that match the answer key exactly, out of 360", "354", "r"),
+                ("fields.not_read", "Left empty: the values on the scanned proof of loss, which the offline parser can't read", "6", "w"),
+                ("fields.wrong", "Values read but wrong, the dangerous kind", "0", "r"),
+                ("planted.caught", "Planted mistakes that produced the right finding, out of 7", "6", "r"),
+                ("planted.missed", "A different date of loss, written on the unreadable scan", "1", "w"),
+                ("false_alarms", "Blocking findings that match no planted mistake", "0", "r"),
+                ("source_check.verified", "Quoted values that code found on their stated page, out of 61", "61", "r")],
+                note="Taken from evaluation.json in the repository's offline run."),
+            dict(type="points", title="How it's tested", items=[
+                ("A claim file with known answers", "The sample claim is generated with an answer key and seven planted mistakes, so every run can be scored, not just demonstrated."),
+                ("Wrong is worse than empty", "Values left empty are counted apart from values read wrong. Saying \"a person must read this page\" is an honest gap, not a false alarm."),
+                ("Findings must match the mistakes", "A planted mistake only counts as caught if the right check fires; any other blocking finding counts as a false alarm."),
+                ("Tests never touch real services", "13 automated tests use fakes for Google Drive, Gmail and the model, so they run anywhere without credentials.")]),
+            dict(type="compare", title="Offline parser and Claude, side by side", cols=("", "Offline parser", "With Claude"), rows=[
+                ("How it reads", "A rule-based parser of the PDF text layer, with no AI", "Claude Opus 5.5 reads each PDF as a document, photos as images and the scan from the page image"),
+                ("The scanned proof of loss", "Can't read it, so it flags the page for a person", "Reads it; those values are shown with their page for a person to confirm, since code can't match a scan to text"),
+                ("Output", "Every value with its page and exact text", "The same, kept to a strict JSON schema by structured outputs"),
+                ("API key needed", "No", "Yes"),
+                ("Checks afterwards", "The same source check and rule checks in code", "The same source check and rule checks in code"),
+                ("Scored on the sample", "354 / 360 values, 6 of 7 mistakes, 0 false alarms", "Not scored yet")],
+                note="In both modes, payments come from a CSV and photo dates from the image metadata, read by code with no AI.")])),
     "creative-engine": dict(deep=dict(
         title="Under the hood",
         intro="How five agents turn one brief into checked, on-brand assets, and what happens when an asset isn't good enough.",

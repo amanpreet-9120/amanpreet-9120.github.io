@@ -94,6 +94,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -180,6 +182,10 @@ body{background:#F8F8F5}
 .c3-deep code{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#13233A;white-space:nowrap}
 .c3-deep .acc{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .c3-deep .acc.r{background:#E6F2EF;color:#0E7C6B}.c3-deep .acc.w{background:#FFF4E0;color:#8A5A00}.c3-deep .acc.d{background:#FDE8E4;color:#A23B26}
+.c3-deep table.cmp td:first-child{width:22%;color:#13233A}
+.c3-deep table.cmp td{width:39%}
+.c3-deep td.num{font-size:20px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;text-align:right}
+.c3-deep td.num.r{color:#0E7C6B}.c3-deep td.num.w{color:#8A5A00}
 .c3-deep .calls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .c3-deep .calls.one{grid-template-columns:1fr;max-width:760px}
 .c3-deep .call{background:#fff;border:1px solid #DDE3E1;border-radius:12px;padding:18px 20px;min-width:0}
@@ -260,7 +266,7 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Results</h2>
 <div class="c3-imp"><div class="c3-big"><b>354 / 360</b><span>Values correct. The other 6 are on a scanned form the offline parser can't read, so they were flagged for a person, not guessed</span></div>
 <ul class="c3-stats"><li><b>0</b><span>Values read wrong</span></li><li><b>6 of 7</b><span>Planted mistakes caught. The one missed is on the unreadable scan</span></li><li><b>0</b><span>False alarms</span></li></ul></div>
-<p class="c3-foot">Scored against an answer key on the fictional sample claim, using the offline parser that runs without an API key. In live mode Claude also reads the scan; that mode hasn't been scored on this sample yet.</p></section>
+<p class="c3-note">In both modes, payments come from a CSV and photo dates from the image metadata, read by code with no AI.</p></section>
 <section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/claims.jpg" aria-label="Open full size: A claim file, checked"><img src="../images/work/claims.jpg" alt="The claims demo page: the documents that arrived, the steps the pipeline took, and seven issues held for a person." loading="lazy"></a><figcaption><h3>A claim file, checked</h3><p>What arrived, what the pipeline did, and the issues it held for a person.</p></figcaption></figure></div><p class="c3-note">Fictional sample data. Click the screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">A claim file mixes long estimates, policies, reports, scanned forms, photos and ledgers, and mistakes like wrong line maths or a deductible applied twice are easy to miss by hand.</p><p class="c3-lead">A wrong number sent to a carrier is costly, so every figure needs a source a person can check.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">A pipeline where Claude reads every document, every value comes back with the page and exact text it came from, and code checks the maths, dates, limits and deductible. The package stays a draft until a reviewer approves it.</p></div></section>
@@ -332,12 +338,32 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="600" y="295" text-anchor="middle" font-size="13.5" fill="#24313F">Python pipeline  ·  MCP tools for Claude Code  ·  every run scored against an answer key</text></g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where claim files are picked up</span></p><ul><li>Google Drive API (read-only)</li><li>Gmail API (read-only)</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">Run the whole pipeline from Claude Code</span></p><ul><li>MCP tools for Claude Code</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs the pipeline end to end</span></p><ul><li>Python</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Reads every document into structured fields</span></p><ul><li>Claude API</li><li>Structured outputs to a strict JSON schema</li></ul></div><div class="ly"><p class="ln2">Document reading<span class="lyd">Live mode uses Claude; the offline parser needs no API key and produced the scored results</span></p><ul><li>PDFs read as documents</li><li>Photos read as images</li><li>Scans read from the page image</li><li>Offline parser for text PDFs</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Source check on every value: page and exact text</li><li>Rule checks in code: maths, dates, limits, deductible</li><li>Approval blocked while issues are open</li><li>Tests with fake Drive, Gmail and model</li><li>Every run scored against an answer key</li></ul></div></div></div></section>
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Where claim files are picked up</span></p><ul><li>Google Drive API (read-only)</li><li>Gmail API (read-only)</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">Run the whole pipeline from Claude Code</span></p><ul><li>MCP tools for Claude Code</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs the pipeline end to end</span></p><ul><li>Python</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Reads every document into structured fields</span></p><ul><li>Claude API</li><li>Structured outputs to a strict JSON schema</li></ul></div><div class="ly"><p class="ln2">Document reading<span class="lyd">Live mode uses Claude Opus 5.5; the offline parser needs no API key and produced the scored results</span></p><ul><li>PDFs read as documents</li><li>Photos read as images</li><li>Scans read from the page image</li><li>Offline rule-based parser, no AI</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Source check on every value: page and exact text</li><li>Rule checks in code: maths, dates, limits, deductible</li><li>Approval blocked while issues are open</li><li>Tests with fake Drive, Gmail and model</li><li>Every run scored against an answer key</li></ul></div></div></div></section>
+<section class="c3-sec c3-deep"><h2>Under the hood</h2><p class="c3-lead">Everything below comes from the open-source repository and its saved run on the sample claim.</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/claims-extraction-demo">View the code on GitHub</a><a class="c3-link" href="/claims-extraction-demo/">See the live demo</a></p><h3>Every value carries its source</h3><div class="calls"><div class="call"><h4>A value from the policy</h4><p class="lbl">What the extractor returns</p><pre>{
+  &quot;coverage_a&quot;: {
+    &quot;value&quot;: 420000.0,
+    &quot;page&quot;: 1,
+    &quot;quote&quot;: &quot;Coverage A - Dwelling: $420,000.00&quot;
+  }
+}</pre><p class="lbl">What code does with it</p><pre>Source check: verified
+  &quot;Coverage A - Dwelling: $420,000.00&quot;
+  is on page 1 of policy.pdf,
+  and it contains 420,000.
 
+If the quote weren&#x27;t on that page, the value
+would be left out of the claim package.</pre></div><div class="call"><h4>A planted mistake, caught</h4><p class="lbl">What the extractor returns</p><pre>Estimate, page 2, line 9:
+&quot;9  DRY 1/2  1/2 in. drywall - hung, taped,
+ ready for paint  412.00 SF  2.18  35.93  1,025.09&quot;</pre><p class="lbl">What code does with it</p><pre>Finding F02 (high): Line 9 doesn&#x27;t add up (Kitchen)
+412 SF x $2.18 + tax $35.93 = $934.09,
+but the estimate says $1,025.09 ($91.00 more).
+
+Checked by code, not by the model.</pre></div></div><p class="c3-note">Real output from the offline run on the fictional sample claim, shortened.</p><h3>The result, explained</h3><div class="tbl"><table><thead><tr><th>Measure</th><th>What it means</th><th>Result</th></tr></thead><tbody><tr><td><code>fields.correct</code></td><td>Values that match the answer key exactly, out of 360</td><td class="num r">354</td></tr><tr><td><code>fields.not_read</code></td><td>Left empty: the values on the scanned proof of loss, which the offline parser can't read</td><td class="num w">6</td></tr><tr><td><code>fields.wrong</code></td><td>Values read but wrong, the dangerous kind</td><td class="num r">0</td></tr><tr><td><code>planted.caught</code></td><td>Planted mistakes that produced the right finding, out of 7</td><td class="num r">6</td></tr><tr><td><code>planted.missed</code></td><td>A different date of loss, written on the unreadable scan</td><td class="num w">1</td></tr><tr><td><code>false_alarms</code></td><td>Blocking findings that match no planted mistake</td><td class="num r">0</td></tr><tr><td><code>source_check.verified</code></td><td>Quoted values that code found on their stated page, out of 61</td><td class="num r">61</td></tr></tbody></table></div><p class="c3-note">Taken from evaluation.json in the repository's offline run.</p><h3>How it's tested</h3><div class="sep"><div><h4>A claim file with known answers</h4><p>The sample claim is generated with an answer key and seven planted mistakes, so every run can be scored, not just demonstrated.</p></div><div><h4>Wrong is worse than empty</h4><p>Values left empty are counted apart from values read wrong. Saying "a person must read this page" is an honest gap, not a false alarm.</p></div><div><h4>Findings must match the mistakes</h4><p>A planted mistake only counts as caught if the right check fires; any other blocking finding counts as a false alarm.</p></div><div><h4>Tests never touch real services</h4><p>13 automated tests use fakes for Google Drive, Gmail and the model, so they run anywhere without credentials.</p></div></div><h3>Offline parser and Claude, side by side</h3><div class="tbl"><table class="cmp"><thead><tr><th></th><th>Offline parser</th><th>With Claude</th></tr></thead><tbody><tr><td><b>How it reads</b></td><td>A rule-based parser of the PDF text layer, with no AI</td><td>Claude Opus 5.5 reads each PDF as a document, photos as images and the scan from the page image</td></tr><tr><td><b>The scanned proof of loss</b></td><td>Can't read it, so it flags the page for a person</td><td>Reads it; those values are shown with their page for a person to confirm, since code can't match a scan to text</td></tr><tr><td><b>Output</b></td><td>Every value with its page and exact text</td><td>The same, kept to a strict JSON schema by structured outputs</td></tr><tr><td><b>API key needed</b></td><td>No</td><td>Yes</td></tr><tr><td><b>Checks afterwards</b></td><td>The same source check and rule checks in code</td><td>The same source check and rule checks in code</td></tr><tr><td><b>Scored on the sample</b></td><td>354 / 360 values, 6 of 7 mistakes, 0 false alarms</td><td>Not scored yet</td></tr></tbody></table></div><p class="c3-note">In both modes, payments come from a CSV and photo dates from the image metadata, read by code with no AI.</p></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>Source every value</h3><p>Anything code can't find on its page is left out of the package.</p></div><div><h3>Checks in code, not the model</h3><p>Line maths, subtotals, dates, limits and the deductible are checked by code.</p></div><div><h3>Unreadable means flagged</h3><p>A page that can't be read is reported for a person instead of guessed.</p></div></div></section>
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 

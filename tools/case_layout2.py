@@ -90,6 +90,10 @@ body{background:#F8F8F5}
 .c3-deep code{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#13233A;white-space:nowrap}
 .c3-deep .acc{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .c3-deep .acc.r{background:#E6F2EF;color:#0E7C6B}.c3-deep .acc.w{background:#FFF4E0;color:#8A5A00}.c3-deep .acc.d{background:#FDE8E4;color:#A23B26}
+.c3-deep table.cmp td:first-child{width:22%;color:#13233A}
+.c3-deep table.cmp td{width:39%}
+.c3-deep td.num{font-size:20px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;text-align:right}
+.c3-deep td.num.r{color:#0E7C6B}.c3-deep td.num.w{color:#8A5A00}
 .c3-deep .calls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .c3-deep .calls.one{grid-template-columns:1fr;max-width:760px}
 .c3-deep .call{background:#fff;border:1px solid #DDE3E1;border-radius:12px;padding:18px 20px;min-width:0}
@@ -475,6 +479,13 @@ def render(p, img, cta):
             elif kind == "steps":
                 body = f'<ol class="steps{" five" if len(b["items"]) == 5 else ""}">' + "".join(
                     f'<li class="{c[2] if len(c) > 2 else ""}"><b>{c[0]}</b><span>{c[1]}</span></li>' for c in b["items"]) + "</ol>"
+            elif kind == "compare":
+                hd = "".join(f"<th>{c}</th>" for c in b["cols"])
+                rows = "".join("<tr>" + f"<td><b>{r[0]}</b></td>" + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>" for r in b["rows"])
+                body = f'<div class="tbl"><table class="cmp"><thead><tr>{hd}</tr></thead><tbody>{rows}</tbody></table></div>'
+            elif kind == "results":
+                rows = "".join(f'<tr><td><code>{n}</code></td><td>{d}</td><td class="num {c}">{v}</td></tr>' for n, d, v, c in b["rows"])
+                body = f'<div class="tbl"><table><thead><tr><th>{b["cols"][0]}</th><th>{b["cols"][1]}</th><th>{b["cols"][2]}</th></tr></thead><tbody>{rows}</tbody></table></div>'
             else:  # points
                 body = '<div class="sep">' + "".join(f"<div><h4>{a}</h4><p>{t}</p></div>" for a, t in b["items"]) + "</div>"
             note = f'<p class="c3-note">{b["note"]}</p>' if b.get("note") else ""
