@@ -95,9 +95,14 @@ body{background:#F8F8F5}
 .c3-deep td.num{font-size:20px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;text-align:right}
 .c3-deep td.num.r{color:#0E7C6B}.c3-deep td.num.w{color:#8A5A00}
 .c3-deep .calls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.c3-deep .calls.code{grid-template-columns:1fr}
+.c3-deep .calls.code .call{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:4px 28px;align-items:start}
+.c3-deep .calls.code h4,.c3-deep .calls.code .lbl{grid-column:1/-1}
+.c3-deep .calls.code .cap{margin:0}
 .c3-deep .calls.one{grid-template-columns:1fr;max-width:760px}
 .c3-deep .call{background:#fff;border:1px solid #DDE3E1;border-radius:12px;padding:18px 20px;min-width:0}
 .c3-deep .call h4{margin:0 0 10px;font-size:16.5px}
+.c3-deep .call .cap{margin:12px 0 0;font-size:14.5px;line-height:1.55;color:#3A4757}
 .c3-deep .lbl{margin:12px 0 6px;font-size:12.5px;font-weight:700;color:#0E7C6B}
 .c3-deep pre{margin:0;background:#F3F6F4;border-radius:8px;padding:12px 14px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#13233A;overflow-x:auto;white-space:pre}
 .c3-deep .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:st}
@@ -156,7 +161,7 @@ body{background:#F8F8F5}
 @keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @keyframes c3f{from{opacity:0}to{opacity:1}}
 @media (max-width:980px){.c3-arch{grid-template-columns:1fr}.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:860px){.c3-deep .calls,.c3-deep .sep{grid-template-columns:1fr}.c3-deep .steps,.c3-deep .steps.five{grid-template-columns:1fr 1fr}.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.c3-deep .calls.code .call{grid-template-columns:1fr}.c3-deep .calls,.c3-deep .sep{grid-template-columns:1fr}.c3-deep .steps,.c3-deep .steps.five{grid-template-columns:1fr 1fr}.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.c3-big b{white-space:normal;font-size:clamp(52px,15vw,72px)}.c3-alist{grid-template-columns:1fr}.c3-layers .ly{grid-template-columns:1fr;gap:10px}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
 """
 
@@ -479,6 +484,10 @@ def render(p, img, cta):
             elif kind == "steps":
                 body = f'<ol class="steps{" five" if len(b["items"]) == 5 else ""}">' + "".join(
                     f'<li class="{c[2] if len(c) > 2 else ""}"><b>{c[0]}</b><span>{c[1]}</span></li>' for c in b["items"]) + "</ol>"
+            elif kind == "code":
+                body = '<div class="calls code">' + "".join(
+                    f'<div class="call"><h4>{t}</h4><p class="lbl">{fn}</p><pre>{html.escape(code)}</pre>{f"<p class=\"cap\">{cap}</p>" if cap else ""}</div>'
+                    for t, fn, code, cap in b["items"]) + "</div>"
             elif kind == "compare":
                 hd = "".join(f"<th>{c}</th>" for c in b["cols"])
                 rows = "".join("<tr>" + f"<td><b>{r[0]}</b></td>" + "".join(f"<td>{c}</td>" for c in r[1:]) + "</tr>" for r in b["rows"])

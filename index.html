@@ -118,6 +118,12 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   section{padding-top:64px}
 }
 @media print{header,.contact .cta,.hero .cta{display:none}}
+.card .status,.mix .status{display:inline-block;font-size:13px;font-weight:700;line-height:1.4;padding:3px 10px;border-radius:999px;margin:0}
+.card .st{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.s-prod{background:#E6F2EF;color:#0E7C6B}.s-oss{background:#E8EEF7;color:#24446E}.s-demo{background:#FFF4E0;color:#8A5A00}
+.mix{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.caps .proof{margin:10px 0 0;font-size:14.5px;color:var(--muted)}
+.caps .proof a{color:var(--teal);font-weight:600}
 </style>
 </head>
 <body>
@@ -131,7 +137,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 <div class="hero"><div class="wrap">
   <div class="text">
     <h1>I build AI agents that work in <span>production</span>, not just in the demo.</h1>
-    <p class="lead">I'm an independent AI consultant and engineer with 13+ years in data and AI, including Microsoft, Google and American Express, working with clients across the US, UK, Europe and Asia-Pacific. I build agents that run workflows, assistants that answer from a company's own data, and models that predict what's next, with anything risky going to a person.</p>
+    <p class="lead">I'm an AI engineer and agentic AI architect, working independently. I design and build production AI agents, MCP servers, retrieval systems and automation platforms, hands-on across the whole lifecycle: Python backends, model orchestration, API integrations, evaluation and deployment, with anything risky going to a person. I bring 13+ years in data and AI, including Microsoft, Google and American Express, and work with clients across the US, UK, Europe and Asia-Pacific.</p>
     <div class="cta">
       <a class="btn primary" href="Amanpreet-Kaur-CV.pdf" download>Download my CV</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/amanpreet-kaur-91b9b754" target="_blank" rel="noopener">LinkedIn</a>
@@ -151,61 +157,62 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 <section id="work"><div class="wrap">
   <h2>AI systems I've built</h2>
   <p class="intro">Production systems for clients, plus open-source tools and demos, since 2023. Client names stay confidential, and every screen uses sample data. Each project opens into a full case study: the problem, how it works, the design decisions and the results.</p>
+  <p class="mix"><span class="status s-prod">6 in production for clients</span><span class="status s-oss">1 open-source project</span><span class="status s-demo">2 demos</span></p>
   <div class="work">
     <article class="card"><a href="work/back-office-agents.html" tabindex="-1" aria-hidden="true"><img src="images/backoffice.jpg" alt="The back-office demo: AI agents that run a tour operator's back office, with results of about 400 staff hours saved a month and six everyday situations such as a scam email caught and a severe nut allergy handled" loading="lazy"></a>
-      <div class="in"><p class="tag">Travel · Multi-agent AI</p><h3><a href="work/back-office-agents.html">Back-office AI agents</a></h3>
+      <div class="in"><p class="st"><span class="status s-prod">In production</span></p><p class="tag">Travel · Multi-agent AI</p><h3><a href="work/back-office-agents.html">Back-office AI agents</a></h3>
       <p>Fourteen AI agents I built to run a tour operator's back office: booking emails, transfers, hotels, itineraries, allergy-safe menus, supplier contracts and payment matching. Code checks every agent's output, and people approve anything involving money or risk.</p>
       <p class="res">About 400 staff hours saved a month; a transfer booked in 5 minutes instead of 45</p>
       <p class="conn"><b>Connects to:</b> Claude, OpenAI GPT and Gemini with automatic fallback, supplier and customer email, a job queue and worker, retrieval over reference data, a constraint solver for itineraries, redacted logging</p>
       <a class="more" href="work/back-office-agents.html">Read the full case study</a></div></article>
-    <article class="card"><a href="work/vendor-negotiations.html" tabindex="-1" aria-hidden="true"><img src="images/vendor.jpg" alt="A negotiation round comparing hotel quotes, with the best value highlighted and one unclear quote on hold" loading="lazy"></a>
-      <div class="in"><p class="tag">Hospitality · Agentic AI</p><h3><a href="work/vendor-negotiations.html">Automated vendor negotiations</a></h3>
-      <p>Agents that run hotel rate negotiations across 5 Outlook mailboxes, read PDF quotes and compare 10+ vendors a round. A person signs off every winner.</p>
-      <p class="res">Negotiations cut from 2+ weeks to 3-5 days</p>
-      <p class="conn"><b>Connects to:</b> Microsoft Graph (5 Outlook mailboxes), Gemini or OpenAI GPT, n8n send and receive workflows, OCR for PDF quotes, the client's PHP and MySQL ops platform</p>
-      <a class="more" href="work/vendor-negotiations.html">Read the full case study</a></div></article>
     <article class="card"><a href="work/sales-assistant.html" tabindex="-1" aria-hidden="true"><img src="images/sales.jpg" alt="Claude listing deals that need attention, each with the reason it was flagged" loading="lazy"></a>
-      <div class="in"><p class="tag">Sales · Claude + MCP</p><h3><a href="work/sales-assistant.html">Sales pipeline assistant</a></h3>
+      <div class="in"><p class="st"><span class="status s-prod">In production</span><span class="status s-oss">Plus an open-source version</span></p><p class="tag">Sales · Claude + MCP</p><h3><a href="work/sales-assistant.html">Sales pipeline assistant</a></h3>
       <p>An MCP server that connects Claude to HubSpot: flags at-risk deals, forecasts, and updates deals only after the rep approves. <a href="https://github.com/amanpreet-9120/crm-mcp-server">Open source</a>.</p>
       <p class="res">10+ reps each save 3-5 hours a week</p>
       <p class="conn"><b>Connects to:</b> HubSpot CRM API (deals, companies, contacts, activities, pipelines), Claude over MCP (stdio and HTTP), SQLite sample CRM</p>
       <a class="more" href="work/sales-assistant.html">Read the full case study</a></div></article>
     <article class="card"><a href="work/mcp-bigquery.html" tabindex="-1" aria-hidden="true"><img src="images/bigquery.jpg" alt="Claude answering which regions grew fastest, using only the regions the user may see" loading="lazy"></a>
-      <div class="in"><p class="tag">Analytics SaaS · MCP</p><h3><a href="work/mcp-bigquery.html">BigQuery analytics inside Claude</a></h3>
+      <div class="in"><p class="st"><span class="status s-prod">In production</span></p><p class="tag">Analytics SaaS · MCP</p><h3><a href="work/mcp-bigquery.html">BigQuery analytics inside Claude</a></h3>
       <p>A connector that lets platform users ask Claude about their company data, with per-user access, masked figures and cost limits on every query.</p>
       <p class="res">Answers in seconds instead of a day through an analyst</p>
       <p class="conn"><b>Connects to:</b> Google BigQuery, Claude over MCP, LangGraph on Cloud Run, OpenAI GPT and Vertex AI Gemini, Qdrant, Postgres, LangSmith tracing</p>
       <a class="more" href="work/mcp-bigquery.html">Read the full case study</a></div></article>
+    <article class="card"><a href="work/vendor-negotiations.html" tabindex="-1" aria-hidden="true"><img src="images/vendor.jpg" alt="A negotiation round comparing hotel quotes, with the best value highlighted and one unclear quote on hold" loading="lazy"></a>
+      <div class="in"><p class="st"><span class="status s-prod">In production</span></p><p class="tag">Hospitality · Agentic AI</p><h3><a href="work/vendor-negotiations.html">Automated vendor negotiations</a></h3>
+      <p>Agents that run hotel rate negotiations across 5 Outlook mailboxes, read PDF quotes and compare 10+ vendors a round. A person signs off every winner.</p>
+      <p class="res">Negotiations cut from 2+ weeks to 3-5 days</p>
+      <p class="conn"><b>Connects to:</b> Microsoft Graph (5 Outlook mailboxes), Gemini or OpenAI GPT, n8n send and receive workflows, OCR for PDF quotes, the client's PHP and MySQL ops platform</p>
+      <a class="more" href="work/vendor-negotiations.html">Read the full case study</a></div></article>
+    <article class="card"><a href="work/claims-extraction.html" tabindex="-1" aria-hidden="true"><img src="images/claims.jpg" alt="The claims demo page: the claim file that arrived, what the pipeline did, and the issues it held for a person" loading="lazy"></a>
+      <div class="in"><p class="st"><span class="status s-oss">Open source</span></p><p class="tag">Insurance · Document AI · Open source</p><h3><a href="work/claims-extraction.html">Insurance claim extraction</a></h3>
+      <p>Claude reads a full property claim file: estimate, policy, adjuster's report, a scanned proof of loss, photos and payments. Code checks every value against its source page, does the maths and holds anything doubtful for a reviewer.</p>
+      <p class="res">354 of 360 values right, none read wrong; 6 of 7 planted mistakes caught with no false alarms, scored with the offline parser</p>
+      <p class="conn"><b>Connects to:</b> Claude API (PDFs, images, structured outputs), Google Drive and Gmail APIs (read-only intake), an MCP server for Claude Code, PDF and HTML claim packages</p>
+      <a class="more" href="work/claims-extraction.html">Read the full case study</a></div></article>
     <article class="card"><a href="work/product-discovery.html" tabindex="-1" aria-hidden="true"><img src="images/product.jpg" alt="A product advisor refining a search when the buyer types make it red" loading="lazy"></a>
-      <div class="in"><p class="tag">E-commerce · Conversational AI</p><h3><a href="work/product-discovery.html">Conversational product discovery</a></h3>
+      <div class="in"><p class="st"><span class="status s-prod">In production</span></p><p class="tag">E-commerce · Conversational AI</p><h3><a href="work/product-discovery.html">Conversational product discovery</a></h3>
       <p>An AI advisor across 70,000 products from 200+ suppliers. Buyers refine with a phrase like "make it red" instead of starting over.</p>
       <p class="res">Finding a product: up to 10 minutes down to under 2</p>
       <p class="conn"><b>Connects to:</b> OpenAI GPT models and embeddings, Qdrant vector search over 70,000 products, the client's PHP / Laravel store</p>
       <a class="more" href="work/product-discovery.html">Read the full case study</a></div></article>
-    <article class="card"><a href="work/creative-engine.html" tabindex="-1" aria-hidden="true"><img src="images/creative.jpg" alt="A campaign brief turned into finished social, banner and email assets" loading="lazy"></a>
-      <div class="in"><p class="tag">Marketing · Multi-agent AI</p><h3><a href="work/creative-engine.html">Marketing creative engine</a></h3>
-      <p>Five agents that turn one brief into on-brand copy and images in every channel size, each checked before delivery.</p>
-      <p class="res">Several days to 10-25 finished assets in under an hour</p>
-      <p class="conn"><b>Connects to:</b> CrewAI agents, Gemini for text and images, ChromaDB for past winning assets, FastAPI, OpenCV and Pillow for sizing checks</p>
-      <a class="more" href="work/creative-engine.html">Read the full case study</a></div></article>
-    <article class="card"><a href="work/claims-extraction.html" tabindex="-1" aria-hidden="true"><img src="images/claims.jpg" alt="The claims demo page: the claim file that arrived, what the pipeline did, and the issues it held for a person" loading="lazy"></a>
-      <div class="in"><p class="tag">Insurance · Document AI · Open source</p><h3><a href="work/claims-extraction.html">Insurance claim extraction</a></h3>
-      <p>Claude reads a full property claim file: estimate, policy, adjuster's report, a scanned proof of loss, photos and payments. Code checks every value against its source page, does the maths and holds anything doubtful for a reviewer.</p>
-      <p class="res">354 of 360 values right, none read wrong; 6 of 7 planted mistakes caught with no false alarms</p>
-      <p class="conn"><b>Connects to:</b> Claude API (PDFs, images, structured outputs), Google Drive and Gmail APIs (read-only intake), an MCP server for Claude Code, PDF and HTML claim packages</p>
-      <a class="more" href="work/claims-extraction.html">Read the full case study</a></div></article>
     <article class="card"><a href="work/front-desk-agents.html" tabindex="-1" aria-hidden="true"><img src="images/frontdesk.jpg" alt="A faxed referral turned into a draft patient record, with an unreadable field highlighted" loading="lazy"></a>
-      <div class="in"><p class="tag">Healthcare · Demo</p><h3><a href="work/front-desk-agents.html">Front desk agents</a></h3>
+      <div class="in"><p class="st"><span class="status s-demo">Demo</span></p><p class="tag">Healthcare · Agentic AI</p><h3><a href="work/front-desk-agents.html">Front desk agents</a></h3>
       <p>Agents that turn faxed referrals into draft patient records and answer routine texts, with staff approval and an audit trail. Made-up patient data.</p>
       <p class="res">93% of fax fields read correctly before any AI model</p>
       <p class="conn"><b>Connects to:</b> OpenCV and RapidOCR for faxes, Claude, OpenAI or AWS Bedrock (pluggable), MCP tools (stdio and OAuth HTTP), FastAPI, SQLite</p>
       <a class="more" href="work/front-desk-agents.html">Read the full case study</a></div></article>
     <article class="card"><a href="work/voice-receptionist.html" tabindex="-1" aria-hidden="true"><img src="images/voice.jpg" alt="A clinic call dashboard with the transcript of an after-hours booking" loading="lazy"></a>
-      <div class="in"><p class="tag">Clinics · Voice AI</p><h3><a href="work/voice-receptionist.html">AI voice receptionist</a></h3>
+      <div class="in"><p class="st"><span class="status s-demo">Demo product</span></p><p class="tag">Clinics · Voice AI</p><h3><a href="work/voice-receptionist.html">AI voice receptionist</a></h3>
       <p>A voice agent that answers on the first ring, runs intake, checks urgency and books on the live calendar, handing off to staff when needed.</p>
       <p class="res">Demo product, configurable per clinic</p>
       <p class="conn"><b>Connects to:</b> Vapi for telephony and speech, Deepgram, Claude, Google Calendar API, FastAPI, a live staff dashboard</p>
       <a class="more" href="work/voice-receptionist.html">Read the full case study</a></div></article>
+    <article class="card"><a href="work/creative-engine.html" tabindex="-1" aria-hidden="true"><img src="images/creative.jpg" alt="A campaign brief turned into finished social, banner and email assets" loading="lazy"></a>
+      <div class="in"><p class="st"><span class="status s-prod">In production</span></p><p class="tag">Marketing · Multi-agent AI</p><h3><a href="work/creative-engine.html">Marketing creative engine</a></h3>
+      <p>Five agents that turn one brief into on-brand copy and images in every channel size, each checked before delivery.</p>
+      <p class="res">Several days to 10-25 finished assets in under an hour</p>
+      <p class="conn"><b>Connects to:</b> CrewAI agents, Gemini for text and images, ChromaDB for past winning assets, FastAPI, OpenCV and Pillow for sizing checks</p>
+      <a class="more" href="work/creative-engine.html">Read the full case study</a></div></article>
   </div>
 </div></section>
 
@@ -241,6 +248,21 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   <div class="edu">
     <div><b>MBA, Strategy and Finance</b><span>Indian School of Business, 2017-18</span></div>
     <div><b>BEng, Information Technology</b><span>Delhi College of Engineering, 2009-13</span></div>
+  </div>
+</div></section>
+
+<section id="capabilities"><div class="wrap">
+  <h2>Engineering capabilities</h2>
+  <p class="intro">What I do hands-on, with the case studies that show it.</p>
+  <div class="skills caps">
+    <div><h3>Agent architecture and orchestration</h3><p>Multi-agent systems with a central orchestrator, specialist agents and human approval.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/creative-engine.html">Creative engine</a></p></div>
+    <div><h3>MCP servers and tool design</h3><p>Tools Claude can use safely: read and write tools labelled, with a preview before any change.</p><p class="proof">Shown in: <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/claims-extraction.html">Claims extraction</a></p></div>
+    <div><h3>Python backends and APIs</h3><p>Python services with FastAPI, job queues and workers behind the agents.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/front-desk-agents.html">Front desk agents</a></p></div>
+    <div><h3>RAG and vector retrieval</h3><p>Embeddings, filtered vector search and relevance cut-offs over large catalogues.</p><p class="proof">Shown in: <a href="work/product-discovery.html">Product discovery</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a></p></div>
+    <div><h3>Integrations and authentication</h3><p>Outlook via Microsoft Graph, HubSpot, read-only Google Drive and Gmail, supplier APIs and websites, token-based access.</p><p class="proof">Shown in: <a href="work/vendor-negotiations.html">Vendor negotiations</a>, <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/claims-extraction.html">Claims extraction</a></p></div>
+    <div><h3>AI evaluation and testing</h3><p>Scoring against an answer key, planted mistakes, release gates and tests through a real MCP client.</p><p class="proof">Shown in: <a href="work/claims-extraction.html">Claims extraction</a>, <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/front-desk-agents.html">Front desk agents</a></p></div>
+    <div><h3>Reliability and observability</h3><p>Provider fallback with circuit breakers, retries, tracing, cost per call and redacted logs.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/vendor-negotiations.html">Vendor negotiations</a></p></div>
+    <div><h3>Human-in-the-loop and governance</h3><p>Approval queues, preview-then-confirm, per-user data access and masked figures.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a></p></div>
   </div>
 </div></section>
 

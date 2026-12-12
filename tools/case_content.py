@@ -330,16 +330,18 @@ STACKS = {
                 ("Agent interface", ["MCP server", "6 tools", "Sales playbook resource", "Weekly review prompt", "stdio and Streamable HTTP"], "How Claude reaches the CRM"),
                 ("Agent runtime and orchestration", ["Python"], "Runs the tools and the sales team's business rules"),
                 ("AI models", ["Claude"], "Understands the rep's question and calls the right tool"),
-                ("Data and retrieval", ["HubSpot (live)", "SQLite sample CRM"], "Where every answer comes from")],
+                ("Data and retrieval", ["HubSpot (live)", "SQLite sample CRM"], "Where every answer comes from"),
+                ("Deployment", ["Docker image", "Render deploy with a health check", "Public demo runs read-only", "Bearer token for private deployments"], "How the server is shipped and run")],
         controls_title="Reliability and governance",
         controls=["Tools tagged read-only or data-changing", "Bearer-token access on the hosted endpoint", "Parallel reads, caching and rate-limit retries", "Tool-call logging: time, size, errors", "29 tests through a real MCP client"]),
     "mcp-bigquery": dict(
         layers=[("Integrations", ["Google BigQuery"], "Where the company data lives"),
                 ("Agent interface", ["MCP server", "Named tools: briefing, about, usage"], "A short list of safe actions Claude can call"),
-                ("Agent runtime and orchestration", ["Python", "LangGraph", "FastAPI", "sqlglot SQL validation", "Google Cloud Run (private network)"], "Works out the question, plans, checks and writes the SQL"),
+                ("Agent runtime and orchestration", ["Python", "LangGraph", "FastAPI", "sqlglot SQL validation"], "Works out the question, plans, checks and writes the SQL"),
                 ("AI models", ["OpenAI GPT", "Vertex AI Gemini, a separate route for sensitive answers"], "Understand the question and write the query and answer"),
                 ("Data and retrieval", ["Postgres", "Qdrant"], "Platform data and search"),
-                ("Observability", ["LangSmith tracing"], "Every step can be traced")],
+                ("Observability", ["LangSmith tracing"], "Every step can be traced"),
+                ("Deployment", ["Google Cloud Run", "Private network (VPC)"], "Where the engine runs")],
         controls_title="Reliability and governance",
         controls=["User identity carried on every data request", "Customer figures masked before generation", "Query cost estimated before execution", "Dry-run, plan-only and approval trial modes"]),
     "product-discovery": dict(
@@ -454,6 +456,27 @@ ARCH = {
 }
 
 DEEP = {
+    "back-office-agents": dict(deep=dict(
+        title="Under the hood",
+        intro="The code below is from the working demo I built for this project, not the client's production code. It follows the same design as the production platform.",
+        blocks=[
+            dict(type="code", title="Routing and the fallback chain", items=[
+                ("How a request is routed", "agents/router.py (shortened)", 'ROUTES = {\n    "booking-intake":    "read and classify an inbound email",\n    "itinerary-planner": "build a day-by-day itinerary for a quote",\n    "pre-validation":    "check a quote before operations",\n    "reconciliation":    "match bank receipts to invoices",\n    "contract-review":   "review a supplier contract",\n    "menu-planner":      "plan a dietary-safe group menu",\n    ...\n}\n\nr = llm.generate_json(LLMRequest(task="router.route",\n                                 schema=SCHEMA, ...)).data\nif r["agent"] == "none" or r["agent"] not in self.agents:\n    return Outcome("No agent matched", status="rejected")\nif "quote_no" in args and not self.repo.quote(args["quote_no"]):\n    return Outcome(f"Unknown quote {args[\'quote_no\']}",\n                   status="rejected")',
+                 "The model only chooses an agent from a fixed list, using a JSON schema. Arguments are re-checked against the booking data before anything runs, so a mis-read quote number fails fast."),
+                ("How every model call is made", "core/llm.py (shortened)", 'for provider in self.providers:\n    breaker = self.breakers.get(provider.name)\n    if not breaker.allow():          # provider is down: skip it\n        continue\n    try:\n        result, repaired = self._attempt(provider, req)\n    except (ProviderError, ValueError):\n        breaker.record_failure()     # opens after repeated failures\n        continue                     # fall through to the next provider\n    breaker.record_success()\n    return LLMResult(result, provider.name, ...)\n\nraise AllProvidersFailed(last_error)  # the agent hands it to a person',
+                 "One chain for every agent: providers in order, a circuit breaker per provider, and a person as the last resort. The chain never invents an answer.")]),
+            dict(type="steps", title="Inside one provider attempt", items=[
+                ("Circuit check", "Skip the provider if its circuit is open", "chk"),
+                ("Call with retries", "Backoff, honouring the provider's Retry-After"),
+                ("Parse and validate", "JSON checked against the task's schema"),
+                ("One repair attempt", "The validation errors are sent back once", "ai"),
+                ("Still invalid?", "Count a failure and try the next provider", "chk")],
+                note="After two failures in a row, a provider's circuit opens for 20 seconds, so later requests skip it instead of paying for retries."),
+            dict(type="points", title="Tests and deployment", items=[
+                ("70 automated tests", "The demo's test suite covers the agents, the router, the fallback chain and the console, and runs without any API key."),
+                ("Every call recorded", "Each model call is traced with its provider, tokens, latency and estimated cost, and logs pass through a redaction step for personal data and secrets."),
+                ("Deployed with Docker", "The demo runs as a Docker container behind Caddy, which handles HTTPS certificates automatically."),
+                ("Tested before every deploy", "Every push runs the tests, and the deploy only happens if they pass. The web server configuration is validated first.")])])),
     "claims-extraction": dict(deep=dict(
         title="Under the hood",
         intro="Everything below comes from the open-source repository and its saved run on the sample claim.",
