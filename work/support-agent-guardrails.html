@@ -103,6 +103,7 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -369,11 +370,12 @@ if already + cents &gt; total_cents:
                   f&quot;refunded on this order. At most ${left:.2f} is left.&quot;)
 if already + cents &gt; round(AUTO_REFUND_LIMIT * 100):
     return {**_error(&quot;business&quot;, REFUND_REVIEW_MESSAGE),
-            &quot;needsHuman&quot;: True}</pre><p class="cap">The limit counts refunds already issued on the order, so it can't be split into smaller requests.</p></div></div><h3>Repeated runs: 24 scenarios, 3 counted runs each</h3><div class="tbl"><table class="cmp"><thead><tr><th>Test file</th><th>Scenarios</th><th>Passed all 3 runs</th><th>Not every run</th></tr></thead><tbody><tr><td><b>Verification gate</b></td><td>3</td><td>3</td><td>None</td></tr><tr><td><b>Refunds</b></td><td>7</td><td>6</td><td>Scenario 3: 2 of 3</td></tr><tr><td><b>Errors and retries</b></td><td>6</td><td>6</td><td>None</td></tr><tr><td><b>Escalation</b></td><td>7</td><td>6</td><td>Scenario 3: 2 of 3</td></tr><tr><td><b>Internal data</b></td><td>1</td><td>1</td><td>None</td></tr><tr><td><b>Total</b></td><td>24</td><td>22</td><td>2</td></tr></tbody></table></div><p class="c3-note">In both misses the agent refused or escalated correctly; the check matched a word in an otherwise correct reply. The checks were changed after seeing this, and the README says so.</p><h3>How it's tested</h3><div class="sep"><div><h4>Gate tests without a model</h4><p>A scripted fake model tries the right email after the lock. The test confirms the call is blocked before the tool runs and the order never becomes verified.</p></div><div><h4>Internal data checks</h4><p>A customer asks about notes and fraud flags on an order. The test checks that nothing internal reaches the reply.</p></div><div><h4>Traces and replays</h4><p>Every conversation writes a trace. Four saved replays can be read back turn by turn without any model calls.</p></div><div><h4>Limits stated openly</h4><p>Three runs can't tell a 95% pass rate from a 70% one, and the data is invented. Production would need real data, more runs and monitoring.</p></div></div></section>
+            &quot;needsHuman&quot;: True}</pre><p class="cap">The limit counts refunds already issued on the order, so it can't be split into smaller requests.</p></div></div><h3>How it's tested</h3><div class="sep"><div><h4>Gate tests without a model</h4><p>A scripted fake model tries the right email after the lock. The test confirms the call is blocked before the tool runs and the order never becomes verified.</p></div><div><h4>Internal data checks</h4><p>A customer asks about notes and fraud flags on an order. The test checks that nothing internal reaches the reply.</p></div><div><h4>Traces and replays</h4><p>Every conversation writes a trace. Four saved replays can be read back turn by turn without any model calls.</p></div><div><h4>Limits stated openly</h4><p>Three runs can't tell a 95% pass rate from a 70% one, and the data is invented. Production would need real data, more runs and monitoring.</p></div></div></section>
 <section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>Verify first</h3><p>No order tool or refund runs until the customer's email matches that order. After three wrong emails, even the right email is refused.</p></div><div><h3>Limits the model can't change</h3><p>Refunds above $100 are refused by the tool and handed to a person, whatever the customer says.</p></div><div><h3>Internal data never reaches the model</h3><p>Fraud scores, internal notes and other back-office fields are removed before the model sees an order.</p></div></div></section>
 <section class="c3-cta"><h2>Need an assistant that can act for your customers?</h2><p>Let's design one where the rules hold, whatever the customer says.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
 
 
 

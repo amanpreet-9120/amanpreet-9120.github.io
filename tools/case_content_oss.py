@@ -106,14 +106,6 @@ OSS.append(dict(
                    "Runs before every tool call. After three wrong emails the order is locked, and the gate refuses even the right email."),
                   ("The refund limit", "tools.py (shortened)", 'AUTO_REFUND_LIMIT = 100.00\n\nalready = _refunded.get(order_id, 0)\nif already + cents > total_cents:\n    return _error("business", "That is more than can be "\n                  f"refunded on this order. At most ${left:.2f} is left.")\nif already + cents > round(AUTO_REFUND_LIMIT * 100):\n    return {**_error("business", REFUND_REVIEW_MESSAGE),\n            "needsHuman": True}',
                    "The limit counts refunds already issued on the order, so it can't be split into smaller requests.")]),
-                  dict(type="compare", title="Repeated runs: 24 scenarios, 3 counted runs each", cols=["Test file", "Scenarios", "Passed all 3 runs", "Not every run"], rows=[
-                      ["Verification gate", "3", "3", "None"],
-                      ["Refunds", "7", "6", "Scenario 3: 2 of 3"],
-                      ["Errors and retries", "6", "6", "None"],
-                      ["Escalation", "7", "6", "Scenario 3: 2 of 3"],
-                      ["Internal data", "1", "1", "None"],
-                      ["Total", "24", "22", "2"]],
-                      note="In both misses the agent refused or escalated correctly; the check matched a word in an otherwise correct reply. The checks were changed after seeing this, and the README says so."),
                   dict(type="points", title="How it's tested", items=[
                       ("Gate tests without a model", "A scripted fake model tries the right email after the lock. The test confirms the call is blocked before the tool runs and the order never becomes verified."),
                       ("Internal data checks", "A customer asks about notes and fraud flags on an order. The test checks that nothing internal reaches the reply."),
