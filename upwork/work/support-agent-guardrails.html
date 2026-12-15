@@ -105,6 +105,7 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -277,9 +278,9 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <main><div class="c3">
 <section class="c3-hero"><p class="c3-tag">Customer support · Agentic AI · Open source</p><h1>A support agent that can issue refunds, with the rules enforced in code</h1><p class="c3-sub">An AI support agent looks up orders, tracks parcels and issues refunds. Verification, the refund limit and data access are enforced by code, so a persuasive customer can't talk it around them.</p>
 <p class="c3-client"><b>Type:</b> Open-source project on invented customers and orders</p></section>
-<section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Results</h2>
-<div class="c3-imp"><div class="c3-big"><b>22 of 24</b><span>Scenarios passed in all three runs. In the other two, the agent behaved correctly and the test's check was wrong</span></div>
-<ul class="c3-stats"><li><b>3 of 3</b><span>Runs of a six-message lockout conversation passed</span></li><li><b>$100</b><span>Automatic refund limit, enforced inside the refund tool. A $133.50 request was refused and handed to a person</span></li><li><b>About 40</b><span>Back-office fields on each order, such as fraud score and internal notes, removed before the model sees it</span></li></ul></div>
+<section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What the code guarantees</h2>
+<div class="c3-imp"><div class="c3-big"><b>$100</b><span>The most the agent can refund on its own. Anything above goes to a person with a handoff record, however hard the customer argues</span></div>
+<ul class="c3-stats"><li><b>3 tries</b><span>Wrong emails before an order locks. After that even the right email is refused, so guessing doesn't work</span></li><li><b>0</b><span>Internal fields the model ever sees: fraud scores, internal notes and about 40 other back-office fields are removed in code</span></li><li><b>72 test runs</b><span>24 scenarios run 3 times each, covering verification, refunds, retries, escalation and data leaks</span></li></ul></div>
 </section>
 <section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/support-lockout.jpg" aria-label="Open full size: Locked after three wrong emails"><img src="../../images/work/support-lockout.jpg" alt="A replayed conversation: after the third wrong email the code locks the order, the right email is refused, and another verified order still works." loading="lazy"></a><figcaption><h3>Locked after three wrong emails</h3><p>The code locks the order. Even the right email is refused afterwards.</p></figcaption></figure><figure><a class="pf-zoom" href="../../images/work/support-handoff.jpg" aria-label="Open full size: A refund over the limit, handed to a person"><img src="../../images/work/support-handoff.jpg" alt="A $133.50 refund refused by the tool and handed to a person, with the handoff record split into what the model wrote and what code filled in." loading="lazy"></a><figcaption><h3>A refund over the limit, handed to a person</h3><p>The model writes the issue. Code fills in the customer and the case facts.</p></figcaption></figure></div><p class="c3-note">Replayed from saved traces with no model calls. Click a screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">A support chatbot that can look up orders and issue refunds is only safe if its rules can't be talked around.</p><p class="c3-lead">If "never refund more than $100" lives in the prompt, a persuasive customer can argue the model out of it, and internal data given to the model can leak into a reply.</p></div>
@@ -376,6 +377,7 @@ if already + cents &gt; round(AUTO_REFUND_LIMIT * 100):
 <section class="c3-cta"><h2>Need an assistant that can act for your customers?</h2><p>Let's design one where the rules hold, whatever the customer says.</p><p><b>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</b></p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
 
 
 

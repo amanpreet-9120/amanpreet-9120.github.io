@@ -239,7 +239,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
     <article class="card"><a href="work/support-agent-guardrails.html" tabindex="-1" aria-hidden="true"><img src="../images/support-card.jpg" alt="A replayed support conversation where the code locks an order after three wrong emails" loading="lazy"></a>
       <div class="in"><p class="st"><span class="status s-oss">Open source</span></p><p class="tag">Customer support · Agentic AI · Open source</p><h3><a href="work/support-agent-guardrails.html">Support agent with guardrails</a></h3>
       <p>An AI support agent that looks up orders and issues refunds. Verification, a lockout after three wrong emails, the $100 refund limit and the removal of internal fields are all enforced in code.</p>
-      <p class="res">22 of 24 scenarios passed in all three runs; in the other two the agent was right and the check was wrong</p>
+      <p class="res">Refunds over $100 always go to a person, orders lock after 3 wrong emails, and internal data never reaches the model</p>
       <p class="conn"><b>Connects to:</b> Claude with a JSON schema, a Python agent loop, seven tools, handoff records, traces and replays</p>
       <a class="more" href="work/support-agent-guardrails.html">Read the full case study</a></div></article>
     <article class="card"><a href="work/document-extraction-accuracy.html" tabindex="-1" aria-hidden="true"><img src="../images/extraction-card.jpg" alt="One contract field scored under two instructions, with a fabrication caught by field-level scoring" loading="lazy"></a>
