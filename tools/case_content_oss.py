@@ -154,7 +154,7 @@ OSS.append(dict(
             ("Experiment control", ["Rules frozen in a commit before the test data", "Held-out contracts", "Invoice batches from a seeded generator"], "So results can't be tuned to the answers"),
             ("Code", ["Python"], "Extraction, scoring, routing and reports")],
     controls_title=RC,
-    controls=["Fabrications scored apart from misses", "Every quote checked word for word in its cited section", "Rules frozen before the test documents existed", "Held-out set for the final comparison", "Caveats published with every table"],
+    controls=["Fabrications scored apart from misses", "Every quote checked word for word in its cited section", "Rules frozen before the test documents existed", "Held-out set for the final comparison"],
     deep=dict(title="Under the hood", intro="Every number below comes from the repository's saved runs. Each row is a single run.",
               links=[("View the code on GitHub", GH + "document-extraction-accuracy")],
               blocks=[dict(type="compare", title="Contract extraction, 15 fields per contract", cols=["Set and instruction", "Accuracy", "Fabrication", "Mismatch", "Quotes verified / failed"], rows=[
@@ -246,3 +246,98 @@ OSS.append(dict(
     card_conn="Claude, a Python coordinator with parallel helper agents, a read-only MCP source server, merge and freshness checks in code",
     card_alt="A supplier briefing that lists a failed document and labels unconfirmed and stale figures",
 ))
+
+
+# Presented as methods, not projects: problem-led titles, where each applies, how I'd take it to production,
+# and shorter pages. Sample data is mentioned once, in the note under the results.
+SAMPLE = "Built as an open-source reference on sample data, so anyone can run it and check the results."
+METHODS = {
+    "claude-code-team-workflow": dict(
+        method="How I roll out Claude Code to a team",
+        tag="Method · AI coding tools · Open source",
+        title="How I roll out Claude Code to a team, with rules that hold every time",
+        sub="Team rules, shared tools and safety checks live in the repository, so every developer's Claude Code works the same way, and a hook stops it from touching secrets whatever the prompt says.",
+        meta=("Format", "Open-source reference implementation"),
+        impact_title="What it guarantees",
+        impact=[("Every time", "Edits to secret files are blocked by a hook before the tool runs, whatever the prompt says"),
+                ("One setup", "Shared by the whole team: rules, the test command, a review skill and MCP tools, all in the repository"),
+                ("Read-only", "Code reviews run in a separate agent that can read the code but never change it"),
+                ("Nothing personal", "Secrets and personal settings stay out of git, so nobody's keys get shared")],
+        impact_note=SAMPLE + " The hook's tests and all 40 unit tests pass.",
+        applies=[("Product teams", "The same rules and test command for every developer, so Claude Code behaves the same on every machine."),
+                 ("Regulated and security-minded teams", "Hooks that block edits to secrets and settings, which hold even when a prompt asks otherwise."),
+                 ("Teams with CI", "Headless runs with a read-only review and results a script can check.")],
+        prod=[("Rules written with the team", "Agreed with the people who own the codebase, on the real repository."),
+              ("A fuller set of hooks", "Blocks on destructive commands and production credentials, each with its own tests."),
+              ("Review in CI", "A job that runs the review and fails the build on agreed findings."),
+              ("Approved tools only", "A list of MCP servers and tools reviewed by security, plus a short onboarding guide.")],
+        card_text="Team rules and shared tools in the repository, rules that load only where they apply, a read-only review skill, and a hook that blocks edits to secrets.",
+        card_res="Edits to secrets blocked every time, whatever the prompt says"),
+    "support-agent-guardrails": dict(
+        method="How I stop an agent from being talked into refunds",
+        tag="Method · Customer support AI · Open source",
+        title="How I stop an AI support agent from being talked into refunds",
+        sub="The agent can look up orders and issue refunds, but verification, refund limits and data access are enforced in code, not in the prompt, so a persuasive customer can't argue it out of the rules.",
+        meta=("Format", "Open-source reference implementation"),
+        impact_note=SAMPLE + " Tested over 72 runs: 24 scenarios, 3 times each.",
+        applies=[("E-commerce", "Refunds, returns, address changes and order lookups."),
+                 ("Banking and insurance service desks", "Balance questions, fee reversals and claim status, where a limit or a verification step must hold every time."),
+                 ("Subscription and telecom billing", "Credits and plan changes with a cap per customer.")],
+        prod=[("Real identity checks", "Proper customer verification in place of an email match, plus rate limiting."),
+              ("Monitoring", "Refusals and handoffs tracked, with alerts when they change."),
+              ("A human review queue", "Escalated cases with response targets."),
+              ("Security and audit", "A security and privacy review, and an audit log kept outside the model.")],
+        card_text="An agent that can issue refunds, with verification, a lockout after three wrong emails, a $100 limit and the removal of internal data all enforced in code."),
+    "document-extraction-accuracy": dict(
+        method="How I measure whether extraction makes things up",
+        tag="Method · Document AI · Open source",
+        title="How I measure whether AI document extraction makes things up",
+        sub="A normal accuracy score hides invented values. I score every field on its own, count invented values apart from missing ones, check every quote word for word, and send doubtful values to a person.",
+        meta=("Format", "Open-source reference implementation"),
+        impact_title="What the method catches",
+        impact=[("1 in 60", "An invented clause reference that a normal accuracy score would have hidden, caught by field-by-field scoring"),
+                ("60 / 60", "Fields right on contracts the model had never seen, once worked examples were added"),
+                ("9 of 12", "Damaged invoice numbers sent to a person by rules fixed before the test began"),
+                ("Rejected", "A confidence threshold that worked once and failed the second time, so it isn't trusted")],
+        impact_note=SAMPLE + " Each result is a single run on a small set of contracts and invoices.",
+        applies=[("Law firms", "Key contract terms such as governing law, termination and notice periods, with the clause cited so a lawyer can check it."),
+                 ("Finance and accounts payable", "Invoice numbers, totals and dates, with doubtful ones sent to a person before payment."),
+                 ("Insurance and onboarding", "Fields from forms and statements, where an invented value is worse than a blank.")],
+        prod=[("The client's own documents", "Scans, tables and several languages, in the formats the business really receives."),
+              ("Answer keys from the client's experts", "A larger test set, approved by the people who know the documents."),
+              ("Repeated runs", "So a one- or two-field difference isn't mistaken for progress."),
+              ("Outside checks and a review screen", "Matching against purchase orders and supplier records, and tracking how often reviewers overrule the model.")],
+        card_text="Every field scored on its own, invented values counted apart from missing ones, every quote checked word for word, and doubtful values sent to a person.",
+        card_res="Catches the invented values a normal accuracy score hides"),
+    "multi-agent-research-briefing": dict(
+        method="How I make a briefing say what it couldn't check",
+        tag="Method · Multi-agent AI · Open source",
+        title="How I make an AI research briefing say what it couldn't check",
+        sub="One agent per supplier reads that supplier's documents, code merges what they find and labels how current each figure is, and the briefing says plainly which sources failed instead of filling the gaps.",
+        meta=("Format", "Open-source reference implementation"),
+        impact_title="What it guarantees",
+        impact=[("Every gap", "Named in the briefing: a failed source says \"could not be checked\", never a guess"),
+                ("Side by side", "Conflicting figures are shown with their sources; the model doesn't pick one"),
+                ("Dated", "Every figure carries its age: current up to 90 days, ageing to 180, stale after that"),
+                ("16 / 16", "Briefing checks passed even with a source document failing")],
+        impact_note=SAMPLE + " The merge, failure and resume checks run without a model.",
+        applies=[("Procurement and vendor selection", "Rates, contracts and performance reports from several suppliers, side by side."),
+                 ("Market and competitor research", "Findings pulled from reports of different ages."),
+                 ("Due diligence", "A briefing that clearly separates confirmed facts from figures that couldn't be checked.")],
+        prod=[("Real sources", "Live databases, web pages and PDFs, not a fixed document library."),
+              ("Access control", "Each user sees only the sources they're allowed to see."),
+              ("Citations", "Every figure in the briefing links to where it came from."),
+              ("Limits and alerts", "Cost and time limits per run, and alerts when a source starts failing.")],
+        card_text="One agent per supplier, merging and freshness checks in code, and a briefing that separates \"not found\" from \"could not be checked\".",
+        card_res="Every gap and conflict shown, never filled in with a guess"),
+}
+for _p in OSS:
+    _m = METHODS[_p["slug"]]
+    _p.update(_m)
+    _p["card"] = _m["method"]
+    _p["fig_note"] = "Real output from the repository. Click a screen to see it full size."
+    _p["deep"] = dict(_p["deep"], title="The numbers behind it" if _p["slug"] == "document-extraction-accuracy" else "A look at the code",
+                      blocks=_p["deep"]["blocks"][:1])
+    _p["safe_title"] = "The guardrails"
+    _p["cta_title"] = "Want this in your own system?"
+    _p["cta_text"] = "Let's talk about applying the same approach to your data and your team."

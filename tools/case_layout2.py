@@ -153,6 +153,8 @@ body{background:#F8F8F5}
 .c3-safe div{border-top:2px solid #0E7C6B;padding-top:18px}
 .c3-safe h3{font-size:19px;margin:0 0 8px}
 .c3-safe p{margin:0;font-size:16.5px;line-height:1.6;color:#3A4757}
+.c3-safe.c3-two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.c3-safe.c3-two{grid-template-columns:1fr}}
 .c3-cta{margin:104px 0 0;padding:64px 0 80px;border-top:1px solid #DDE3E1}
 .c3-cta h2{font-size:clamp(26px,2.8vw,34px);letter-spacing:-0.02em;margin:0}
 .c3-cta p{margin:12px 0 0;font-size:18px;line-height:1.6;color:#3A4757;max-width:640px}
@@ -497,12 +499,17 @@ def render(p, img, cta):
                 body = f'<div class="tbl"><table><thead><tr><th>{b["cols"][0]}</th><th>{b["cols"][1]}</th><th>{b["cols"][2]}</th></tr></thead><tbody>{rows}</tbody></table></div>'
             else:  # points
                 body = '<div class="sep">' + "".join(f"<div><h4>{a}</h4><p>{t}</p></div>" for a, t in b["items"]) + "</div>"
-            note = f'<p class="c3-note">{b["note"]}</p>' if b.get("note") else ""
-            parts.append(h + body + note)
+            bnote = f'<p class="c3-note">{b["note"]}</p>' if b.get("note") else ""
+            parts.append(h + body + bnote)
         lk = "".join(f'<a class="c3-link" href="{h}">{l}</a>' for l, h in dp.get("links", []))
         deep_html = (f'<section class="c3-sec c3-deep"><h2>{dp["title"]}</h2><p class="c3-lead">{dp["intro"]}</p>'
                      + (f'<p class="c3-links">{lk}</p>' if lk else "") + "".join(parts) + "</section>")
     problem = "".join(f'<p class="c3-lead">{x}</p>' for x in p["problem"])
+    extra = ""
+    if p.get("applies"):
+        extra += '<section class="c3-sec"><h2>Where this applies</h2><div class="c3-safe">' + "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in p["applies"]) + "</div></section>"
+    if p.get("prod"):
+        extra += '<section class="c3-sec"><h2>How I\'d take it to production</h2><div class="c3-safe c3-two">' + "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in p["prod"]) + "</div></section>"
     if cta[2]:
         btn = f'<a href="{cta[2]}">{cta[3]}</a>'
     else:
@@ -522,7 +529,7 @@ def render(p, img, cta):
 {agents_html}
 <div class="c3-tech"><h3>Technology stack</h3>{stack_html}</div></section>
 {deep_html}
-<section class="c3-sec"><h2>{p.get('safe_title', 'AI guardrails')}</h2><div class="c3-safe">{safe}</div></section>
+{extra}<section class="c3-sec"><h2>{p.get('safe_title', 'AI guardrails')}</h2><div class="c3-safe">{safe}</div></section>
 <section class="c3-cta"><h2>{cta[0]}</h2><p>{cta[1]}</p>{btn}</section>
 </div>"""
 

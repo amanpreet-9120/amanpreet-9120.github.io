@@ -104,6 +104,9 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
+
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -253,6 +256,8 @@ body{background:#F8F8F5}
 .c3-safe div{border-top:2px solid #0E7C6B;padding-top:18px}
 .c3-safe h3{font-size:19px;margin:0 0 8px}
 .c3-safe p{margin:0;font-size:16.5px;line-height:1.6;color:#3A4757}
+.c3-safe.c3-two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.c3-safe.c3-two{grid-template-columns:1fr}}
 .c3-cta{margin:104px 0 0;padding:64px 0 80px;border-top:1px solid #DDE3E1}
 .c3-cta h2{font-size:clamp(26px,2.8vw,34px);letter-spacing:-0.02em;margin:0}
 .c3-cta p{margin:12px 0 0;font-size:18px;line-height:1.6;color:#3A4757;max-width:640px}
@@ -279,7 +284,7 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Results</h2>
 <div class="c3-imp"><div class="c3-big"><b>354 / 360</b><span>Values correct. The other 6 are on a scanned form the offline parser can't read, so they were flagged for a person, not guessed</span></div>
 <ul class="c3-stats"><li><b>0</b><span>Values read wrong</span></li><li><b>6 of 7</b><span>Planted mistakes caught. The one missed is on the unreadable scan</span></li><li><b>0</b><span>False alarms</span></li></ul></div>
-<p class="c3-note">In both modes, payments come from a CSV and photo dates from the image metadata, read by code with no AI.</p></section>
+<p class="c3-foot">Scored against an answer key on the fictional sample claim, using the offline parser that runs without an API key. In live mode Claude also reads the scan; that mode hasn't been scored on this sample yet.</p></section>
 <section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/claims.jpg" aria-label="Open full size: A claim file, checked"><img src="../images/work/claims.jpg" alt="The claims review page: the documents that arrived, the steps the pipeline took, and seven issues held for a person." loading="lazy"></a><figcaption><h3>A claim file, checked</h3><p>What arrived, what the pipeline did, and the issues it held for a person.</p></figcaption></figure></div><p class="c3-note">Fictional sample data. Click the screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">A claim file mixes long estimates, policies, reports, scanned forms, photos and ledgers, and mistakes like wrong line maths or a deductible applied twice are easy to miss by hand.</p><p class="c3-lead">A wrong number sent to a carrier is costly, so every figure needs a source a person can check.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">A pipeline where Claude reads every document, every value comes back with the page and exact text it came from, and code checks the maths, dates, limits and deductible. The package stays a draft until a reviewer approves it.</p></div></section>
@@ -375,6 +380,9 @@ Checked by code, not by the model.</pre></div></div><p class="c3-note">Real outp
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
+
 
 
 

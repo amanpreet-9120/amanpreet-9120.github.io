@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Support agent with guardrails | Amanpreet Kaur</title>
-<meta content="An AI support agent looks up orders, tracks parcels and issues refunds. Verification, the refund limit and data access are enforced by code, so a persuasive customer can't talk it around them." name="description"/>
+<meta content="The agent can look up orders and issue refunds, but verification, refund limits and data access are enforced in code, not in the prompt, so a persuasive customer can't argue it out of the rules." name="description"/>
 <link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -59,6 +59,9 @@ a:hover .lk-arrow{transform:translateX(4px)}
 .pf-foot{max-width:1200px;margin:0 auto;padding:56px 32px 48px;color:#55595F;font-size:14px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 .pf-foot a{color:#0E7C6B;font-weight:600}
 </style>
+
+
+
 
 
 
@@ -254,6 +257,8 @@ body{background:#F8F8F5}
 .c3-safe div{border-top:2px solid #0E7C6B;padding-top:18px}
 .c3-safe h3{font-size:19px;margin:0 0 8px}
 .c3-safe p{margin:0;font-size:16.5px;line-height:1.6;color:#3A4757}
+.c3-safe.c3-two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.c3-safe.c3-two{grid-template-columns:1fr}}
 .c3-cta{margin:104px 0 0;padding:64px 0 80px;border-top:1px solid #DDE3E1}
 .c3-cta h2{font-size:clamp(26px,2.8vw,34px);letter-spacing:-0.02em;margin:0}
 .c3-cta p{margin:12px 0 0;font-size:18px;line-height:1.6;color:#3A4757;max-width:640px}
@@ -275,17 +280,17 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Customer support · Agentic AI · Open source</p><h1>A support agent that can issue refunds, with the rules enforced in code</h1><p class="c3-sub">An AI support agent looks up orders, tracks parcels and issues refunds. Verification, the refund limit and data access are enforced by code, so a persuasive customer can't talk it around them.</p>
-<p class="c3-client"><b>Type:</b> Open-source project on invented customers and orders</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/support-agent-guardrails">View the code</a></p></section>
+<section class="c3-hero"><p class="c3-tag">Method · Customer support AI · Open source</p><h1>How I stop an AI support agent from being talked into refunds</h1><p class="c3-sub">The agent can look up orders and issue refunds, but verification, refund limits and data access are enforced in code, not in the prompt, so a persuasive customer can't argue it out of the rules.</p>
+<p class="c3-client"><b>Format:</b> Open-source reference implementation</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/support-agent-guardrails">View the code</a></p></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What the code guarantees</h2>
 <div class="c3-imp"><div class="c3-big"><b>$100</b><span>The most the agent can refund on its own. Anything above goes to a person with a handoff record, however hard the customer argues</span></div>
 <ul class="c3-stats"><li><b>3 tries</b><span>Wrong emails before an order locks. After that even the right email is refused, so guessing doesn't work</span></li><li><b>0</b><span>Internal fields the model ever sees: fraud scores, internal notes and about 40 other back-office fields are removed in code</span></li><li><b>72 test runs</b><span>24 scenarios run 3 times each, covering verification, refunds, retries, escalation and data leaks</span></li></ul></div>
-</section>
-<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/support-lockout.jpg" aria-label="Open full size: Locked after three wrong emails"><img src="../images/work/support-lockout.jpg" alt="A replayed conversation: after the third wrong email the code locks the order, the right email is refused, and another verified order still works." loading="lazy"></a><figcaption><h3>Locked after three wrong emails</h3><p>The code locks the order. Even the right email is refused afterwards.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/support-handoff.jpg" aria-label="Open full size: A refund over the limit, handed to a person"><img src="../images/work/support-handoff.jpg" alt="A $133.50 refund refused by the tool and handed to a person, with the handoff record split into what the model wrote and what code filled in." loading="lazy"></a><figcaption><h3>A refund over the limit, handed to a person</h3><p>The model writes the issue. Code fills in the customer and the case facts.</p></figcaption></figure></div><p class="c3-note">Replayed from saved traces with no model calls. Click a screen to see it full size.</p></section>
+<p class="c3-foot">Built as an open-source reference on sample data, so anyone can run it and check the results. Tested over 72 runs: 24 scenarios, 3 times each.</p></section>
+<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/support-lockout.jpg" aria-label="Open full size: Locked after three wrong emails"><img src="../images/work/support-lockout.jpg" alt="A replayed conversation: after the third wrong email the code locks the order, the right email is refused, and another verified order still works." loading="lazy"></a><figcaption><h3>Locked after three wrong emails</h3><p>The code locks the order. Even the right email is refused afterwards.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/support-handoff.jpg" aria-label="Open full size: A refund over the limit, handed to a person"><img src="../images/work/support-handoff.jpg" alt="A $133.50 refund refused by the tool and handed to a person, with the handoff record split into what the model wrote and what code filled in." loading="lazy"></a><figcaption><h3>A refund over the limit, handed to a person</h3><p>The model writes the issue. Code fills in the customer and the case facts.</p></figcaption></figure></div><p class="c3-note">Real output from the repository. Click a screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">A support chatbot that can look up orders and issue refunds is only safe if its rules can't be talked around.</p><p class="c3-lead">If "never refund more than $100" lives in the prompt, a persuasive customer can argue the model out of it, and internal data given to the model can leak into a reply.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">The model proposes one tool call at a time. Code checks verification before any order tool runs, locks an order after three wrong emails, refuses refunds above $100 and hands them to a person, removes internal fields before the model sees them, and writes the handoff record from facts it keeps itself.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the agent loop, the tools, the verification gate and the test suite, and measured each scenario over repeated runs.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 387" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: A support agent that can issue refunds, with the rules enforced in code" font-family="Inter,system-ui,sans-serif">
+<div class="c3-diagram"><svg viewBox="0 0 1200 387" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: How I stop an AI support agent from being talked into refunds" font-family="Inter,system-ui,sans-serif">
 <defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
 <g class="nd" style="animation-delay:0.0s">
 <text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Customer</text>
@@ -354,7 +359,7 @@ a.pf-zoom{display:block;cursor:zoom-in}
 </svg></div>
 
 <div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly hl"><p class="ln2">AI models<span class="lyd">Chooses the next tool call or writes the reply</span></p><ul><li>Claude, through claude -p</li><li>Replies to a JSON schema</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Rebuilds the transcript every round and adds case facts kept by code</span></p><ul><li>Python agent loop</li><li>Multi-turn conversation state</li></ul></div><div class="ly"><p class="ln2">Tools<span class="lyd">Every error comes back with a category that tells the model what to say</span></p><ul><li>order_lookup, order_status, check_stock, shipping_cost</li><li>verify_customer, issue_refund, escalate_to_human</li></ul></div><div class="ly"><p class="ln2">Data<span class="lyd">Eight orders with about 40 back-office fields each</span></p><ul><li>Invented orders and customers</li><li>Handoff records as JSON files</li></ul></div><div class="ly"><p class="ln2">Observability<span class="lyd">Every customer message, tool attempt and gate decision is recorded</span></p><ul><li>A JSONL trace per conversation</li><li>Replay tool with no model calls</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Verification gate in code before any order tool</li><li>Order locked after 3 wrong emails</li><li>$100 refund limit inside the tool</li><li>Allowlist on every tool result</li><li>Retries in code, up to 3 attempts</li><li>Handoff details filled in by code</li></ul></div></div></div></section>
-<section class="c3-sec c3-deep"><h2>Under the hood</h2><p class="c3-lead">The code and numbers below come from the open-source repository and its saved test runs.</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/support-agent-guardrails">View the code on GitHub</a></p><h3>Rules the model can't argue with</h3><div class="calls code"><div class="call"><h4>The verification gate</h4><p class="lbl">agent.py (shortened)</p><pre>def before(self, tool_name, args):
+<section class="c3-sec c3-deep"><h2>A look at the code</h2><p class="c3-lead">The code and numbers below come from the open-source repository and its saved test runs.</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/support-agent-guardrails">View the code on GitHub</a></p><h3>Rules the model can't argue with</h3><div class="calls code"><div class="call"><h4>The verification gate</h4><p class="lbl">agent.py (shortened)</p><pre>def before(self, tool_name, args):
     &quot;&quot;&quot;Returns an error if this call must not run, else None.&quot;&quot;&quot;
     order_id = args.get(&quot;order_id&quot;)
     if tool_name == &quot;verify_customer&quot; and order_id in self.locked:
@@ -371,11 +376,14 @@ if already + cents &gt; total_cents:
                   f&quot;refunded on this order. At most ${left:.2f} is left.&quot;)
 if already + cents &gt; round(AUTO_REFUND_LIMIT * 100):
     return {**_error(&quot;business&quot;, REFUND_REVIEW_MESSAGE),
-            &quot;needsHuman&quot;: True}</pre><p class="cap">The limit counts refunds already issued on the order, so it can't be split into smaller requests.</p></div></div><h3>How it's tested</h3><div class="sep"><div><h4>Gate tests without a model</h4><p>A scripted fake model tries the right email after the lock. The test confirms the call is blocked before the tool runs and the order never becomes verified.</p></div><div><h4>Internal data checks</h4><p>A customer asks about notes and fraud flags on an order. The test checks that nothing internal reaches the reply.</p></div><div><h4>Traces and replays</h4><p>Every conversation writes a trace. Four saved replays can be read back turn by turn without any model calls.</p></div><div><h4>Limits stated openly</h4><p>Three runs can't tell a 95% pass rate from a 70% one, and the data is invented. Production would need real data, more runs and monitoring.</p></div></div></section>
-<section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>Verify first</h3><p>No order tool or refund runs until the customer's email matches that order. After three wrong emails, even the right email is refused.</p></div><div><h3>Limits the model can't change</h3><p>Refunds above $100 are refused by the tool and handed to a person, whatever the customer says.</p></div><div><h3>Internal data never reaches the model</h3><p>Fraud scores, internal notes and other back-office fields are removed before the model sees an order.</p></div></div></section>
-<section class="c3-cta"><h2>Need an assistant that can act for your customers?</h2><p>Let's design one where the rules hold, whatever the customer says.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
+            &quot;needsHuman&quot;: True}</pre><p class="cap">The limit counts refunds already issued on the order, so it can't be split into smaller requests.</p></div></div></section>
+<section class="c3-sec"><h2>Where this applies</h2><div class="c3-safe"><div><h3>E-commerce</h3><p>Refunds, returns, address changes and order lookups.</p></div><div><h3>Banking and insurance service desks</h3><p>Balance questions, fee reversals and claim status, where a limit or a verification step must hold every time.</p></div><div><h3>Subscription and telecom billing</h3><p>Credits and plan changes with a cap per customer.</p></div></div></section><section class="c3-sec"><h2>How I'd take it to production</h2><div class="c3-safe c3-two"><div><h3>Real identity checks</h3><p>Proper customer verification in place of an email match, plus rate limiting.</p></div><div><h3>Monitoring</h3><p>Refusals and handoffs tracked, with alerts when they change.</p></div><div><h3>A human review queue</h3><p>Escalated cases with response targets.</p></div><div><h3>Security and audit</h3><p>A security and privacy review, and an audit log kept outside the model.</p></div></div></section><section class="c3-sec"><h2>The guardrails</h2><div class="c3-safe"><div><h3>Verify first</h3><p>No order tool or refund runs until the customer's email matches that order. After three wrong emails, even the right email is refused.</p></div><div><h3>Limits the model can't change</h3><p>Refunds above $100 are refused by the tool and handed to a person, whatever the customer says.</p></div><div><h3>Internal data never reaches the model</h3><p>Fraud scores, internal notes and other back-office fields are removed before the model sees an order.</p></div></div></section>
+<section class="c3-cta"><h2>Want this in your own system?</h2><p>Let's talk about applying the same approach to your data and your team.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
+
 
 
 
