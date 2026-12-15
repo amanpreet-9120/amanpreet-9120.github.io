@@ -124,12 +124,28 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 .mix{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .caps .proof{margin:10px 0 0;font-size:14.5px;color:var(--muted)}
 .caps .proof a{color:var(--teal);font-weight:600}
+.tcar{position:relative;margin-top:36px}
+.ttrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
+.ttrack::-webkit-scrollbar{display:none}
+.ttrack figure{flex:0 0 calc((100% - 20px)/2);scroll-snap-align:start;margin:0;background:var(--ink);color:#E4E4E0;border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.ttrack blockquote{margin:0;font-size:17px;line-height:1.65}
+.ttrack figcaption{margin-top:auto;color:#A9ADB3;font-size:14.5px}
+.tnav{display:flex;align-items:center;gap:14px;margin-top:20px}
+.tnav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.tnav button:hover:not(:disabled){border-color:var(--teal);color:var(--teal)}
+.tnav button:disabled{opacity:.35;cursor:default}
+.tnav button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.tdots{display:flex;gap:8px;margin-left:6px}
+.tdots span{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tdots span.on{background:var(--teal)}
+@media (max-width:760px){.ttrack figure{flex-basis:100%;padding:26px}}
+@media (prefers-reduced-motion:reduce){.ttrack{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="name" href="#top">Amanpreet Kaur</a>
-  <nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#reviews">Reviews</a></nav>
+  <nav aria-label="Sections"><a href="#testimonials">Testimonials</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a></nav>
   <a class="btn primary" href="Amanpreet-Kaur-CV.pdf" download>Download CV</a>
 </div></header>
 
@@ -153,6 +169,19 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   <div><b>15+</b><span>Law firms brought onto AI workflows at Microsoft</span></div>
   <div><b>~400 h</b><span>Staff hours saved a month for one client</span></div>
 </div></div>
+
+<section id="testimonials"><div class="wrap">
+  <h2>Client testimonials</h2>
+  <div class="tcar" role="region" aria-roledescription="carousel" aria-label="Client testimonials">
+    <div class="ttrack" tabindex="0">
+      <figure><blockquote>“One of Amanpreet's greatest strengths is her ability to bridge the gap between complex AI concepts and practical business outcomes… She was able to assess requirements, identify the most appropriate AI approaches, and design scalable, maintainable solutions rather than simply following technology trends.”</blockquote><figcaption>Client, embedded AI lead role · 8 months</figcaption></figure>
+      <figure><blockquote>“She brought clarity, technical rigor, and execution thoroughness to our startup… highly recommend.”</blockquote><figcaption>Founder, women's health app</figcaption></figure>
+      <figure><blockquote>“Aman helped our firm across multiple projects. She was a great communicator and added value on all our client calls.”</blockquote><figcaption>Consulting firm · 700+ hours</figcaption></figure>
+      <figure><blockquote>“Supported a large number of stakeholders on complex projects in support of Microsoft's responsible AI campaigns… I would work with Amanpreet again without hesitation.”</blockquote><figcaption>Manager, Microsoft</figcaption></figure>
+    </div>
+    <div class="tnav"><button class="tprev" type="button" aria-label="Previous testimonial">←</button><button class="tnext" type="button" aria-label="Next testimonial">→</button><div class="tdots" aria-hidden="true"></div></div>
+  </div>
+</div></section>
 
 <section id="work"><div class="wrap">
   <h2>AI systems I've built</h2>
@@ -276,15 +305,6 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   </div>
 </div></section>
 
-<section id="reviews"><div class="wrap">
-  <h2>What people say</h2>
-  <div class="reviews">
-    <figure><blockquote>“One of Amanpreet's greatest strengths is her ability to bridge the gap between complex AI concepts and practical business outcomes… She was able to assess requirements, identify the most appropriate AI approaches, and design scalable, maintainable solutions rather than simply following technology trends.”</blockquote><figcaption>Client, embedded AI lead role · 8 months</figcaption></figure>
-    <figure><blockquote>“She brought clarity, technical rigor, and execution thoroughness to our startup… highly recommend.”</blockquote><figcaption>Founder, women's health app</figcaption></figure>
-    <figure><blockquote>“Aman helped our firm across multiple projects. She was a great communicator and added value on all our client calls.”</blockquote><figcaption>Consulting firm · 700+ hours</figcaption></figure>
-    <figure><blockquote>“Supported a large number of stakeholders on complex projects in support of Microsoft's responsible AI campaigns… I would work with Amanpreet again without hesitation.”</blockquote><figcaption>Manager, Microsoft</figcaption></figure>
-  </div>
-</div></section>
 
 <div class="wrap"><div class="contact" id="contact">
   <div><h2>Let's talk</h2><p>The best way to reach me is on LinkedIn. Tell me about your project and I'll tell you honestly whether AI is worth building for it.</p></div>
@@ -295,5 +315,15 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 </main>
 
 <footer><div class="wrap">© 2026 Amanpreet Kaur · Gurgaon, India</div></footer>
+<script>
+(function(){var t=document.querySelector('.ttrack');if(!t)return;var p=document.querySelector('.tprev'),n=document.querySelector('.tnext'),d=document.querySelector('.tdots'),f=t.querySelectorAll('figure');
+function per(){return Math.max(1,Math.round(t.clientWidth/f[0].getBoundingClientRect().width))}
+function pages(){return Math.max(1,f.length-per()+1)}
+function idx(){return Math.round(t.scrollLeft/(f[0].getBoundingClientRect().width+20))}
+function draw(){var k=pages(),i=Math.min(idx(),k-1);d.innerHTML='';for(var j=0;j<k;j++){var s=document.createElement('span');if(j===i)s.className='on';d.appendChild(s)}p.disabled=i<=0;n.disabled=i>=k-1}
+function go(dir){t.scrollBy({left:dir*(f[0].getBoundingClientRect().width+20)})}
+p.addEventListener('click',function(){go(-1)});n.addEventListener('click',function(){go(1)});
+t.addEventListener('scroll',function(){window.requestAnimationFrame(draw)});window.addEventListener('resize',draw);draw();})();
+</script>
 </body>
 </html>
