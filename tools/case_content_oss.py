@@ -308,7 +308,7 @@ METHODS = {
               ("Repeated runs", "So a one- or two-field difference isn't mistaken for progress."),
               ("Outside checks and a review screen", "Matching against purchase orders and supplier records, and tracking how often reviewers overrule the model.")],
         card_text="Every field scored on its own, invented values counted apart from missing ones, every quote checked word for word, and doubtful values sent to a person.",
-        card_res="Catches the invented values a normal accuracy score hides"),
+        card_res="Measures hallucinated, missing and incorrect values separately"),
     "multi-agent-research-briefing": dict(
         method="How I make a briefing say what it couldn't check",
         tag="Method · Multi-agent AI · Open source",
@@ -329,7 +329,7 @@ METHODS = {
               ("Citations", "Every figure in the briefing links to where it came from."),
               ("Limits and alerts", "Cost and time limits per run, and alerts when a source starts failing.")],
         card_text="One agent per supplier, merging and freshness checks in code, and a briefing that separates \"not found\" from \"could not be checked\".",
-        card_res="Every gap and conflict shown, never filled in with a guess"),
+        card_res="Missing evidence and conflicting sources explicitly surfaced"),
 }
 for _p in OSS:
     _m = METHODS[_p["slug"]]
@@ -360,7 +360,7 @@ GENERIC = {
         solution="Team rules, scoped instructions and shared tools live in the repository. Anything that must always hold is a hook that checks each action before it runs, so it doesn't depend on the prompt.",
         built="I designed the setup, the scoped rules, the read-only review and the hooks, and tested the hooks directly with sample actions.",
         card_text="Shared rules and tools in the repository, instructions that load only where they apply, read-only code reviews, and hooks that block access to secrets.",
-        card_res="Secrets protected on every action, not just when the prompt says so",
+        card_res="Secrets blocked through code-enforced access controls",
         arch_ai=("AI coding assistant", "Proposes an action")),
     "support-agent-guardrails": dict(
         method="Guardrails for agents that act for customers",
@@ -375,7 +375,7 @@ GENERIC = {
                  "Limits written in a prompt can be argued away, and internal data given to a model can leak into a reply."],
         solution="The model only proposes actions. Code checks verification first, locks accounts after repeated failures, refuses anything over a limit and hands it to a person, removes internal fields before the model sees them, and writes the handoff record from facts it keeps itself.",
         card_text="An agent that can take real actions, with verification, lockouts, spending limits and the removal of internal data all enforced in code.",
-        card_res="Limits and verification hold, however the customer argues",
+        card_res="Business rules enforced independently of model instructions",
         safe=[("Verify first", "No account data or action until the customer is verified. Repeated failures lock the account."),
               ("Limits the model can't change", "Anything over a limit is refused in code and handed to a person."),
               ("Internal data never reaches the model", "Back-office fields are removed before the model sees a record.")]),
@@ -393,7 +393,7 @@ GENERIC = {
                  "An invented value is worse than a missing one, because people trust a field that is filled in."],
         solution="Fields that may be absent are allowed to be empty. Scoring separates invented, mismatched and missing values, code checks every quote against the source, and the rules for routing doubtful values to a person are fixed before any test data is created.",
         card_text="Invented values scored separately from missing ones, every quote checked against the source, and doubtful values routed to a person.",
-        card_res="Catches the invented values a normal accuracy score hides",
+        card_res="Measures hallucinated, missing and incorrect values separately",
         nodeep=True),
     "multi-agent-research-briefing": dict(
         method="Multi-agent research with traceable sources",
@@ -407,7 +407,7 @@ GENERIC = {
         problem=["Comparing options means reading many documents, some out of date, some unreadable and some contradicting each other.",
                  "A model asked to summarise them in one go will quietly fill the gaps, and the reader can't tell a checked fact from a guess."],
         card_text="One agent per source group, merging and freshness checks in code, and a briefing that separates \"not found\" from \"could not be checked\".",
-        card_res="Every gap and conflict shown, never filled in with a guess"),
+        card_res="Missing evidence and conflicting sources explicitly surfaced"),
 }
 for _p in OSS:
     _g = dict(GENERIC[_p["slug"]])

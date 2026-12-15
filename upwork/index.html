@@ -118,6 +118,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 .card .st{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .s-prod{background:#E6F2EF;color:#0E7C6B}.s-oss{background:#E8EEF7;color:#24446E}.s-build{background:#FFF4E0;color:#8A5A00}
 .mix{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+#methods .kick{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--teal)}
 .methods{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:28px}
 .methods article{border:1px solid var(--line);border-radius:14px;background:#fff;padding:24px 26px;display:flex;flex-direction:column}
 .methods .mtag{margin:0;font-size:13.5px;font-weight:600;color:var(--teal)}
@@ -282,27 +283,28 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 </div></section>
 
 <section id="methods"><div class="wrap">
-  <h2>Reusable AI patterns</h2>
-  <p class="intro">Patterns I apply across projects, each published as open-source code you can run and check.</p>
+  <p class="kick">Reusable AI patterns</p>
+  <h2>How I make AI agents safe and reliable</h2>
+  <p class="intro">Practical engineering patterns I use to make AI systems secure, predictable and reliable in production. Each pattern is backed by working, open-source code you can inspect and run.</p>
   <div class="methods">
     <article><p class="mtag">AI coding assistants</p><h3><a href="work/claude-code-team-workflow.html">Team setup for AI coding assistants</a></h3>
       <p>Shared rules and tools in the repository, instructions that load only where they apply, read-only code reviews, and hooks that block access to secrets.</p>
-      <p class="res">Secrets protected on every action, not just when the prompt says so</p>
+      <p class="res">Secrets blocked through code-enforced access controls</p>
       <p class="conn"><b>Applies to:</b> Product teams, Regulated and security-minded teams, Teams with CI</p>
       <a class="more" href="work/claude-code-team-workflow.html">See how it works</a></article>
     <article><p class="mtag">Customer-facing agents</p><h3><a href="work/support-agent-guardrails.html">Guardrails for agents that act for customers</a></h3>
       <p>An agent that can take real actions, with verification, lockouts, spending limits and the removal of internal data all enforced in code.</p>
-      <p class="res">Limits and verification hold, however the customer argues</p>
+      <p class="res">Business rules enforced independently of model instructions</p>
       <p class="conn"><b>Applies to:</b> E-commerce, Banking and insurance service desks, Subscription and telecom billing</p>
       <a class="more" href="work/support-agent-guardrails.html">See how it works</a></article>
     <article><p class="mtag">Document AI</p><h3><a href="work/document-extraction-accuracy.html">Accuracy testing for document extraction</a></h3>
       <p>Invented values scored separately from missing ones, every quote checked against the source, and doubtful values routed to a person.</p>
-      <p class="res">Catches the invented values a normal accuracy score hides</p>
+      <p class="res">Measures hallucinated, missing and incorrect values separately</p>
       <p class="conn"><b>Applies to:</b> Law firms, Finance and accounts payable, Insurance and onboarding</p>
       <a class="more" href="work/document-extraction-accuracy.html">See how it works</a></article>
     <article><p class="mtag">Multi-agent AI</p><h3><a href="work/multi-agent-research-briefing.html">Multi-agent research with traceable sources</a></h3>
       <p>One agent per source group, merging and freshness checks in code, and a briefing that separates "not found" from "could not be checked".</p>
-      <p class="res">Every gap and conflict shown, never filled in with a guess</p>
+      <p class="res">Missing evidence and conflicting sources explicitly surfaced</p>
       <p class="conn"><b>Applies to:</b> Procurement and vendor selection, Market and competitor research, Due diligence</p>
       <a class="more" href="work/multi-agent-research-briefing.html">See how it works</a></article>
   </div>

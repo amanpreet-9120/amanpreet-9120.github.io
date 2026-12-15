@@ -43,7 +43,7 @@ def clean(html):
     html = re.sub(r'<div[^>]*id="pf-lb"[^>]*>.*?</div>', "", html, flags=re.S)
     html = re.sub(r"<script>\s*\(function\(\)\{var lb=.*?</script>", "", html, flags=re.S)
     html = re.sub(r'<script id="c3js">.*?</script>', "", html, flags=re.S)
-    return html
+    return re.sub(r"\n{3,}", "\n\n", html)  # removed blocks leave blank lines behind
 
 
 def build(p, version):
