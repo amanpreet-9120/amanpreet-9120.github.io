@@ -131,6 +131,17 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 .methods .conn{font-size:14px;color:var(--muted)}.methods .conn b{color:var(--ink);font-weight:600}
 .methods a.more{margin-top:auto;padding-top:14px;font-weight:600;font-size:15px;text-decoration:none}
 @media (max-width:760px){.methods{grid-template-columns:1fr}}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.svc{display:block;border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:#fff;text-decoration:none;color:inherit;transition:border-color .2s}
+.svc:hover{border-color:var(--teal)}
+.svc h3{font-size:17.5px;line-height:1.3;margin:0;color:var(--ink)}
+.svc p{margin:8px 0 0;color:var(--body);font-size:15px;line-height:1.5}
+.tech{margin-top:24px;border-top:1px solid var(--line)}
+.tech div{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tech b{color:var(--ink);font-weight:600}
+.tech span{color:var(--body)}
+@media (max-width:900px){.svcs{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.svcs{grid-template-columns:1fr}.tech div{grid-template-columns:1fr;gap:4px}}
 .caps .proof{margin:10px 0 0;font-size:14.5px;color:var(--muted)}
 .caps .proof a{color:var(--teal);font-weight:600}
 .tcar{position:relative;margin-top:36px}
@@ -154,7 +165,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 <body>
 <header><div class="wrap">
   <a class="name" href="#top">Amanpreet Kaur</a>
-  <nav aria-label="Sections"><a href="#testimonials">Testimonials</a><a href="#work">Work</a><a href="#methods">Patterns</a><a href="#experience">Experience</a><a href="#skills">Skills</a></nav>
+  <nav aria-label="Sections"><a href="#services">Services</a><a href="#testimonials">Testimonials</a><a href="#work">Work</a><a href="#methods">Patterns</a><a href="#experience">Experience</a><a href="#skills">Tech</a></nav>
   <a class="btn primary" href="Amanpreet-Kaur-CV.pdf" download>Download CV</a>
 </div></header>
 
@@ -175,9 +186,21 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 <div class="wrap"><div class="stats">
   <div><b>13+</b><span>Years of experience in data and AI</span></div>
   <div><b>70+</b><span>Clients since 2023</span></div>
-  <div><b>15+</b><span>Law firms brought onto AI workflows at Microsoft</span></div>
+  <div><b>15+</b><span>Law firms supported in AI adoption at Microsoft</span></div>
   <div><b>~400 h</b><span>Staff hours saved a month for one client</span></div>
 </div></div>
+
+<section id="services"><div class="wrap">
+  <h2>What I help businesses build</h2>
+  <div class="svcs">
+    <a class="svc" href="work/back-office-agents.html"><h3>Production AI agents and multi-agent systems</h3><p>Agents that take real work off a team, with a central orchestrator and people approving what matters.</p></a>
+    <a class="svc" href="work/sales-assistant.html"><h3>Enterprise MCP servers and integrations</h3><p>Connect AI to CRMs, data warehouses, email and internal tools, with read and write access kept apart.</p></a>
+    <a class="svc" href="work/claims-extraction.html"><h3>RAG and document intelligence</h3><p>Search, extraction and review over contracts, claims, invoices and product catalogues, with every value traced to its source.</p></a>
+    <a class="svc" href="work/vendor-negotiations.html"><h3>AI-powered workflow automation</h3><p>End-to-end workflows across email, documents and business systems, from intake to approval.</p></a>
+    <a class="svc" href="#methods"><h3>AI architecture and technical advisory</h3><p>Architecture reviews, model and tool choices, guardrails and a delivery plan your team can run with.</p></a>
+    <a class="svc" href="#results"><h3>Predictive modelling and machine learning</h3><p>Risk scores, response models and analytics with XGBoost and GBM, from data to a model the business uses.</p></a>
+  </div>
+</div></section>
 
 <section id="testimonials"><div class="wrap">
   <h2>Client testimonials</h2>
@@ -331,14 +354,14 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <h2>Skills</h2>
-  <div class="skills">
-    <div><h3>AI agents and automation</h3><p>LangGraph, LangChain, CrewAI, MCP, LangSmith, n8n, Make, Zapier</p></div>
-    <div><h3>Language models</h3><p>Claude, OpenAI GPT, Gemini; Azure AI, AWS Bedrock, Vertex AI</p></div>
-    <div><h3>Document AI and search</h3><p>OCR (RapidOCR, OpenCV), embeddings, Qdrant, Pinecone, ChromaDB</p></div>
-    <div><h3>Data and machine learning</h3><p>Python, SQL, R, SAS, XGBoost, GBM, BigQuery, Postgres</p></div>
-    <div><h3>Reporting and BI</h3><p>Power BI (DAX, Power Query, row-level security), Tableau</p></div>
-    <div><h3>Apps and integrations</h3><p>FastAPI, Microsoft Graph and Outlook, HubSpot, Google Calendar, Vapi, Deepgram</p></div>
+  <h2>Technologies</h2>
+  <div class="tech">
+    <div><b>AI agents and automation</b><span>LangGraph, LangChain, CrewAI, MCP, LangSmith, n8n, Make, Zapier</span></div>
+    <div><b>Language models</b><span>Claude, OpenAI GPT, Gemini; Azure AI, AWS Bedrock, Vertex AI</span></div>
+    <div><b>Document AI and search</b><span>OCR (RapidOCR, OpenCV), embeddings, Qdrant, Pinecone, ChromaDB</span></div>
+    <div><b>Data and machine learning</b><span>Python, SQL, R, SAS, XGBoost, GBM, BigQuery, Postgres</span></div>
+    <div><b>Reporting and BI</b><span>Power BI (DAX, Power Query, row-level security), Tableau</span></div>
+    <div><b>Apps and integrations</b><span>FastAPI, Microsoft Graph and Outlook, HubSpot, Google Calendar, Vapi, Deepgram</span></div>
   </div>
 </div></section>
 
