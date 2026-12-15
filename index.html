@@ -120,7 +120,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 @media print{header,.contact .cta,.hero .cta{display:none}}
 .card .status,.mix .status{display:inline-block;font-size:13px;font-weight:700;line-height:1.4;padding:3px 10px;border-radius:999px;margin:0}
 .card .st{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.s-prod{background:#E6F2EF;color:#0E7C6B}.s-oss{background:#E8EEF7;color:#24446E}.s-demo{background:#FFF4E0;color:#8A5A00}
+.s-prod{background:#E6F2EF;color:#0E7C6B}.s-oss{background:#E8EEF7;color:#24446E}.s-build{background:#FFF4E0;color:#8A5A00}
 .mix{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .caps .proof{margin:10px 0 0;font-size:14.5px;color:var(--muted)}
 .caps .proof a{color:var(--teal);font-weight:600}
@@ -186,7 +186,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 <section id="work"><div class="wrap">
   <h2>AI systems I've built</h2>
   <div class="work">
-    <article class="card"><a href="work/back-office-agents.html" tabindex="-1" aria-hidden="true"><img src="images/backoffice.jpg" alt="The back-office demo: AI agents that run a tour operator's back office, with results of about 400 staff hours saved a month and six everyday situations such as a scam email caught and a severe nut allergy handled" loading="lazy"></a>
+    <article class="card"><a href="work/back-office-agents.html" tabindex="-1" aria-hidden="true"><img src="images/backoffice.jpg" alt="The back-office system: AI agents that run a tour operator's back office, with results of about 400 staff hours saved a month and six everyday situations such as a scam email caught and a severe nut allergy handled" loading="lazy"></a>
       <div class="in"><p class="st"><span class="status s-prod">In production</span></p><p class="tag">Travel · Multi-agent AI</p><h3><a href="work/back-office-agents.html">Back-office AI agents</a></h3>
       <p>Fourteen AI agents I built to run a tour operator's back office: booking emails, transfers, hotels, itineraries, allergy-safe menus, supplier contracts and payment matching. Code checks every agent's output, and people approve anything involving money or risk.</p>
       <p class="res">About 400 staff hours saved a month; a transfer booked in 5 minutes instead of 45</p>
@@ -210,7 +210,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
       <p class="res">Negotiations cut from 2+ weeks to 3-5 days</p>
       <p class="conn"><b>Connects to:</b> Microsoft Graph (5 Outlook mailboxes), Gemini or OpenAI GPT, n8n send and receive workflows, OCR for PDF quotes, the client's PHP and MySQL ops platform</p>
       <a class="more" href="work/vendor-negotiations.html">Read the full case study</a></div></article>
-    <article class="card"><a href="work/claims-extraction.html" tabindex="-1" aria-hidden="true"><img src="images/claims.jpg" alt="The claims demo page: the claim file that arrived, what the pipeline did, and the issues it held for a person" loading="lazy"></a>
+    <article class="card"><a href="work/claims-extraction.html" tabindex="-1" aria-hidden="true"><img src="images/claims.jpg" alt="The claims review page: the claim file that arrived, what the pipeline did, and the issues it held for a person" loading="lazy"></a>
       <div class="in"><p class="st"><span class="status s-oss">Open source</span></p><p class="tag">Insurance · Document AI · Open source</p><h3><a href="work/claims-extraction.html">Insurance claim extraction</a></h3>
       <p>Claude reads a full property claim file: estimate, policy, adjuster's report, a scanned proof of loss, photos and payments. Code checks every value against its source page, does the maths and holds anything doubtful for a reviewer.</p>
       <p class="res">354 of 360 values right, none read wrong; 6 of 7 planted mistakes caught with no false alarms, scored with the offline parser</p>
@@ -223,15 +223,15 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
       <p class="conn"><b>Connects to:</b> OpenAI GPT models and embeddings, Qdrant vector search over 70,000 products, the client's PHP / Laravel store</p>
       <a class="more" href="work/product-discovery.html">Read the full case study</a></div></article>
     <article class="card"><a href="work/front-desk-agents.html" tabindex="-1" aria-hidden="true"><img src="images/frontdesk.jpg" alt="A faxed referral turned into a draft patient record, with an unreadable field highlighted" loading="lazy"></a>
-      <div class="in"><p class="st"><span class="status s-demo">Demo</span></p><p class="tag">Healthcare · Agentic AI</p><h3><a href="work/front-desk-agents.html">Front desk agents</a></h3>
+      <div class="in"><p class="st"><span class="status s-build">Product build</span></p><p class="tag">Healthcare · Agentic AI</p><h3><a href="work/front-desk-agents.html">Front desk agents</a></h3>
       <p>Agents that turn faxed referrals into draft patient records and answer routine texts, with staff approval and an audit trail. Made-up patient data.</p>
       <p class="res">93% of fax fields read correctly before any AI model</p>
       <p class="conn"><b>Connects to:</b> OpenCV and RapidOCR for faxes, Claude, OpenAI or AWS Bedrock (pluggable), MCP tools (stdio and OAuth HTTP), FastAPI, SQLite</p>
       <a class="more" href="work/front-desk-agents.html">Read the full case study</a></div></article>
     <article class="card"><a href="work/voice-receptionist.html" tabindex="-1" aria-hidden="true"><img src="images/voice.jpg" alt="A clinic call dashboard with the transcript of an after-hours booking" loading="lazy"></a>
-      <div class="in"><p class="st"><span class="status s-demo">Demo product</span></p><p class="tag">Clinics · Voice AI</p><h3><a href="work/voice-receptionist.html">AI voice receptionist</a></h3>
+      <div class="in"><p class="st"><span class="status s-build">Product build</span></p><p class="tag">Clinics · Voice AI</p><h3><a href="work/voice-receptionist.html">AI voice receptionist</a></h3>
       <p>A voice agent that answers on the first ring, runs intake, checks urgency and books on the live calendar, handing off to staff when needed.</p>
-      <p class="res">Demo product, configurable per clinic</p>
+      <p class="res">Product build, configurable per clinic</p>
       <p class="conn"><b>Connects to:</b> Vapi for telephony and speech, Deepgram, Claude, Google Calendar API, FastAPI, a live staff dashboard</p>
       <a class="more" href="work/voice-receptionist.html">Read the full case study</a></div></article>
     <article class="card"><a href="work/creative-engine.html" tabindex="-1" aria-hidden="true"><img src="images/creative.jpg" alt="A campaign brief turned into finished social, banner and email assets" loading="lazy"></a>

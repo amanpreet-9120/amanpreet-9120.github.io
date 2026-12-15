@@ -74,7 +74,7 @@ PROJECTS.append(dict(
     controls=["Tools marked read-only or data-changing", "Preview, then approve, for every update", "Caching and rate-limit retries", "Every tool call logged with time, size and errors", "29 tests through a real MCP client"],
     safe=[("Asks before changing anything", "Claude asks the rep before it changes anything in HubSpot."),
           ("Preview, then approve", "Deal updates are shown first and only written after the rep approves."),
-          ("Read-only mode", "A read-only mode lets anyone try it safely, for example in demos.")],
+          ("Read-only mode", "A read-only mode lets anyone try it safely, for example when it is shared publicly.")],
 ))
 
 PROJECTS.append(dict(
@@ -181,10 +181,10 @@ PROJECTS.append(dict(
 
 PROJECTS.append(dict(
     slug="front-desk-agents",
-    tag="Demo project · Healthcare · Agentic AI",
+    tag="Healthcare · Agentic AI",
     title="Front desk agents for physical therapy clinics",
     sub="Agents turn faxed referrals into draft patient records and answer routine patient texts. Staff approve anything that matters.",
-    meta=("Type", "Working demo with made-up patients, no real health data"),
+    meta=("Type", "Product build on made-up patients, no real health data"),
     impact_title="Results",
     impact=[("93%", "Of fields read correctly on 60 sample faxes, by OCR alone"),
             ("88%", "Of routine patient messages handled without staff, in trials"),
@@ -199,7 +199,7 @@ PROJECTS.append(dict(
     problem=["Front desks re-type faxed referrals into the patient record system, and many are poor scans or handwritten.",
              "The same questions about hours, parking and what to bring take up much of the day, and agents that touch patient records need approvals and an audit trail."],
     solution="Agents read faxed referrals into draft patient records for staff to approve, and answer routine patient texts only from the clinic's policy documents. Clinical, upset, urgent and billing messages go straight to staff.",
-    built="I built the demo end to end: fax reading, the agents, a shared MCP tool server and the staff app, with release checks on hand-checked sample cases.",
+    built="I built it end to end: fax reading, the agents, a shared MCP tool server and the staff app, with release checks on hand-checked sample cases.",
     stages=[("Fax or text", "Faxed referrals and patient messages"),
             ("Agent reads", "OCR, field checks, policy search, safety rules", "ai"),
             ("Shared tools", "One MCP server with scoped, audited tools"),
@@ -217,10 +217,10 @@ PROJECTS.append(dict(
 
 PROJECTS.append(dict(
     slug="voice-receptionist",
-    tag="Demo product · Voice AI",
+    tag="Clinics · Voice AI",
     title="A voice receptionist that answers every call on the first ring",
     sub="A voice agent answers inbound calls, runs patient intake, checks the live calendar and books the appointment, handing off to staff when needed.",
-    meta=("Type", "Demo product, configurable per clinic"),
+    meta=("Type", "Product build, configurable per clinic"),
     impact_title="What it does",
     impact=[("24/7", "Calls answered on the first ring"),
             ("Live calendar", "Checks availability and books the slot"),
@@ -233,7 +233,7 @@ PROJECTS.append(dict(
     problem=["Calls outside office hours went to voicemail, and front-desk staff spent much of the day on scheduling calls.",
              "Each receptionist collected intake details differently."],
     solution="A voice agent that answers every call, runs the same intake each time, judges urgency, matches the caller to the right doctor and books the slot. Staff see every call, transcript and booking on a live dashboard.",
-    built="I built it as a demo product, configurable per clinic: doctors, opening hours and triage rules.",
+    built="I built it as a product, configurable per clinic: doctors, opening hours and triage rules.",
     stages=[("Patient calls", "Any time, any day"),
             ("Vapi", "Phone line, speech to text and voice"),
             ("Claude", "Intake, urgency triage, doctor matching", "ai"),
@@ -254,16 +254,16 @@ PROJECTS.append(dict(
     tag="Insurance · Document AI · Open source",
     title="Insurance claim files read, sourced and checked before they reach a carrier",
     sub="A pipeline reads a full property insurance claim file, and code checks every value against its source before a reviewer approves the package. It runs offline or with Claude.",
-    meta=("Type", "Open-source demo on fictional sample data with seven planted mistakes"),
+    meta=("Type", "Open-source project on fictional sample data with seven planted mistakes"),
     impact_title="Results",
     impact=[("354 / 360", "Values correct. The other 6 are on a scanned form the offline parser can't read, so they were flagged for a person, not guessed"),
             ("0", "Values read wrong"),
             ("6 of 7", "Planted mistakes caught. The one missed is on the unreadable scan"),
             ("0", "False alarms")],
     impact_note="Scored against an answer key on the fictional sample claim, using the offline parser that runs without an API key. In live mode Claude also reads the scan; that mode hasn't been scored on this sample yet.",
-    links=[("See the live demo", "/claims-extraction-demo/"), ("View the code", GH + "claims-extraction-demo")],
+    links=[("Try it live", "/claims-extraction-demo/"), ("View the code", GH + "claims-extraction-demo")],
     demo_title="See it working",
-    figures=[("claims.jpg", "The claims demo page: the documents that arrived, the steps the pipeline took, and seven issues held for a person.",
+    figures=[("claims.jpg", "The claims review page: the documents that arrived, the steps the pipeline took, and seven issues held for a person.",
               "A claim file, checked", "What arrived, what the pipeline did, and the issues it held for a person.")],
     fig_note="Fictional sample data. Click the screen to see it full size.",
     problem=["A claim file mixes long estimates, policies, reports, scanned forms, photos and ledgers, and mistakes like wrong line maths or a deductible applied twice are easy to miss by hand.",
@@ -331,7 +331,7 @@ STACKS = {
                 ("Agent runtime and orchestration", ["Python"], "Runs the tools and the sales team's business rules"),
                 ("AI models", ["Claude"], "Understands the rep's question and calls the right tool"),
                 ("Data and retrieval", ["HubSpot (live)", "SQLite sample CRM"], "Where every answer comes from"),
-                ("Deployment", ["Docker image", "Render deploy with a health check", "Public demo runs read-only", "Bearer token for private deployments"], "How the server is shipped and run")],
+                ("Deployment", ["Docker image", "Render deploy with a health check", "Public version runs read-only", "Bearer token for private deployments"], "How the server is shipped and run")],
         controls_title="Reliability and governance",
         controls=["Tools tagged read-only or data-changing", "Bearer-token access on the hosted endpoint", "Parallel reads, caching and rate-limit retries", "Tool-call logging: time, size, errors", "29 tests through a real MCP client"]),
     "mcp-bigquery": dict(
@@ -410,7 +410,7 @@ ARCH = {
               ("Business rules", "Python", ["Deal risk", "Priority", "Weighted forecast"]),
               ("Data layer", "Reads and writes", ["Parallel reads", "Caching", "Rate-limit retries"]),
               ("CRM", "HubSpot", ["Deals", "Companies", "Contacts", "Activity"])],
-        arch_band="Every change is previewed and written only after the rep approves  ·  read-only mode for demos  ·  every tool call logged"),
+        arch_band="Every change is previewed and written only after the rep approves  ·  read-only mode for public sharing  ·  every tool call logged"),
     "mcp-bigquery": dict(
         arch=[("Where users ask", "Claude", ["Claude Desktop", "Claude Code"]),
               ("Agent interface", "MCP server", ["A short list of safe actions"]),
@@ -458,7 +458,7 @@ ARCH = {
 DEEP = {
     "back-office-agents": dict(deep=dict(
         title="Under the hood",
-        intro="The code below is from the working demo I built for this project, not the client's production code. It follows the same design as the production platform.",
+        intro="The code below is from a working version I built for this project, not the client's production code. It follows the same design as the production platform.",
         blocks=[
             dict(type="code", title="Routing and the fallback chain", items=[
                 ("How a request is routed", "agents/router.py (shortened)", 'ROUTES = {\n    "booking-intake":    "read and classify an inbound email",\n    "itinerary-planner": "build a day-by-day itinerary for a quote",\n    "pre-validation":    "check a quote before operations",\n    "reconciliation":    "match bank receipts to invoices",\n    "contract-review":   "review a supplier contract",\n    "menu-planner":      "plan a dietary-safe group menu",\n    ...\n}\n\nr = llm.generate_json(LLMRequest(task="router.route",\n                                 schema=SCHEMA, ...)).data\nif r["agent"] == "none" or r["agent"] not in self.agents:\n    return Outcome("No agent matched", status="rejected")\nif "quote_no" in args and not self.repo.quote(args["quote_no"]):\n    return Outcome(f"Unknown quote {args[\'quote_no\']}",\n                   status="rejected")',
@@ -473,14 +473,14 @@ DEEP = {
                 ("Still invalid?", "Count a failure and try the next provider", "chk")],
                 note="After two failures in a row, a provider's circuit opens for 20 seconds, so later requests skip it instead of paying for retries."),
             dict(type="points", title="Tests and deployment", items=[
-                ("70 automated tests", "The demo's test suite covers the agents, the router, the fallback chain and the console, and runs without any API key."),
+                ("70 automated tests", "The test suite covers the agents, the router, the fallback chain and the console, and runs without any API key."),
                 ("Every call recorded", "Each model call is traced with its provider, tokens, latency and estimated cost, and logs pass through a redaction step for personal data and secrets."),
-                ("Deployed with Docker", "The demo runs as a Docker container behind Caddy, which handles HTTPS certificates automatically."),
+                ("Deployed with Docker", "It runs as a Docker container behind Caddy, which handles HTTPS certificates automatically."),
                 ("Tested before every deploy", "Every push runs the tests, and the deploy only happens if they pass. The web server configuration is validated first.")])])),
     "claims-extraction": dict(deep=dict(
         title="Under the hood",
         intro="Everything below comes from the open-source repository and its saved run on the sample claim.",
-        links=[("View the code on GitHub", GH + "claims-extraction-demo"), ("See the live demo", "/claims-extraction-demo/")],
+        links=[("View the code on GitHub", GH + "claims-extraction-demo"), ("Try it live", "/claims-extraction-demo/")],
         blocks=[
             dict(type="calls", title="Every value carries its source", in_label="What the extractor returns", out_label="What code does with it", items=[
                 ("A value from the policy", '{\n  "coverage_a": {\n    "value": 420000.0,\n    "page": 1,\n    "quote": "Coverage A - Dwelling: $420,000.00"\n  }\n}', 'Source check: verified\n  "Coverage A - Dwelling: $420,000.00"\n  is on page 1 of policy.pdf,\n  and it contains 420,000.\n\nIf the quote weren\'t on that page, the value\nwould be left out of the claim package.'),
@@ -496,7 +496,7 @@ DEEP = {
                 ("source_check.verified", "Quoted values that code found on their stated page, out of 61", "61", "r")],
                 note="Taken from evaluation.json in the repository's offline run."),
             dict(type="points", title="How it's tested", items=[
-                ("A claim file with known answers", "The sample claim is generated with an answer key and seven planted mistakes, so every run can be scored, not just demonstrated."),
+                ("A claim file with known answers", "The sample claim is generated with an answer key and seven planted mistakes, so every run can be scored, not just shown."),
                 ("Wrong is worse than empty", "Values left empty are counted apart from values read wrong. Saying \"a person must read this page\" is an honest gap, not a false alarm."),
                 ("Findings must match the mistakes", "A planted mistake only counts as caught if the right check fires; any other blocking finding counts as a false alarm."),
                 ("Tests never touch real services", "13 automated tests use fakes for Google Drive, Gmail and the model, so they run anywhere without credentials.")]),
@@ -602,7 +602,7 @@ DEEP = {
                  note="Real responses from the server's built-in sample CRM, shortened. The second call changes nothing: it returns a preview, including the effect on the weighted forecast."),
             dict(type="points", title="How reads and writes are kept apart", items=[("Every tool is labelled", "Each tool carries MCP annotations. Four are marked read-only; the two that change data are marked as writes, and update_deal also as destructive, so Claude can ask the rep before using them."),
                     ("Preview, then confirm", "update_deal is two-step by design. Without confirm=true it only returns a preview of the change; it writes to the CRM only when called again after the rep approves."),
-                    ("A server-side read-only switch", "With CRM_READ_ONLY=1, both write tools refuse to run on the server, whatever the client asks. It's how the demo is shared safely."),
+                    ("A server-side read-only switch", "With CRM_READ_ONLY=1, both write tools refuse to run on the server, whatever the client asks. It's how the public version is shared safely."),
                     ("Inputs are checked in code", "Write tools reject past dates, next steps on closed deals, empty or overlong notes, and changes that would reopen a won or lost deal.")])]))
 }
 for _p in PROJECTS:
