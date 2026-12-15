@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>How I roll out Claude Code to a team | Amanpreet Kaur</title>
-<meta content="Team rules, shared tools and safety checks live in the repository, so every developer's Claude Code works the same way, and a hook stops it from touching secrets whatever the prompt says." name="description"/>
+<title>Team setup for AI coding assistants | Amanpreet Kaur</title>
+<meta content="Shared rules, scoped instructions, read-only reviews and hooks that protect secrets, all kept in the repository so every developer's assistant works the same way." name="description"/>
 <link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -59,6 +59,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 .pf-foot{max-width:1200px;margin:0 auto;padding:56px 32px 48px;color:#55595F;font-size:14px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 .pf-foot a{color:#0E7C6B;font-weight:600}
 </style>
+
+
 
 
 
@@ -280,68 +282,66 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Method · AI coding tools · Open source</p><h1>How I roll out Claude Code to a team, with rules that hold every time</h1><p class="c3-sub">Team rules, shared tools and safety checks live in the repository, so every developer's Claude Code works the same way, and a hook stops it from touching secrets whatever the prompt says.</p>
+<section class="c3-hero"><p class="c3-tag">Reusable pattern · AI coding assistants · Open source</p><h1>A team setup for AI coding assistants, with rules that hold every time</h1><p class="c3-sub">Shared rules, scoped instructions, read-only reviews and hooks that protect secrets, all kept in the repository so every developer's assistant works the same way.</p>
 <p class="c3-client"><b>Format:</b> Open-source reference implementation</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/claude-code-team-workflow">View the code</a></p></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What it guarantees</h2>
-<div class="c3-imp"><div class="c3-big"><b>Every time</b><span>Edits to secret files are blocked by a hook before the tool runs, whatever the prompt says</span></div>
-<ul class="c3-stats"><li><b>One setup</b><span>Shared by the whole team: rules, the test command, a review skill and MCP tools, all in the repository</span></li><li><b>Read-only</b><span>Code reviews run in a separate agent that can read the code but never change it</span></li><li><b>Nothing personal</b><span>Secrets and personal settings stay out of git, so nobody's keys get shared</span></li></ul></div>
-<p class="c3-foot">Built as an open-source reference on sample data, so anyone can run it and check the results. The hook's tests and all 40 unit tests pass.</p></section>
-<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/claude-code-hook.jpg" aria-label="Open full size: The shared setup and the hook"><img src="../images/work/claude-code-hook.jpg" alt="The shared setup files, the hook blocking two edits to .env and allowing an ordinary file, and 40 tests passing." loading="lazy"></a><figcaption><h3>The shared setup and the hook</h3><p>What is shared in git, what stays local, and the hook's answer to three tool calls.</p></figcaption></figure></div><p class="c3-note">Real output from the repository. Click a screen to see it full size.</p></section>
-<section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Letting an AI coding tool work on a team's repository raises practical questions. Does it know the team's rules? Can it be kept away from secrets? Can its settings be shared without sharing anyone's personal preferences or keys?</p><p class="c3-lead">A rule written only in a prompt can be argued around. Some rules have to hold every time.</p></div>
-<div><h2>Solution</h2><p class="c3-lead">Team rules, the test command and shared tools live in the repository, so every developer's Claude Code behaves the same way. Personal settings and secrets stay out of git. Anything that must hold every time is a hook that runs before each tool call.</p></div></section>
-<section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I set up the repository, wrote the rules, the review skill and the hook, and tested the hook directly with sample tool calls.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 342" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: How I roll out Claude Code to a team, with rules that hold every time" font-family="Inter,system-ui,sans-serif">
+<div class="c3-imp"><div class="c3-big"><b>Every time</b><span>Edits to secret files are blocked before they run, whatever the assistant is asked to do</span></div>
+<ul class="c3-stats"><li><b>One setup</b><span>Rules, test commands, review skills and tools shared by the whole team through the repository</span></li><li><b>Read-only</b><span>Code reviews run in a separate agent that can read the code but never change it</span></li><li><b>Nothing personal</b><span>Secrets and personal settings stay out of version control</span></li></ul></div>
+<p class="c3-foot">Published as open-source code with sample data, tests and documentation.</p></section>
+<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/claude-code-hook.jpg" aria-label="Open full size: The shared setup and the hook"><img src="../images/work/claude-code-hook.jpg" alt="The shared setup files, the hook blocking two edits to .env and allowing an ordinary file, and 40 tests passing." loading="lazy"></a><figcaption><h3>The shared setup and the hook</h3><p>What is shared in git, what stays local, and the hook's answer to three tool calls.</p></figcaption></figure></div><p class="c3-note">From the open-source reference build. Click a screen to see it full size.</p></section>
+<section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Teams adopting AI coding assistants need them to follow the team's rules, stay away from secrets and share one setup without sharing anyone's personal keys.</p><p class="c3-lead">A rule written only in a prompt can be argued around. Some rules have to hold every time.</p></div>
+<div><h2>Solution</h2><p class="c3-lead">Team rules, scoped instructions and shared tools live in the repository. Anything that must always hold is a hook that checks each action before it runs, so it doesn't depend on the prompt.</p></div></section>
+<section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I designed the setup, the scoped rules, the read-only review and the hooks, and tested the hooks directly with sample actions.</p>
+<div class="c3-diagram"><svg viewBox="0 0 1200 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: A team setup for AI coding assistants, with rules that hold every time" font-family="Inter,system-ui,sans-serif">
 <defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
 <g class="nd" style="animation-delay:0.0s">
-<text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Shared in git</text>
-<rect x="40" y="44" width="197" height="178" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Shared in the repository</text>
+<rect x="40" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Team setup</text>
 <line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
-<text x="72" y="121" font-size="13" fill="#3A4757">CLAUDE.md: test</text>
+<text x="72" y="121" font-size="13" fill="#3A4757">Instructions: test</text>
 <text x="72" y="138" font-size="13" fill="#3A4757">command and team</text>
 <text x="72" y="155" font-size="13" fill="#3A4757">rules</text>
 <circle cx="62" cy="175" r="3" fill="#0E7C6B"/>
-<text x="72" y="179" font-size="13" fill="#3A4757">.mcp.json: shared MCP</text>
-<text x="72" y="196" font-size="13" fill="#3A4757">server</text>
+<text x="72" y="179" font-size="13" fill="#3A4757">Shared tool servers</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M240 133.0 L268 133.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.1s" d="M240 124.5 L268 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.12s">
 <text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Loaded when needed</text>
-<rect x="271" y="44" width="197" height="178" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="289" y="78" font-size="16.5" font-weight="700" fill="#13233A">Path-scoped rules</text>
+<rect x="271" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="289" y="78" font-size="16.5" font-weight="700" fill="#13233A">Scoped rules</text>
 <line x1="289" y1="101" x2="450" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="293" cy="117" r="3" fill="#0E7C6B"/>
 <text x="303" y="121" font-size="13" fill="#3A4757">Test rules load only</text>
-<text x="303" y="138" font-size="13" fill="#3A4757">for tests/**/*.py</text>
+<text x="303" y="138" font-size="13" fill="#3A4757">for test files</text>
 </g>
-<path class="ln" style="animation-delay:0.22s" d="M471 133.0 L499 133.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.22s" d="M471 124.5 L499 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.24s">
-<text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Claude Code</text>
-<rect x="502" y="44" width="197" height="178" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="520" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Proposes a tool</text>
-<text x="520" y="99" font-size="16.5" font-weight="700" fill="#FFFFFF">call</text>
-<line x1="520" y1="122" x2="680" y2="122" stroke="#2E4560" stroke-width="1"/>
-<circle cx="524" cy="138" r="3" fill="#7FD1BF"/>
-<text x="534" y="142" font-size="13" fill="#C7D3DD">Edit, Write or Bash</text>
+<text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">AI coding assistant</text>
+<rect x="502" y="44" width="197" height="161" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="520" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Proposes an action</text>
+<line x1="520" y1="101" x2="680" y2="101" stroke="#2E4560" stroke-width="1"/>
+<circle cx="524" cy="117" r="3" fill="#7FD1BF"/>
+<text x="534" y="121" font-size="13" fill="#C7D3DD">Edit, Write or Bash</text>
 </g>
-<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 133.0 L729 133.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 124.5 L729 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.36s">
-<text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">PreToolUse hook</text>
-<rect x="732" y="44" width="197" height="178" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">Checks every call</text>
+<text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Pre-action hook</text>
+<rect x="732" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">Checks every action</text>
 <line x1="750" y1="101" x2="911" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="754" cy="117" r="3" fill="#0E7C6B"/>
-<text x="764" y="121" font-size="13" fill="#3A4757">An edit to .env:</text>
-<text x="764" y="138" font-size="13" fill="#3A4757">blocked, exit 2</text>
+<text x="764" y="121" font-size="13" fill="#3A4757">Edits to secret</text>
+<text x="764" y="138" font-size="13" fill="#3A4757">files: blocked</text>
 <circle cx="754" cy="158" r="3" fill="#0E7C6B"/>
-<text x="764" y="162" font-size="13" fill="#3A4757">Anything else:</text>
-<text x="764" y="179" font-size="13" fill="#3A4757">allowed, exit 0</text>
+<text x="764" y="162" font-size="13" fill="#3A4757">Everything else:</text>
+<text x="764" y="179" font-size="13" fill="#3A4757">allowed</text>
 </g>
-<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 133.0 L960 133.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 124.5 L960 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.48s">
 <text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Review skill</text>
-<rect x="963" y="44" width="197" height="178" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="963" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">Read-only</text>
 <line x1="981" y1="101" x2="1142" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="985" cy="117" r="3" fill="#0E7C6B"/>
@@ -351,11 +351,11 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="995" y="162" font-size="13" fill="#3A4757">Read, Grep and Glob</text>
 <text x="995" y="179" font-size="13" fill="#3A4757">only</text>
 </g>
-<g class="nd" style="animation-delay:0.6s"><rect x="40" y="256" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
-<text x="600" y="291" text-anchor="middle" font-size="13.5" fill="#24313F">Secrets and personal settings (.env, .claude/settings.local.json) are ignored by git  ·  40 unit tests</text></g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="239" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="274" text-anchor="middle" font-size="13.5" fill="#24313F">Secrets and personal settings are kept out of version control  ·  hooks tested with sample actions</text></g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly hl"><p class="ln2">AI coding tool<span class="lyd">The tool the team shares one setup for</span></p><ul><li>Claude Code</li></ul></div><div class="ly"><p class="ln2">Project memory<span class="lyd">Team rules and the test command, plus rules that load only for matching files</span></p><ul><li>CLAUDE.md</li><li>Path-scoped rules in .claude/rules</li></ul></div><div class="ly"><p class="ln2">Skills<span class="lyd">A code review that reads but never edits</span></p><ul><li>review: read-only, runs in a separate agent</li></ul></div><div class="ly"><p class="ln2">Hooks<span class="lyd">Blocks edits to .env before the tool runs</span></p><ul><li>PreToolUse hook in Python</li><li>Registered in .claude/settings.json</li></ul></div><div class="ly"><p class="ln2">Integrations<span class="lyd">The same tools for every developer</span></p><ul><li>MCP over HTTP: Claude Code documentation server</li><li>Shared in .mcp.json</li></ul></div><div class="ly"><p class="ln2">Code and tests<span class="lyd">The fictional shop and its 40 tests</span></p><ul><li>Python</li><li>unittest</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Hook blocks .env edits by Edit, Write and shell commands</li><li>Review skill limited to Read, Grep and Glob</li><li>Secrets and personal settings ignored by git</li><li>Hook tested with sample JSON, no model needed</li></ul></div></div></div></section>
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly hl"><p class="ln2">AI coding assistant<span class="lyd">The tool the team shares one setup for</span></p><ul><li>Any assistant that supports hooks and shared rules</li><li>Reference build uses Claude Code</li></ul></div><div class="ly"><p class="ln2">Project memory<span class="lyd">Team rules and the test command, plus rules that load only for matching files</span></p><ul><li>Shared instructions file</li><li>Rules scoped to file paths</li></ul></div><div class="ly"><p class="ln2">Skills<span class="lyd">A code review that reads but never edits</span></p><ul><li>review: read-only, runs in a separate agent</li></ul></div><div class="ly"><p class="ln2">Hooks<span class="lyd">Blocks edits to secret files before they run</span></p><ul><li>Pre-action hook in Python</li><li>Registered in shared settings</li></ul></div><div class="ly"><p class="ln2">Integrations<span class="lyd">The same tools for every developer</span></p><ul><li>Shared MCP servers</li><li>Configured in the repository</li></ul></div><div class="ly"><p class="ln2">Code and tests<span class="lyd">The fictional shop and its 40 tests</span></p><ul><li>Python</li><li>unittest</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Hook blocks edits to secret files, including through shell commands</li><li>Review skill limited to Read, Grep and Glob</li><li>Secrets and personal settings ignored by git</li><li>Hook tested with sample JSON, no model needed</li></ul></div></div></div></section>
 <section class="c3-sec c3-deep"><h2>A look at the code</h2><p class="c3-lead">Everything below is taken from the open-source repository.</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/claude-code-team-workflow">View the code on GitHub</a></p><h3>The hook and the review skill</h3><div class="calls code"><div class="call"><h4>The PreToolUse hook</h4><p class="lbl">.claude/hooks/protect_env.py</p><pre>data = json.load(sys.stdin)
 tool = data.get(&quot;tool_name&quot;, &quot;&quot;)
 inp = data.get(&quot;tool_input&quot;, {})
@@ -379,10 +379,12 @@ context: fork
 agent: Explore
 allowed-tools: Read, Grep, Glob
 ---</pre><p class="cap">The skill runs in a separate agent with read-only tools, and reports findings as a table of location, issue and severity.</p></div></div></section>
-<section class="c3-sec"><h2>Where this applies</h2><div class="c3-safe"><div><h3>Product teams</h3><p>The same rules and test command for every developer, so Claude Code behaves the same on every machine.</p></div><div><h3>Regulated and security-minded teams</h3><p>Hooks that block edits to secrets and settings, which hold even when a prompt asks otherwise.</p></div><div><h3>Teams with CI</h3><p>Headless runs with a read-only review and results a script can check.</p></div></div></section><section class="c3-sec"><h2>How I'd take it to production</h2><div class="c3-safe c3-two"><div><h3>Rules written with the team</h3><p>Agreed with the people who own the codebase, on the real repository.</p></div><div><h3>A fuller set of hooks</h3><p>Blocks on destructive commands and production credentials, each with its own tests.</p></div><div><h3>Review in CI</h3><p>A job that runs the review and fails the build on agreed findings.</p></div><div><h3>Approved tools only</h3><p>A list of MCP servers and tools reviewed by security, plus a short onboarding guide.</p></div></div></section><section class="c3-sec"><h2>The guardrails</h2><div class="c3-safe"><div><h3>Rules that must hold are hooks</h3><p>A hook runs before every Edit, Write or Bash call and blocks any that touches .env, whatever the prompt says.</p></div><div><h3>A review that can't change code</h3><p>The review skill runs in a separate agent with read-only tools, so it reports findings instead of editing.</p></div><div><h3>Nothing personal in git</h3><p>Secrets and personal settings are ignored by git; only the team's settings are shared.</p></div></div></section>
+<section class="c3-sec"><h2>Where this applies</h2><div class="c3-safe"><div><h3>Product teams</h3><p>The same rules and test command for every developer, so Claude Code behaves the same on every machine.</p></div><div><h3>Regulated and security-minded teams</h3><p>Hooks that block edits to secrets and settings, which hold even when a prompt asks otherwise.</p></div><div><h3>Teams with CI</h3><p>Headless runs with a read-only review and results a script can check.</p></div></div></section><section class="c3-sec"><h2>How I'd take it to production</h2><div class="c3-safe c3-two"><div><h3>Rules written with the team</h3><p>Agreed with the people who own the codebase, on the real repository.</p></div><div><h3>A fuller set of hooks</h3><p>Blocks on destructive commands and production credentials, each with its own tests.</p></div><div><h3>Review in CI</h3><p>A job that runs the review and fails the build on agreed findings.</p></div><div><h3>Approved tools only</h3><p>A list of MCP servers and tools reviewed by security, plus a short onboarding guide.</p></div></div></section><section class="c3-sec"><h2>The guardrails</h2><div class="c3-safe"><div><h3>Rules that must hold are hooks</h3><p>A hook checks every edit and shell command and blocks any that touches a secret file, whatever the prompt says.</p></div><div><h3>A review that can't change code</h3><p>Reviews run in a separate agent with read-only tools, so they report findings instead of editing.</p></div><div><h3>Nothing personal in version control</h3><p>Secrets and personal settings are ignored; only the team's settings are shared.</p></div></div></section>
 <section class="c3-cta"><h2>Want this in your own system?</h2><p>Let's talk about applying the same approach to your data and your team.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 

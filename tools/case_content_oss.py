@@ -341,3 +341,127 @@ for _p in OSS:
     _p["safe_title"] = "The guardrails"
     _p["cta_title"] = "Want this in your own system?"
     _p["cta_text"] = "Let's talk about applying the same approach to your data and your team."
+
+
+# Generic presentation: reusable patterns, no project-specific figures or names, not tied to one model.
+NOTE = "Published as open-source code with sample data, tests and documentation."
+GENERIC = {
+    "claude-code-team-workflow": dict(
+        method="Team setup for AI coding assistants",
+        tag="Reusable pattern · AI coding assistants · Open source",
+        title="A team setup for AI coding assistants, with rules that hold every time",
+        sub="Shared rules, scoped instructions, read-only reviews and hooks that protect secrets, all kept in the repository so every developer's assistant works the same way.",
+        impact=[("Every time", "Edits to secret files are blocked before they run, whatever the assistant is asked to do"),
+                ("One setup", "Rules, test commands, review skills and tools shared by the whole team through the repository"),
+                ("Read-only", "Code reviews run in a separate agent that can read the code but never change it"),
+                ("Nothing personal", "Secrets and personal settings stay out of version control")],
+        problem=["Teams adopting AI coding assistants need them to follow the team's rules, stay away from secrets and share one setup without sharing anyone's personal keys.",
+                 "A rule written only in a prompt can be argued around. Some rules have to hold every time."],
+        solution="Team rules, scoped instructions and shared tools live in the repository. Anything that must always hold is a hook that checks each action before it runs, so it doesn't depend on the prompt.",
+        built="I designed the setup, the scoped rules, the read-only review and the hooks, and tested the hooks directly with sample actions.",
+        card_text="Shared rules and tools in the repository, instructions that load only where they apply, read-only code reviews, and hooks that block access to secrets.",
+        card_res="Secrets protected on every action, not just when the prompt says so",
+        arch_ai=("AI coding assistant", "Proposes an action")),
+    "support-agent-guardrails": dict(
+        method="Guardrails for agents that act for customers",
+        tag="Reusable pattern · Customer-facing agents · Open source",
+        title="Guardrails for AI agents that act on a customer's behalf",
+        sub="Verification, spending limits and data access enforced in code rather than in the prompt, so an agent that can take real actions can't be talked out of the rules.",
+        impact=[("Hard limits", "Refund caps and approval thresholds live in code, so no conversation can raise them"),
+                ("Verify first", "No account data or action until the customer is verified, and repeated failures lock the account"),
+                ("Internal data stays internal", "Fraud scores, notes and other back-office fields are removed before the model sees anything"),
+                ("Human handoff", "Anything over a limit goes to a person with a complete case record")],
+        problem=["An agent that can look up accounts and issue refunds is only safe if its rules can't be talked around.",
+                 "Limits written in a prompt can be argued away, and internal data given to a model can leak into a reply."],
+        solution="The model only proposes actions. Code checks verification first, locks accounts after repeated failures, refuses anything over a limit and hands it to a person, removes internal fields before the model sees them, and writes the handoff record from facts it keeps itself.",
+        card_text="An agent that can take real actions, with verification, lockouts, spending limits and the removal of internal data all enforced in code.",
+        card_res="Limits and verification hold, however the customer argues",
+        safe=[("Verify first", "No account data or action until the customer is verified. Repeated failures lock the account."),
+              ("Limits the model can't change", "Anything over a limit is refused in code and handed to a person."),
+              ("Internal data never reaches the model", "Back-office fields are removed before the model sees a record.")]),
+    "document-extraction-accuracy": dict(
+        method="Accuracy testing for document extraction",
+        tag="Reusable pattern · Document AI · Open source",
+        title="Accuracy testing for AI document extraction that catches invented values",
+        sub="Every field scored on its own, invented values counted separately from missing ones, every quote checked against the source, and doubtful values sent to a person.",
+        impact_title="What the method catches",
+        impact=[("Invented values", "Scored separately from misses, so they can't hide inside an overall accuracy score"),
+                ("Every quote", "Checked word for word against the section of the document it cites"),
+                ("Frozen rules", "Review rules fixed before testing, so results can't be tuned to the answers"),
+                ("Human review", "Doubtful values routed to a person instead of passed through")],
+        problem=["A model that reads contracts and invoices will sometimes fill in a value the document doesn't contain, and a plain accuracy score hides this.",
+                 "An invented value is worse than a missing one, because people trust a field that is filled in."],
+        solution="Fields that may be absent are allowed to be empty. Scoring separates invented, mismatched and missing values, code checks every quote against the source, and the rules for routing doubtful values to a person are fixed before any test data is created.",
+        card_text="Invented values scored separately from missing ones, every quote checked against the source, and doubtful values routed to a person.",
+        card_res="Catches the invented values a normal accuracy score hides",
+        nodeep=True),
+    "multi-agent-research-briefing": dict(
+        method="Multi-agent research with traceable sources",
+        tag="Reusable pattern · Multi-agent AI · Open source",
+        title="Multi-agent research briefings that show what couldn't be checked",
+        sub="One agent per source group, merging and freshness checks in code, and a briefing that separates confirmed facts from gaps, conflicts and out-of-date figures.",
+        impact=[("Every gap", "Named in the briefing: a failed source is marked as could not be checked, never guessed"),
+                ("Side by side", "Conflicting figures are shown with their sources; the model doesn't pick one"),
+                ("Dated", "Every figure is labelled current, ageing or stale"),
+                ("Parallel", "One agent per source group, merged in code")],
+        problem=["Comparing options means reading many documents, some out of date, some unreadable and some contradicting each other.",
+                 "A model asked to summarise them in one go will quietly fill the gaps, and the reader can't tell a checked fact from a guess."],
+        card_text="One agent per source group, merging and freshness checks in code, and a briefing that separates \"not found\" from \"could not be checked\".",
+        card_res="Every gap and conflict shown, never filled in with a guess"),
+}
+for _p in OSS:
+    _g = dict(GENERIC[_p["slug"]])
+    ai = _g.pop("arch_ai", ("Language model", "Proposes the next step"))
+    nodeep = _g.pop("nodeep", False)
+    _p.update(_g)
+    _p["card"] = _p["method"]
+    _p["impact_note"] = NOTE
+    _p["fig_note"] = "From the open-source reference build. Click a screen to see it full size."
+    _p["meta"] = ("Format", "Open-source reference implementation")
+    if nodeep:
+        _p.pop("deep", None)
+    # architecture boxes: generic model names
+    _p["arch"] = [((ai[0], ai[1]) + tuple(b[2:]) if b[0] in ("AI model", "Claude Code") else
+                   (b[0], "Language model") + tuple(b[2:]) if b[1] in ("Claude",) else
+                   (b[0], "Language model call") + tuple(b[2:]) if b[1] == "One model call" else b) for b in _p["arch"]]
+    # stack: the model layer says what kind of model, and what the reference build uses
+    _p["layers"] = [(("AI models", ["Any LLM with structured output", "Reference build uses Claude"], l[2]) if l[0] == "AI models" else l)
+                    for l in _p["layers"]]
+
+for _p in OSS:
+    _p["layers"] = [(("AI models", ["LLM with structured output", "Reference build uses Claude"], l[2]) if l[0] == "AI models" else
+                     ("AI coding assistant", ["Any assistant that supports hooks and shared rules", "Reference build uses Claude Code"], l[2]) if l[0] == "AI coding tool" else l)
+                    for l in _p["layers"]]
+    _p["arch"] = [(("Pre-action hook", "Checks every action") + tuple(b[2:]) if b[0] == "PreToolUse hook" else
+                   (b[0], "One per source group") + tuple(b[2:]) if b[1] == "One per carrier" else b) for b in _p["arch"]]
+    _p["controls"] = [c.replace("$100 refund limit inside the tool", "Spending limit enforced inside the tool")
+                       .replace("Hook blocks .env edits by Edit, Write and shell commands", "Hook blocks edits to secret files, including through shell commands")
+                      for c in _p["controls"]]
+    if _p["slug"] == "claude-code-team-workflow":
+        _p["safe"] = [("Rules that must hold are hooks", "A hook checks every edit and shell command and blocks any that touches a secret file, whatever the prompt says."),
+                      ("A review that can't change code", "Reviews run in a separate agent with read-only tools, so they report findings instead of editing."),
+                      ("Nothing personal in version control", "Secrets and personal settings are ignored; only the team's settings are shared.")]
+
+_R = {"An edit to .env: blocked, exit 2": "Edits to secret files: blocked",
+      "Anything else: allowed, exit 0": "Everything else: allowed",
+      "Refunds above $100 refused": "Over-limit actions refused",
+      "MCP over HTTP: Claude Code documentation server": "Shared MCP servers",
+      "Shared in .mcp.json": "Configured in the repository",
+      "PreToolUse hook in Python": "Pre-action hook in Python",
+      "Registered in .claude/settings.json": "Registered in shared settings",
+      "CLAUDE.md": "Shared instructions file",
+      "Path-scoped rules in .claude/rules": "Rules scoped to file paths",
+      "Invented rates, contracts, performance reports and a brochure for three carriers": "Sample rate sheets, contracts, performance reports and marketing material"}
+for _p in OSS:
+    _p["arch"] = [tuple([b[0], b[1], [_R.get(x, x) for x in b[2]]] + list(b[3:])) for b in _p["arch"]]
+    _p["layers"] = [tuple([l[0], [_R.get(x, x) for x in l[1]]] + list(l[2:])) for l in _p["layers"]]
+    _p["layers"] = [(l[0], l[1], l[2].replace("Blocks edits to .env before the tool runs", "Blocks edits to secret files before they run")
+                     .replace("Runs one helper per carrier and merges their findings", "Runs one helper per source group and merges their findings")
+                     .replace("Ten documents, some dated, one undated", "Documents of different ages, including undated ones")) if len(l) > 2 else l for l in _p["layers"]]
+    if _p["slug"] == "claude-code-team-workflow":
+        _p["arch"][0] = ("Shared in the repository", "Team setup", ["Instructions: test command and team rules", "Shared tool servers"])
+        _p["arch"][1] = ("Loaded when needed", "Scoped rules", ["Test rules load only for test files"])
+        _p["arch_band"] = "Secrets and personal settings are kept out of version control  ·  hooks tested with sample actions"
+    if _p["slug"] == "multi-agent-research-briefing":
+        _p["solution"] = ("A coordinator runs one helper agent per source group in parallel. Each reads only its own documents through a read-only source server. "
+                          "Merging, freshness and conflict checks happen in code, and only the merged findings reach the model that writes the briefing.")

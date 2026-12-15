@@ -5,8 +5,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="noindex, nofollow" name="robots"/>
-<title>How I make a briefing say what it couldn't check | Amanpreet Kaur</title>
-<meta content="One agent per supplier reads that supplier's documents, code merges what they find and labels how current each figure is, and the briefing says plainly which sources failed instead of filling the gaps." name="description"/>
+<title>Multi-agent research with traceable sources | Amanpreet Kaur</title>
+<meta content="One agent per source group, merging and freshness checks in code, and a briefing that separates confirmed facts from gaps, conflicts and out-of-date figures." name="description"/>
 <link href="../../favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -60,6 +60,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 .pf-foot{max-width:1200px;margin:0 auto;padding:56px 32px 48px;color:#55595F;font-size:14px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 .pf-foot a{color:#0E7C6B;font-weight:600}
 </style>
+
+
 
 
 
@@ -281,21 +283,21 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Method · Multi-agent AI · Open source</p><h1>How I make an AI research briefing say what it couldn't check</h1><p class="c3-sub">One agent per supplier reads that supplier's documents, code merges what they find and labels how current each figure is, and the briefing says plainly which sources failed instead of filling the gaps.</p>
+<section class="c3-hero"><p class="c3-tag">Reusable pattern · Multi-agent AI · Open source</p><h1>Multi-agent research briefings that show what couldn't be checked</h1><p class="c3-sub">One agent per source group, merging and freshness checks in code, and a briefing that separates confirmed facts from gaps, conflicts and out-of-date figures.</p>
 <p class="c3-client"><b>Format:</b> Open-source reference implementation</p></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What it guarantees</h2>
-<div class="c3-imp"><div class="c3-big"><b>Every gap</b><span>Named in the briefing: a failed source says "could not be checked", never a guess</span></div>
-<ul class="c3-stats"><li><b>Side by side</b><span>Conflicting figures are shown with their sources; the model doesn't pick one</span></li><li><b>Dated</b><span>Every figure carries its age: current up to 90 days, ageing to 180, stale after that</span></li><li><b>16 / 16</b><span>Briefing checks passed even with a source document failing</span></li></ul></div>
-<p class="c3-foot">Built as an open-source reference on sample data, so anyone can run it and check the results. The merge, failure and resume checks run without a model.</p></section>
-<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/research-briefing.jpg" aria-label="Open full size: A briefing that names its gaps"><img src="../../images/work/research-briefing.jpg" alt="A carrier comparison briefing that lists a failed document, an incomplete comparison and an unconfirmed figure, with a table marking what could not be checked, what was not found and what is stale." loading="lazy"></a><figcaption><h3>A briefing that names its gaps</h3><p>One document was made to fail. The briefing says so instead of guessing.</p></figcaption></figure></div><p class="c3-note">Real output from the repository. Click a screen to see it full size.</p></section>
-<section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Comparing suppliers means reading many documents, some out of date, some unreadable and some contradicting each other.</p><p class="c3-lead">A model asked to summarise them in one go will quietly fill the gaps, and the reader can't tell a checked fact from a guess.</p></div>
-<div><h2>Solution</h2><p class="c3-lead">A coordinator runs one helper agent per carrier in parallel. Each reads only that carrier's documents through a read-only source server. Merging, freshness and conflict checks happen in code, and only the merged findings reach the model that writes the briefing.</p></div></section>
+<div class="c3-imp"><div class="c3-big"><b>Every gap</b><span>Named in the briefing: a failed source is marked as could not be checked, never guessed</span></div>
+<ul class="c3-stats"><li><b>Side by side</b><span>Conflicting figures are shown with their sources; the model doesn't pick one</span></li><li><b>Dated</b><span>Every figure is labelled current, ageing or stale</span></li><li><b>Parallel</b><span>One agent per source group, merged in code</span></li></ul></div>
+<p class="c3-foot">Published as open-source code with sample data, tests and documentation.</p></section>
+<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/research-briefing.jpg" aria-label="Open full size: A briefing that names its gaps"><img src="../../images/work/research-briefing.jpg" alt="A carrier comparison briefing that lists a failed document, an incomplete comparison and an unconfirmed figure, with a table marking what could not be checked, what was not found and what is stale." loading="lazy"></a><figcaption><h3>A briefing that names its gaps</h3><p>One document was made to fail. The briefing says so instead of guessing.</p></figcaption></figure></div><p class="c3-note">From the open-source reference build. Click a screen to see it full size.</p></section>
+<section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Comparing options means reading many documents, some out of date, some unreadable and some contradicting each other.</p><p class="c3-lead">A model asked to summarise them in one go will quietly fill the gaps, and the reader can't tell a checked fact from a guess.</p></div>
+<div><h2>Solution</h2><p class="c3-lead">A coordinator runs one helper agent per source group in parallel. Each reads only its own documents through a read-only source server. Merging, freshness and conflict checks happen in code, and only the merged findings reach the model that writes the briefing.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the coordinator, the helper agents, the read-only MCP source server, the merge and freshness logic, and the checks that score each briefing.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: How I make an AI research briefing say what it couldn't check" font-family="Inter,system-ui,sans-serif">
+<div class="c3-diagram"><svg viewBox="0 0 1200 329" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Multi-agent research briefings that show what couldn't be checked" font-family="Inter,system-ui,sans-serif">
 <defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
 <g class="nd" style="animation-delay:0.0s">
 <text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Source server</text>
-<rect x="40" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="40" y="44" width="197" height="165" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Read-only MCP</text>
 <line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
@@ -305,22 +307,23 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="72" y="162" font-size="13" fill="#3A4757">List, read and search</text>
 <text x="72" y="179" font-size="13" fill="#3A4757">tools</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M240 124.5 L268 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.1s" d="M240 126.5 L268 126.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.12s">
 <text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Helper agents</text>
-<rect x="271" y="44" width="197" height="161" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="289" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">One per carrier</text>
-<line x1="289" y1="101" x2="450" y2="101" stroke="#2E4560" stroke-width="1"/>
-<circle cx="293" cy="117" r="3" fill="#7FD1BF"/>
-<text x="303" y="121" font-size="13" fill="#C7D3DD">Run in parallel</text>
-<circle cx="293" cy="141" r="3" fill="#7FD1BF"/>
-<text x="303" y="145" font-size="13" fill="#C7D3DD">Never talk to each</text>
-<text x="303" y="162" font-size="13" fill="#C7D3DD">other</text>
+<rect x="271" y="44" width="197" height="165" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="289" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">One per source</text>
+<text x="289" y="99" font-size="16.5" font-weight="700" fill="#FFFFFF">group</text>
+<line x1="289" y1="122" x2="450" y2="122" stroke="#2E4560" stroke-width="1"/>
+<circle cx="293" cy="138" r="3" fill="#7FD1BF"/>
+<text x="303" y="142" font-size="13" fill="#C7D3DD">Run in parallel</text>
+<circle cx="293" cy="162" r="3" fill="#7FD1BF"/>
+<text x="303" y="166" font-size="13" fill="#C7D3DD">Never talk to each</text>
+<text x="303" y="183" font-size="13" fill="#C7D3DD">other</text>
 </g>
-<path class="ln" style="animation-delay:0.22s" d="M471 124.5 L499 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.22s" d="M471 126.5 L499 126.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.24s">
 <text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Merge in code</text>
-<rect x="502" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="502" y="44" width="197" height="165" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="520" y="78" font-size="16.5" font-weight="700" fill="#13233A">Findings by topic</text>
 <line x1="520" y1="101" x2="680" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="524" cy="117" r="3" fill="#0E7C6B"/>
@@ -330,10 +333,10 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="534" y="162" font-size="13" fill="#3A4757">Conflicts kept side</text>
 <text x="534" y="179" font-size="13" fill="#3A4757">by side</text>
 </g>
-<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 124.5 L729 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 126.5 L729 126.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.36s">
 <text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Coverage record</text>
-<rect x="732" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="732" y="44" width="197" height="165" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">What failed and why</text>
 <line x1="750" y1="101" x2="911" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="754" cy="117" r="3" fill="#0E7C6B"/>
@@ -343,11 +346,11 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="764" y="162" font-size="13" fill="#3A4757">Unconfirmed figures</text>
 <text x="764" y="179" font-size="13" fill="#3A4757">labelled</text>
 </g>
-<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 124.5 L960 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 126.5 L960 126.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.48s">
 <text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Writer</text>
-<rect x="963" y="44" width="197" height="161" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="981" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">One model call</text>
+<rect x="963" y="44" width="197" height="165" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="981" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Language model call</text>
 <line x1="981" y1="101" x2="1142" y2="101" stroke="#2E4560" stroke-width="1"/>
 <circle cx="985" cy="117" r="3" fill="#7FD1BF"/>
 <text x="995" y="121" font-size="13" fill="#C7D3DD">Sees merged findings</text>
@@ -355,11 +358,11 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <circle cx="985" cy="158" r="3" fill="#7FD1BF"/>
 <text x="995" y="162" font-size="13" fill="#C7D3DD">Writes the briefing</text>
 </g>
-<g class="nd" style="animation-delay:0.6s"><rect x="40" y="239" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
-<text x="600" y="274" text-anchor="middle" font-size="13.5" fill="#24313F">Python coordinator, hub and spoke  ·  failures classified and runs resumable  ·  merge and failure checks with no model calls</text></g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="243" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="278" text-anchor="middle" font-size="13.5" fill="#24313F">Python coordinator, hub and spoke  ·  failures classified and runs resumable  ·  merge and failure checks with no model calls</text></g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs one helper per carrier and merges their findings</span></p><ul><li>Python coordinator, hub and spoke</li><li>Helpers run in parallel</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Helpers read documents; one writer call produces the briefing</span></p><ul><li>Claude, through claude -p</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">Serves only the files in the library</span></p><ul><li>MCP source server in Python</li><li>Read-only tool annotations</li></ul></div><div class="ly"><p class="ln2">Data<span class="lyd">Ten documents, some dated, one undated</span></p><ul><li>Invented rates, contracts, performance reports and a brochure for three carriers</li></ul></div><div class="ly"><p class="ln2">Evaluation<span class="lyd">Each prints a passed and total count</span></p><ul><li>Offline checks for merging, failures, resuming and unconfirmed figures</li><li>Briefing checks against expected facts</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Read-only source server</li><li>Merge, freshness and conflicts in code</li><li>Writer sees merged findings only</li><li>Failures classified, runs resume where they stopped</li><li>Unconfirmed figures labelled</li></ul></div></div></div></section>
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs one helper per source group and merges their findings</span></p><ul><li>Python coordinator, hub and spoke</li><li>Helpers run in parallel</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Helpers read documents; one writer call produces the briefing</span></p><ul><li>LLM with structured output</li><li>Reference build uses Claude</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">Serves only the files in the library</span></p><ul><li>MCP source server in Python</li><li>Read-only tool annotations</li></ul></div><div class="ly"><p class="ln2">Data<span class="lyd">Documents of different ages, including undated ones</span></p><ul><li>Sample rate sheets, contracts, performance reports and marketing material</li></ul></div><div class="ly"><p class="ln2">Evaluation<span class="lyd">Each prints a passed and total count</span></p><ul><li>Offline checks for merging, failures, resuming and unconfirmed figures</li><li>Briefing checks against expected facts</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Read-only source server</li><li>Merge, freshness and conflicts in code</li><li>Writer sees merged findings only</li><li>Failures classified, runs resume where they stopped</li><li>Unconfirmed figures labelled</li></ul></div></div></div></section>
 <section class="c3-sec c3-deep"><h2>A look at the code</h2><p class="c3-lead">The code and checks below come from the open-source repository.</p><h3>Decided in code, not in the prompt</h3><div class="calls code"><div class="call"><h4>Freshness</h4><p class="lbl">coordinator.py</p><pre>def freshness_label(age_days):
     if age_days is None:
         return &quot;age unknown (undated)&quot;
@@ -379,6 +382,8 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-cta"><h2>Want this in your own system?</h2><p>Let's talk about applying the same approach to your data and your team.</p><p><b>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</b></p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 

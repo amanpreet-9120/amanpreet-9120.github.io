@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>How I measure whether extraction makes things up | Amanpreet Kaur</title>
-<meta content="A normal accuracy score hides invented values. I score every field on its own, count invented values apart from missing ones, check every quote word for word, and send doubtful values to a person." name="description"/>
+<title>Accuracy testing for document extraction | Amanpreet Kaur</title>
+<meta content="Every field scored on its own, invented values counted separately from missing ones, every quote checked against the source, and doubtful values sent to a person." name="description"/>
 <link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -59,6 +59,8 @@ a:hover .lk-arrow{transform:translateX(4px)}
 .pf-foot{max-width:1200px;margin:0 auto;padding:56px 32px 48px;color:#55595F;font-size:14px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 .pf-foot a{color:#0E7C6B;font-weight:600}
 </style>
+
+
 
 
 
@@ -280,17 +282,17 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Method · Document AI · Open source</p><h1>How I measure whether AI document extraction makes things up</h1><p class="c3-sub">A normal accuracy score hides invented values. I score every field on its own, count invented values apart from missing ones, check every quote word for word, and send doubtful values to a person.</p>
+<section class="c3-hero"><p class="c3-tag">Reusable pattern · Document AI · Open source</p><h1>Accuracy testing for AI document extraction that catches invented values</h1><p class="c3-sub">Every field scored on its own, invented values counted separately from missing ones, every quote checked against the source, and doubtful values sent to a person.</p>
 <p class="c3-client"><b>Format:</b> Open-source reference implementation</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/document-extraction-accuracy">View the code</a></p></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What the method catches</h2>
-<div class="c3-imp"><div class="c3-big"><b>1 in 60</b><span>An invented clause reference that a normal accuracy score would have hidden, caught by field-by-field scoring</span></div>
-<ul class="c3-stats"><li><b>60 / 60</b><span>Fields right on contracts the model had never seen, once worked examples were added</span></li><li><b>9 of 12</b><span>Damaged invoice numbers sent to a person by rules fixed before the test began</span></li><li><b>Rejected</b><span>A confidence threshold that worked once and failed the second time, so it isn't trusted</span></li></ul></div>
-<p class="c3-foot">Built as an open-source reference on sample data, so anyone can run it and check the results. Each result is a single run on a small set of contracts and invoices.</p></section>
-<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/extraction-contract.jpg" aria-label="Open full size: One field, two instructions"><img src="../images/work/extraction-contract.jpg" alt="One contract field under two instructions: the strict one cites the wrong clause and is scored as a fabrication; with worked examples it is correct." loading="lazy"></a><figcaption><h3>One field, two instructions</h3><p>The quotes were real, so only field-by-field scoring caught the invented clause reference.</p></figcaption></figure></div><p class="c3-note">Real output from the repository. Click a screen to see it full size.</p></section>
-<section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">A model that reads invoices and contracts will sometimes fill in a value the document doesn't contain, and a plain accuracy score hides this.</p><p class="c3-lead">Inventing a clause is worse than missing one, because people trust a field that is filled in.</p></div>
-<div><h2>Solution</h2><p class="c3-lead">Fields that may be absent are allowed to be empty. Scoring separates invented values from mismatched and missing ones, code checks each quote word for word in the section it cites, and the rules that send doubtful invoices to a person are frozen in a commit before the test documents are created.</p></div></section>
+<div class="c3-imp"><div class="c3-big"><b>Invented values</b><span>Scored separately from misses, so they can't hide inside an overall accuracy score</span></div>
+<ul class="c3-stats"><li><b>Every quote</b><span>Checked word for word against the section of the document it cites</span></li><li><b>Frozen rules</b><span>Review rules fixed before testing, so results can't be tuned to the answers</span></li><li><b>Human review</b><span>Doubtful values routed to a person instead of passed through</span></li></ul></div>
+<p class="c3-foot">Published as open-source code with sample data, tests and documentation.</p></section>
+<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/extraction-contract.jpg" aria-label="Open full size: One field, two instructions"><img src="../images/work/extraction-contract.jpg" alt="One contract field under two instructions: the strict one cites the wrong clause and is scored as a fabrication; with worked examples it is correct." loading="lazy"></a><figcaption><h3>One field, two instructions</h3><p>The quotes were real, so only field-by-field scoring caught the invented clause reference.</p></figcaption></figure></div><p class="c3-note">From the open-source reference build. Click a screen to see it full size.</p></section>
+<section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">A model that reads contracts and invoices will sometimes fill in a value the document doesn't contain, and a plain accuracy score hides this.</p><p class="c3-lead">An invented value is worse than a missing one, because people trust a field that is filled in.</p></div>
+<div><h2>Solution</h2><p class="c3-lead">Fields that may be absent are allowed to be empty. Scoring separates invented, mismatched and missing values, code checks every quote against the source, and the rules for routing doubtful values to a person are fixed before any test data is created.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I wrote the documents, the answer keys, the extraction instructions, the scoring and the routing rules, and kept a held-out set the instructions never saw.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 363" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: How I measure whether AI document extraction makes things up" font-family="Inter,system-ui,sans-serif">
+<div class="c3-diagram"><svg viewBox="0 0 1200 363" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Accuracy testing for AI document extraction that catches invented values" font-family="Inter,system-ui,sans-serif">
 <defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
 <g class="nd" style="animation-delay:0.0s">
 <text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Documents</text>
@@ -306,7 +308,7 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <g class="nd" style="animation-delay:0.12s">
 <text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Extraction</text>
 <rect x="271" y="44" width="197" height="199" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="289" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Claude</text>
+<text x="289" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Language model</text>
 <line x1="289" y1="101" x2="450" y2="101" stroke="#2E4560" stroke-width="1"/>
 <circle cx="293" cy="117" r="3" fill="#7FD1BF"/>
 <text x="303" y="121" font-size="13" fill="#C7D3DD">Empty allowed when</text>
@@ -359,12 +361,14 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="600" y="312" text-anchor="middle" font-size="13.5" fill="#24313F">Python scoring with no model  ·  fabrication, mismatch and miss scored apart  ·  held-out contracts and fresh invoice batches</text></g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly hl"><p class="ln2">AI models<span class="lyd">Extracts fields to a fixed schema</span></p><ul><li>Claude, through claude -p</li></ul></div><div class="ly"><p class="ln2">Evaluation<span class="lyd">Plain Python, with no model involved</span></p><ul><li>Answer keys for every document</li><li>Field-by-field scoring</li><li>Quote checker</li></ul></div><div class="ly"><p class="ln2">Experiment control<span class="lyd">So results can't be tuned to the answers</span></p><ul><li>Rules frozen in a commit before the test data</li><li>Held-out contracts</li><li>Invoice batches from a seeded generator</li></ul></div><div class="ly"><p class="ln2">Code<span class="lyd">Extraction, scoring, routing and reports</span></p><ul><li>Python</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Fabrications scored apart from misses</li><li>Every quote checked word for word in its cited section</li><li>Rules frozen before the test documents existed</li><li>Held-out set for the final comparison</li></ul></div></div></div></section>
-<section class="c3-sec c3-deep"><h2>The numbers behind it</h2><p class="c3-lead">Every number below comes from the repository's saved runs. Each row is a single run.</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/document-extraction-accuracy">View the code on GitHub</a></p><h3>Contract extraction, 15 fields per contract</h3><div class="tbl"><table class="cmp"><thead><tr><th>Set and instruction</th><th>Accuracy</th><th>Fabrication</th><th>Mismatch</th><th>Quotes verified / failed</th></tr></thead><tbody><tr><td><b>Held-out C7 to C10, strict</b></td><td>58 / 60</td><td>1</td><td>1</td><td>20 / 0</td></tr><tr><td><b>Held-out C7 to C10, with examples</b></td><td>60 / 60</td><td>0</td><td>0</td><td>18 / 0</td></tr><tr><td><b>C1 to C6, first instruction</b></td><td>83 / 90</td><td>3</td><td>4</td><td>33 / 0</td></tr><tr><td><b>C1 to C6, strict</b></td><td>88 / 90</td><td>0</td><td>2</td><td>28 / 0</td></tr></tbody></table></div><p class="c3-note">The held-out contracts were written after the worked examples were frozen. A strict instruction removed most invented values; examples fixed the rest.</p></section>
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly hl"><p class="ln2">AI models<span class="lyd">Extracts fields to a fixed schema</span></p><ul><li>LLM with structured output</li><li>Reference build uses Claude</li></ul></div><div class="ly"><p class="ln2">Evaluation<span class="lyd">Plain Python, with no model involved</span></p><ul><li>Answer keys for every document</li><li>Field-by-field scoring</li><li>Quote checker</li></ul></div><div class="ly"><p class="ln2">Experiment control<span class="lyd">So results can't be tuned to the answers</span></p><ul><li>Rules frozen in a commit before the test data</li><li>Held-out contracts</li><li>Invoice batches from a seeded generator</li></ul></div><div class="ly"><p class="ln2">Code<span class="lyd">Extraction, scoring, routing and reports</span></p><ul><li>Python</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Fabrications scored apart from misses</li><li>Every quote checked word for word in its cited section</li><li>Rules frozen before the test documents existed</li><li>Held-out set for the final comparison</li></ul></div></div></div></section>
+
 <section class="c3-sec"><h2>Where this applies</h2><div class="c3-safe"><div><h3>Law firms</h3><p>Key contract terms such as governing law, termination and notice periods, with the clause cited so a lawyer can check it.</p></div><div><h3>Finance and accounts payable</h3><p>Invoice numbers, totals and dates, with doubtful ones sent to a person before payment.</p></div><div><h3>Insurance and onboarding</h3><p>Fields from forms and statements, where an invented value is worse than a blank.</p></div></div></section><section class="c3-sec"><h2>How I'd take it to production</h2><div class="c3-safe c3-two"><div><h3>The client's own documents</h3><p>Scans, tables and several languages, in the formats the business really receives.</p></div><div><h3>Answer keys from the client's experts</h3><p>A larger test set, approved by the people who know the documents.</p></div><div><h3>Repeated runs</h3><p>So a one- or two-field difference isn't mistaken for progress.</p></div><div><h3>Outside checks and a review screen</h3><p>Matching against purchase orders and supplier records, and tracking how often reviewers overrule the model.</p></div></div></section><section class="c3-sec"><h2>The guardrails</h2><div class="c3-safe"><div><h3>Empty is allowed</h3><p>When a contract doesn't say something, the right answer is an empty field, and the scoring rewards it.</p></div><div><h3>Quotes are checked, not trusted</h3><p>Each quoted clause must appear word for word in the section it cites.</p></div><div><h3>Doubtful values go to a person</h3><p>Invoice numbers that disagree with the payment reference or the supplier's usual format are routed for review.</p></div></div></section>
 <section class="c3-cta"><h2>Want this in your own system?</h2><p>Let's talk about applying the same approach to your data and your team.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
 
 
 

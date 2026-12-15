@@ -154,7 +154,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 <body>
 <header><div class="wrap">
   <a class="name" href="#top">Amanpreet Kaur</a>
-  <nav aria-label="Sections"><a href="#testimonials">Testimonials</a><a href="#work">Work</a><a href="#methods">Methods</a><a href="#experience">Experience</a><a href="#skills">Skills</a></nav>
+  <nav aria-label="Sections"><a href="#testimonials">Testimonials</a><a href="#work">Work</a><a href="#methods">Patterns</a><a href="#experience">Experience</a><a href="#skills">Skills</a></nav>
   <a class="btn primary" href="Amanpreet-Kaur-CV.pdf" download>Download CV</a>
 </div></header>
 
@@ -266,26 +266,26 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 </div></section>
 
 <section id="methods"><div class="wrap">
-  <h2>How I make AI agents safe and reliable</h2>
-  <p class="intro">Four techniques I rely on, each published as open-source code you can run and check.</p>
+  <h2>Reusable AI patterns</h2>
+  <p class="intro">Patterns I apply across projects, each published as open-source code you can run and check.</p>
   <div class="methods">
-    <article><p class="mtag">AI coding tools</p><h3><a href="work/claude-code-team-workflow.html">How I roll out Claude Code to a team</a></h3>
-      <p>Team rules and shared tools in the repository, rules that load only where they apply, a read-only review skill, and a hook that blocks edits to secrets.</p>
-      <p class="res">Edits to secrets blocked every time, whatever the prompt says</p>
+    <article><p class="mtag">AI coding assistants</p><h3><a href="work/claude-code-team-workflow.html">Team setup for AI coding assistants</a></h3>
+      <p>Shared rules and tools in the repository, instructions that load only where they apply, read-only code reviews, and hooks that block access to secrets.</p>
+      <p class="res">Secrets protected on every action, not just when the prompt says so</p>
       <p class="conn"><b>Applies to:</b> Product teams, Regulated and security-minded teams, Teams with CI</p>
       <a class="more" href="work/claude-code-team-workflow.html">See how it works</a></article>
-    <article><p class="mtag">Customer support AI</p><h3><a href="work/support-agent-guardrails.html">How I stop an agent from being talked into refunds</a></h3>
-      <p>An agent that can issue refunds, with verification, a lockout after three wrong emails, a $100 limit and the removal of internal data all enforced in code.</p>
-      <p class="res">Refunds over $100 always go to a person, orders lock after 3 wrong emails, and internal data never reaches the model</p>
+    <article><p class="mtag">Customer-facing agents</p><h3><a href="work/support-agent-guardrails.html">Guardrails for agents that act for customers</a></h3>
+      <p>An agent that can take real actions, with verification, lockouts, spending limits and the removal of internal data all enforced in code.</p>
+      <p class="res">Limits and verification hold, however the customer argues</p>
       <p class="conn"><b>Applies to:</b> E-commerce, Banking and insurance service desks, Subscription and telecom billing</p>
       <a class="more" href="work/support-agent-guardrails.html">See how it works</a></article>
-    <article><p class="mtag">Document AI</p><h3><a href="work/document-extraction-accuracy.html">How I measure whether extraction makes things up</a></h3>
-      <p>Every field scored on its own, invented values counted apart from missing ones, every quote checked word for word, and doubtful values sent to a person.</p>
+    <article><p class="mtag">Document AI</p><h3><a href="work/document-extraction-accuracy.html">Accuracy testing for document extraction</a></h3>
+      <p>Invented values scored separately from missing ones, every quote checked against the source, and doubtful values routed to a person.</p>
       <p class="res">Catches the invented values a normal accuracy score hides</p>
       <p class="conn"><b>Applies to:</b> Law firms, Finance and accounts payable, Insurance and onboarding</p>
       <a class="more" href="work/document-extraction-accuracy.html">See how it works</a></article>
-    <article><p class="mtag">Multi-agent AI</p><h3><a href="work/multi-agent-research-briefing.html">How I make a briefing say what it couldn't check</a></h3>
-      <p>One agent per supplier, merging and freshness checks in code, and a briefing that separates "not found" from "could not be checked".</p>
+    <article><p class="mtag">Multi-agent AI</p><h3><a href="work/multi-agent-research-briefing.html">Multi-agent research with traceable sources</a></h3>
+      <p>One agent per source group, merging and freshness checks in code, and a briefing that separates "not found" from "could not be checked".</p>
       <p class="res">Every gap and conflict shown, never filled in with a guess</p>
       <p class="conn"><b>Applies to:</b> Procurement and vendor selection, Market and competitor research, Due diligence</p>
       <a class="more" href="work/multi-agent-research-briefing.html">See how it works</a></article>
@@ -318,15 +318,15 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   <h2>Engineering capabilities</h2>
   <p class="intro">What I do hands-on, with the case studies that show it.</p>
   <div class="skills caps">
-    <div><h3>Agent architecture and orchestration</h3><p>Multi-agent systems with a central orchestrator, specialist agents and human approval.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/creative-engine.html">Creative engine</a>, <a href="work/multi-agent-research-briefing.html">Research briefing</a></p></div>
-    <div><h3>MCP servers and tool design</h3><p>Tools Claude can use safely: read and write tools labelled, with a preview before any change.</p><p class="proof">Shown in: <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/claims-extraction.html">Claims extraction</a>, <a href="work/multi-agent-research-briefing.html">Research briefing</a></p></div>
+    <div><h3>Agent architecture and orchestration</h3><p>Multi-agent systems with a central orchestrator, specialist agents and human approval.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/creative-engine.html">Creative engine</a>, <a href="work/multi-agent-research-briefing.html">Multi-agent research</a></p></div>
+    <div><h3>MCP servers and tool design</h3><p>Tools Claude can use safely: read and write tools labelled, with a preview before any change.</p><p class="proof">Shown in: <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/claims-extraction.html">Claims extraction</a>, <a href="work/multi-agent-research-briefing.html">Multi-agent research</a></p></div>
     <div><h3>Python backends and APIs</h3><p>Python services with FastAPI, job queues and workers behind the agents.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/front-desk-agents.html">Front desk agents</a></p></div>
     <div><h3>RAG and vector retrieval</h3><p>Embeddings, filtered vector search and relevance cut-offs over large catalogues.</p><p class="proof">Shown in: <a href="work/product-discovery.html">Product discovery</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a></p></div>
     <div><h3>Integrations and authentication</h3><p>Outlook via Microsoft Graph, HubSpot, read-only Google Drive and Gmail, supplier APIs and websites, token-based access.</p><p class="proof">Shown in: <a href="work/vendor-negotiations.html">Vendor negotiations</a>, <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/claims-extraction.html">Claims extraction</a></p></div>
-    <div><h3>AI evaluation and testing</h3><p>Scoring against an answer key, planted mistakes, release gates and tests through a real MCP client.</p><p class="proof">Shown in: <a href="work/claims-extraction.html">Claims extraction</a>, <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/front-desk-agents.html">Front desk agents</a>, <a href="work/document-extraction-accuracy.html">Document extraction</a>, <a href="work/support-agent-guardrails.html">Support agent</a></p></div>
+    <div><h3>AI evaluation and testing</h3><p>Scoring against an answer key, planted mistakes, release gates and tests through a real MCP client.</p><p class="proof">Shown in: <a href="work/claims-extraction.html">Claims extraction</a>, <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/front-desk-agents.html">Front desk agents</a>, <a href="work/document-extraction-accuracy.html">Extraction accuracy testing</a>, <a href="work/support-agent-guardrails.html">Agent guardrails</a></p></div>
     <div><h3>Reliability and observability</h3><p>Provider fallback with circuit breakers, retries, tracing, cost per call and redacted logs.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/vendor-negotiations.html">Vendor negotiations</a></p></div>
-    <div><h3>Human-in-the-loop and governance</h3><p>Approval queues, preview-then-confirm, per-user data access and masked figures.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/support-agent-guardrails.html">Support agent</a></p></div>
-    <div><h3>AI coding tools for teams</h3><p>Claude Code set up for a shared codebase: team rules in git, path-scoped rules, skills and hooks that hold every time.</p><p class="proof">Shown in: <a href="work/claude-code-team-workflow.html">Claude Code team workflow</a></p></div>
+    <div><h3>Human-in-the-loop and governance</h3><p>Approval queues, preview-then-confirm, per-user data access and masked figures.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/support-agent-guardrails.html">Agent guardrails</a></p></div>
+    <div><h3>AI coding assistants for teams</h3><p>A shared setup for a team's codebase: rules in the repository, scoped instructions, read-only reviews and hooks that hold every time.</p><p class="proof">Shown in: <a href="work/claude-code-team-workflow.html">Team setup for AI coding assistants</a></p></div>
   </div>
 </div></section>
 
