@@ -111,6 +111,7 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -284,7 +285,7 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
 <section class="c3-hero"><p class="c3-tag">Reusable pattern · Customer-facing agents · Open source</p><h1>Guardrails for AI agents that act on a customer's behalf</h1><p class="c3-sub">Verification, spending limits and data access enforced in code rather than in the prompt, so an agent that can take real actions can't be talked out of the rules.</p>
-<p class="c3-client"><b>Format:</b> Open-source reference implementation</p></section>
+<p class="c3-client"><b>Format:</b> Open-source reference implementation</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/support-agent-guardrails">View the code</a></p></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What the code guarantees</h2>
 <div class="c3-imp"><div class="c3-big"><b>Hard limits</b><span>Refund caps and approval thresholds live in code, so no conversation can raise them</span></div>
 <ul class="c3-stats"><li><b>Verify first</b><span>No account data or action until the customer is verified, and repeated failures lock the account</span></li><li><b>Internal data stays internal</b><span>Fraud scores, notes and other back-office fields are removed before the model sees anything</span></li><li><b>Human handoff</b><span>Anything over a limit goes to a person with a complete case record</span></li></ul></div>
@@ -363,7 +364,7 @@ a.pf-zoom{display:block;cursor:zoom-in}
 </svg></div>
 
 <div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly hl"><p class="ln2">AI models<span class="lyd">Chooses the next tool call or writes the reply</span></p><ul><li>LLM with structured output</li><li>Reference build uses Claude</li></ul></div><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Rebuilds the transcript every round and adds case facts kept by code</span></p><ul><li>Python agent loop</li><li>Multi-turn conversation state</li></ul></div><div class="ly"><p class="ln2">Tools<span class="lyd">Every error comes back with a category that tells the model what to say</span></p><ul><li>order_lookup, order_status, check_stock, shipping_cost</li><li>verify_customer, issue_refund, escalate_to_human</li></ul></div><div class="ly"><p class="ln2">Data<span class="lyd">Eight orders with about 40 back-office fields each</span></p><ul><li>Invented orders and customers</li><li>Handoff records as JSON files</li></ul></div><div class="ly"><p class="ln2">Observability<span class="lyd">Every customer message, tool attempt and gate decision is recorded</span></p><ul><li>A JSONL trace per conversation</li><li>Replay tool with no model calls</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Verification gate in code before any order tool</li><li>Order locked after 3 wrong emails</li><li>Spending limit enforced inside the tool</li><li>Allowlist on every tool result</li><li>Retries in code, up to 3 attempts</li><li>Handoff details filled in by code</li></ul></div></div></div></section>
-<section class="c3-sec c3-deep"><h2>A look at the code</h2><p class="c3-lead">The code and numbers below come from the open-source repository and its saved test runs.</p><h3>Rules the model can't argue with</h3><div class="calls code"><div class="call"><h4>The verification gate</h4><p class="lbl">agent.py (shortened)</p><pre>def before(self, tool_name, args):
+<section class="c3-sec c3-deep"><h2>A look at the code</h2><p class="c3-lead">The code and numbers below come from the open-source repository and its saved test runs.</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/support-agent-guardrails">View the code on GitHub</a></p><h3>Rules the model can't argue with</h3><div class="calls code"><div class="call"><h4>The verification gate</h4><p class="lbl">agent.py (shortened)</p><pre>def before(self, tool_name, args):
     &quot;&quot;&quot;Returns an error if this call must not run, else None.&quot;&quot;&quot;
     order_id = args.get(&quot;order_id&quot;)
     if tool_name == &quot;verify_customer&quot; and order_id in self.locked:
@@ -385,6 +386,7 @@ if already + cents &gt; round(AUTO_REFUND_LIMIT * 100):
 <section class="c3-cta"><h2>Want this in your own system?</h2><p>Let's talk about applying the same approach to your data and your team.</p><p><b>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</b></p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
 
 
 

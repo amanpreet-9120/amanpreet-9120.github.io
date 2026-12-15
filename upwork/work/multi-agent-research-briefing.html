@@ -111,6 +111,7 @@ a:hover .lk-arrow{transform:translateX(4px)}
 
 
 
+
 <style id="c3css">
 body{background:#F8F8F5}
 .c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
@@ -284,7 +285,7 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
 <section class="c3-hero"><p class="c3-tag">Reusable pattern · Multi-agent AI · Open source</p><h1>Multi-agent research briefings that show what couldn't be checked</h1><p class="c3-sub">One agent per source group, merging and freshness checks in code, and a briefing that separates confirmed facts from gaps, conflicts and out-of-date figures.</p>
-<p class="c3-client"><b>Format:</b> Open-source reference implementation</p></section>
+<p class="c3-client"><b>Format:</b> Open-source reference implementation</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/multi-agent-research-briefing">View the code</a></p></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What it guarantees</h2>
 <div class="c3-imp"><div class="c3-big"><b>Every gap</b><span>Named in the briefing: a failed source is marked as could not be checked, never guessed</span></div>
 <ul class="c3-stats"><li><b>Side by side</b><span>Conflicting figures are shown with their sources; the model doesn't pick one</span></li><li><b>Dated</b><span>Every figure is labelled current, ageing or stale</span></li><li><b>Parallel</b><span>One agent per source group, merged in code</span></li></ul></div>
@@ -363,7 +364,7 @@ a.pf-zoom{display:block;cursor:zoom-in}
 </svg></div>
 
 <div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs one helper per source group and merges their findings</span></p><ul><li>Python coordinator, hub and spoke</li><li>Helpers run in parallel</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Helpers read documents; one writer call produces the briefing</span></p><ul><li>LLM with structured output</li><li>Reference build uses Claude</li></ul></div><div class="ly"><p class="ln2">Agent interface<span class="lyd">Serves only the files in the library</span></p><ul><li>MCP source server in Python</li><li>Read-only tool annotations</li></ul></div><div class="ly"><p class="ln2">Data<span class="lyd">Documents of different ages, including undated ones</span></p><ul><li>Sample rate sheets, contracts, performance reports and marketing material</li></ul></div><div class="ly"><p class="ln2">Evaluation<span class="lyd">Each prints a passed and total count</span></p><ul><li>Offline checks for merging, failures, resuming and unconfirmed figures</li><li>Briefing checks against expected facts</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Read-only source server</li><li>Merge, freshness and conflicts in code</li><li>Writer sees merged findings only</li><li>Failures classified, runs resume where they stopped</li><li>Unconfirmed figures labelled</li></ul></div></div></div></section>
-<section class="c3-sec c3-deep"><h2>A look at the code</h2><p class="c3-lead">The code and checks below come from the open-source repository.</p><h3>Decided in code, not in the prompt</h3><div class="calls code"><div class="call"><h4>Freshness</h4><p class="lbl">coordinator.py</p><pre>def freshness_label(age_days):
+<section class="c3-sec c3-deep"><h2>A look at the code</h2><p class="c3-lead">The code and checks below come from the open-source repository.</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/multi-agent-research-briefing">View the code on GitHub</a></p><h3>Decided in code, not in the prompt</h3><div class="calls code"><div class="call"><h4>Freshness</h4><p class="lbl">coordinator.py</p><pre>def freshness_label(age_days):
     if age_days is None:
         return &quot;age unknown (undated)&quot;
     if age_days &lt;= 90:
@@ -382,6 +383,7 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-cta"><h2>Want this in your own system?</h2><p>Let's talk about applying the same approach to your data and your team.</p><p><b>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</b></p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
 
 
 
