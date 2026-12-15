@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>Claude Code team workflow | Amanpreet Kaur</title>
+<meta content="A repository configured the way an engineering team would share Claude Code: team rules and the test command in git, rules that load only for the files they cover, a read-only review skill and a hook that blocks edits to secrets." name="description"/>
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>body{background:#f6f5f1;margin:0}a{color:#2445c9}a:hover{color:#16308f}html{scroll-behavior:smooth}*{box-sizing:border-box}
+
+body{background:#F3F6F4}
+a{color:#0E7C6B}a:hover{color:#0B5E52}
+.lk-menu-btn{display:none}
+.lk-card{transition:transform .2s ease,border-color .2s ease}
+.lk-card:hover{transform:translateY(-3px);border-color:#0E7C6B !important}
+a{transition:opacity .2s ease}
+a:not([style*="background"]):not(.lk-logo):hover{text-decoration:underline !important;text-underline-offset:3px}
+a[style*="background"]:hover{opacity:.88}
+.lk-diagram-alt{display:none !important}
+@media (max-width: 760px){.lk-diagram{display:none !important}.lk-diagram-alt{display:flex !important}}
+@media (max-width: 760px){
+.lk-menu-btn{display:inline-flex}
+.lk-menu{display:none !important;width:100%;flex-direction:column;align-items:flex-start !important;gap:0 !important;padding-bottom:8px}
+.lk-menu.lk-open{display:flex !important}
+.lk-menu-btn{border-color:currentColor !important;color:inherit !important}
+.lk-clients{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.lk-clients li{font-size:15px !important;padding:16px 6px !important}
+}
+@media (prefers-reduced-motion: reduce){.lk-card,a{transition:none}.lk-card:hover{transform:none}}
+html{scroll-padding-top:96px}
+.lk-arrow{display:inline-block;margin-left:.3em;transition:transform .2s ease}
+a:hover .lk-arrow{transform:translateX(4px)}
+.lk-card{background-image:linear-gradient(#5ED6B4,#5ED6B4) !important;background-size:0 3px !important;background-repeat:no-repeat !important;background-position:0 0 !important;transition:transform .2s ease,border-color .2s ease,background-size .35s ease}
+.lk-card:hover{background-size:100% 3px !important}
+.lk-names li{transition:color .2s ease}
+.lk-names li:hover{color:#0E7C6B}
+.lk-reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.lk-reveal.lk-in{opacity:1;transform:none}
+.lk-pulse{stroke-dasharray:90 2000;stroke-dashoffset:2090;animation:lk-pulse 8s linear infinite}
+@keyframes lk-pulse{to{stroke-dashoffset:0}}
+#top{position:relative;z-index:1}
+@media (max-width: 760px){
+.lk-reviews{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px !important;margin-right:-32px;padding-right:32px;scrollbar-width:none}
+.lk-reviews::-webkit-scrollbar{display:none}
+.lk-reviews>figure{flex:0 0 85%;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion: reduce){.lk-reveal{opacity:1;transform:none;transition:none}.lk-pulse{animation:none;display:none}.lk-arrow{transition:none}}
+
+.lk-reveal{opacity:1!important;transform:none!important}
+
+.pf-top{position:sticky;top:0;z-index:5;background:rgba(15,46,44,.96)}
+.pf-top div{max-width:1200px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;gap:24px}
+.pf-top a{color:#DDF3EC;text-decoration:none;font-size:15px;font-weight:500}
+.pf-top a.name{color:#fff;font-family:Inter, system-ui, sans-serif;font-weight:700;font-size:19px;margin-right:auto}
+.pf-foot{max-width:1200px;margin:0 auto;padding:56px 32px 48px;color:#55595F;font-size:14px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.pf-foot a{color:#0E7C6B;font-weight:600}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="c3css">
+body{background:#F8F8F5}
+.c3{max-width:1200px;margin:0 auto;padding:0 32px;color:#13233A}
+.c3 h1,.c3 h2,.c3 h3{color:#13233A}
+.c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-hero{padding:96px 0 56px}
+.c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
+.c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
+.c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
+.c3-client b{color:#13233A;font-weight:600}
+.c3-impact{padding:40px 0 56px;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
+.c3-kicker{margin:0 0 28px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-imp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center}
+.c3-big b{display:block;font-size:clamp(64px,7.6vw,104px);line-height:.95;letter-spacing:-0.04em;color:#0E7C6B;font-weight:700;white-space:nowrap}
+.c3-big b small{font-size:.34em;letter-spacing:-0.01em}
+.c3-big span{display:block;margin-top:14px;font-size:18px;line-height:1.45;color:#24313F;max-width:340px}
+.c3-four{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;list-style:none}
+.c3-four li{padding:22px 28px;border-left:1px solid #DDE3E1}
+.c3-four li:nth-child(n+3){border-top:1px solid #DDE3E1}
+.c3-four b{display:block;font-size:clamp(32px,3.4vw,44px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
+.c3-four span{display:block;margin-top:10px;font-size:15.5px;color:#3A4757}
+.c3-sec>p.c3-k{margin:0 0 10px;font-size:15.5px;font-weight:700;color:#0E7C6B}
+.c3-agents{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:36px 0 0;padding:0;list-style:none}
+.c3-agents li{padding:14px 0;border-top:1px solid #DDE3E1;font-size:16.5px;color:#24313F}
+.c3-agents b{color:#0E7C6B;margin-right:10px;font-variant-numeric:tabular-nums}
+.c3-figs figure{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:48px;align-items:center}
+.c3-figs figure:nth-child(even){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.c3-figs figure:nth-child(even) a{order:2}
+.c3-figs figcaption h3{font-size:22px;margin:0 0 10px}
+.c3-figs figcaption p{margin:0;font-size:17px;line-height:1.65}
+.c3-cta a{display:inline-block;margin-top:20px;padding:14px 22px;border-radius:999px;background:#0E7C6B;color:#fff;font-weight:600;text-decoration:none}
+.c3-cta a:hover{background:#0B6457}
+.c3-bars ul{list-style:none;margin:0;padding:0}
+.c3-bh{display:flex;justify-content:space-between;gap:16px;margin:0 0 6px;font-size:14px;color:#5B6675}
+.c3-bh .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px -1px 14px}
+.c3-bars i.b{background:#DDE3E1}.c3-bars i.a{background:#0E7C6B}
+.c3-bars li{display:grid;grid-template-columns:150px 1fr 112px 96px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-bars li:first-child{border-top:0}
+.c3-bars .t{font-size:16px;font-weight:600;color:#13233A}
+.c3-bars .tr{position:relative;height:14px}
+.c3-bars .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px}
+.c3-bars .n{font-size:15.5px;color:#3A4757;white-space:nowrap}.c3-bars .n b{font-size:19px;color:#13233A}
+.c3-bars .pc{font-size:15px;font-weight:700;color:#0E7C6B;text-align:right;white-space:nowrap}
+.c3-more{margin:40px 0 0;border-top:1px solid #DDE3E1;border-bottom:1px solid #DDE3E1}
+.c3-more summary{cursor:pointer;list-style:none;padding:20px 0;font-size:18px;font-weight:700;color:#13233A;display:flex;justify-content:space-between;align-items:center}
+.c3-more summary::-webkit-details-marker{display:none}
+.c3-more summary::after{content:"+";font-size:26px;font-weight:400;color:#0E7C6B;line-height:1}
+.c3-more[open] summary::after{content:"−"}
+.c3-more summary:focus-visible{outline:2px solid #0E7C6B;outline-offset:4px}
+.c3-alist{list-style:none;margin:0;padding:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.c3-alist li{padding:14px 0;border-top:1px solid #E6EAE8}
+.c3-alist b{display:block;font-size:16.5px;color:#13233A}
+.c3-alist span{display:block;margin-top:3px;font-size:15.5px;line-height:1.55;color:#3A4757}
+.c3-tech{margin:48px 0 0}
+.c3-tech h3{font-size:18px;margin:0 0 18px}
+.c3-tech p{margin:0;font-size:15.5px;line-height:1.6;color:#24313F}
+.c3-tech b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:6px}
+.c3-arch{display:grid;grid-template-columns:1fr 260px;gap:12px}
+.c3-layers{display:flex;flex-direction:column;gap:12px}
+.c3-layers .ly{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:20px;background:#FFFFFF;border:1px solid #DDE3E1;border-radius:12px;padding:18px 22px}
+.c3-layers .ly.hl{background:#E6F2EF;border-color:#BFDCD4}
+.c3-arch .ln2{margin:0;font-size:15.5px;font-weight:700;color:#13233A}
+.c3-arch .lyd{display:block;margin-top:4px;font-size:13.5px;font-weight:400;line-height:1.45;color:#5B6675}
+.c3-arch ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.c3-arch li{font-size:14.5px;padding:6px 12px;border-radius:999px;background:#F3F6F4;color:#24313F;border:1px solid #E1E7E5}
+.c3-layers .ly.hl li{background:#FFFFFF}
+.c3-ctrl{background:#FFF8EC;border:1px solid #EBCB8B;border-radius:12px;padding:22px}
+.c3-ctrl .ln2{color:#13233A;margin-bottom:14px}
+.c3-ctrl ul{flex-direction:column;gap:10px}
+.c3-ctrl li{background:transparent;border:0;border-left:2px solid #D9A441;border-radius:0;padding:2px 0 2px 12px;color:#24313F;font-size:14.5px;line-height:1.45}
+.c3-stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.c3-stats li{padding:8px 28px;border-left:1px solid #DDE3E1}
+.c3-stats b{display:block;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-0.02em;color:#13233A}
+.c3-stats span{display:block;margin-top:10px;font-size:15.5px;line-height:1.45;color:#3A4757}
+.c3-links{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.c3-link{display:inline-block;padding:10px 18px;border-radius:999px;border:1.5px solid #0E7C6B;color:#0E7C6B;font-weight:600;text-decoration:none;font-size:15.5px}
+.c3-link:hover{background:#E6F2EF}
+.c3-deep h3{font-size:19px;margin:40px 0 14px}
+.c3-deep .tbl{overflow-x:auto;border:1px solid #DDE3E1;border-radius:12px;background:#fff}
+.c3-deep table{width:100%;border-collapse:collapse;font-size:15px}
+.c3-deep th{text-align:left;font-size:13.5px;color:#5B6675;font-weight:600;padding:12px 16px;border-bottom:1px solid #DDE3E1;background:#F7F9F8}
+.c3-deep td{padding:12px 16px;border-top:1px solid #EDF1EF;vertical-align:top;color:#24313F;line-height:1.5}
+.c3-deep tr:first-child td{border-top:0}
+.c3-deep code{font:600 14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#13233A;white-space:nowrap}
+.c3-deep .acc{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.c3-deep .acc.r{background:#E6F2EF;color:#0E7C6B}.c3-deep .acc.w{background:#FFF4E0;color:#8A5A00}.c3-deep .acc.d{background:#FDE8E4;color:#A23B26}
+.c3-deep table.cmp td:first-child{width:22%;color:#13233A}
+.c3-deep table.cmp td{width:39%}
+.c3-deep td.num{font-size:20px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;text-align:right}
+.c3-deep td.num.r{color:#0E7C6B}.c3-deep td.num.w{color:#8A5A00}
+.c3-deep .calls{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.c3-deep .calls.code{grid-template-columns:1fr}
+.c3-deep .calls.code .call{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:4px 28px;align-items:start}
+.c3-deep .calls.code h4,.c3-deep .calls.code .lbl{grid-column:1/-1}
+.c3-deep .calls.code .cap{margin:0}
+.c3-deep .calls.one{grid-template-columns:1fr;max-width:760px}
+.c3-deep .call{background:#fff;border:1px solid #DDE3E1;border-radius:12px;padding:18px 20px;min-width:0}
+.c3-deep .call h4{margin:0 0 10px;font-size:16.5px}
+.c3-deep .call .cap{margin:12px 0 0;font-size:14.5px;line-height:1.55;color:#3A4757}
+.c3-deep .lbl{margin:12px 0 6px;font-size:12.5px;font-weight:700;color:#0E7C6B}
+.c3-deep pre{margin:0;background:#F3F6F4;border-radius:8px;padding:12px 14px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#13233A;overflow-x:auto;white-space:pre}
+.c3-deep .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:st}
+.c3-deep .steps.five{grid-template-columns:repeat(5,1fr)}
+.c3-deep .steps li{counter-increment:st;background:#fff;border:1px solid #DDE3E1;border-radius:12px;padding:16px 18px}
+.c3-deep .steps li::before{content:counter(st,decimal-leading-zero);display:block;font-size:13px;font-weight:700;color:#0E7C6B;margin-bottom:6px}
+.c3-deep .steps li.ai{background:#13233A;border-color:#13233A}.c3-deep .steps li.ai b{color:#fff}.c3-deep .steps li.ai span{color:#C7D3DD}.c3-deep .steps li.ai::before{color:#7FD1BF}
+.c3-deep .steps li.chk{background:#FFF4E0;border-color:#EBCB8B}
+.c3-deep .steps b{display:block;font-size:16px;color:#13233A}.c3-deep .steps span{display:block;margin-top:4px;font-size:14.5px;line-height:1.5;color:#3A4757}
+.c3-deep .sep{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 40px}
+.c3-deep .sep div{border-top:2px solid #0E7C6B;padding-top:14px}
+.c3-deep .sep h4{margin:0 0 6px;font-size:17px}.c3-deep .sep p{margin:0;font-size:16px;line-height:1.6;color:#3A4757}
+.c3-strip{display:grid;grid-template-columns:1.25fr repeat(4,1fr);margin:0;padding:0;list-style:none}
+.c3-strip li{padding:0 28px;border-left:1px solid #DDE3E1}
+.c3-strip li:first-child{padding-left:0;border-left:0}
+.c3-strip b{display:block;font-size:clamp(34px,3.6vw,48px);line-height:1;letter-spacing:-0.03em;color:#13233A;font-weight:700;white-space:nowrap}
+.c3-strip li:first-child b{color:#0E7C6B}
+.c3-strip span{display:block;margin-top:12px;font-size:15.5px;line-height:1.45;color:#3A4757}
+.c3-foot{margin:28px 0 0;font-size:14.5px;line-height:1.55;color:#5B6675;max-width:900px}
+.c3-sec{padding:88px 0 0}
+.c3-ps{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.c3-ps h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:0}
+.c3-ps .c3-lead{font-size:18px}
+.c3-sec>h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin:0}
+.c3-lead{margin:16px 0 0;font-size:19px;line-height:1.6;color:#3A4757;max-width:720px}
+.c3-ed{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px}
+.c3-ed h3{font-size:15.5px;font-weight:700;color:#0E7C6B;margin:0 0 12px}
+.c3-ed p{margin:0 0 16px;font-size:17.5px;line-height:1.7;color:#24313F}
+.c3-ed ul{margin:4px 0 0;padding:0;list-style:none}
+.c3-ed li{padding:12px 0;border-top:1px solid #DDE3E1;font-size:16.5px;line-height:1.5;color:#24313F}
+.c3-ed li b{color:#13233A}
+.c3-diagram{margin:44px 0 0;overflow-x:auto}
+.c3-diagram svg{display:block;width:100%;min-width:900px;height:auto}
+.c3-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:32px;margin:56px 0 0;padding:0;list-style:none;counter-reset:f}
+.c3-flow li{counter-increment:f}
+.c3-flow li::before{content:counter(f,decimal-leading-zero);display:block;font-size:28px;font-weight:700;color:#0E7C6B;letter-spacing:-0.02em;margin-bottom:10px}
+.c3-flow b{display:block;font-size:17px}
+.c3-flow span{display:block;margin-top:4px;font-size:15.5px;line-height:1.5;color:#3A4757}
+.c3-stack{margin:44px 0 0;padding-top:20px;border-top:1px solid #DDE3E1;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 64px}
+.c3-stack p{margin:0;font-size:16px;line-height:1.6;color:#24313F}
+.c3-stack b{display:block;font-size:15.5px;color:#0E7C6B;margin-bottom:4px}
+.c3-figs{display:flex;flex-direction:column;gap:64px;margin-top:44px}
+.c3-figs figure{margin:0}
+.c3-figs figcaption p{color:#3A4757}
+.c3-figs img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 1px 2px rgba(19,35,58,.06),0 18px 50px rgba(19,35,58,.10)}
+.c3-note{margin:28px 0 0;font-size:14.5px;color:#5B6675}
+.c3-safe{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:40px}
+.c3-safe div{border-top:2px solid #0E7C6B;padding-top:18px}
+.c3-safe h3{font-size:19px;margin:0 0 8px}
+.c3-safe p{margin:0;font-size:16.5px;line-height:1.6;color:#3A4757}
+.c3-cta{margin:104px 0 0;padding:64px 0 80px;border-top:1px solid #DDE3E1}
+.c3-cta h2{font-size:clamp(26px,2.8vw,34px);letter-spacing:-0.02em;margin:0}
+.c3-cta p{margin:12px 0 0;font-size:18px;line-height:1.6;color:#3A4757;max-width:640px}
+.c3-diagram .ln{stroke-dasharray:300;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){.c3-diagram.anim .ln{animation:c3d 1.1s ease-out both}.c3-diagram.anim .nd{animation:c3f .6s ease-out both}}
+@keyframes c3d{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+@keyframes c3f{from{opacity:0}to{opacity:1}}
+@media (max-width:980px){.c3-arch{grid-template-columns:1fr}.c3-strip{grid-template-columns:repeat(2,1fr);gap:32px 0}.c3-strip li:nth-child(even){padding-left:0;border-left:0}.c3-strip li:first-child{grid-column:1/-1}.c3-flow{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.c3-deep .calls.code .call{grid-template-columns:1fr}.c3-deep .calls,.c3-deep .sep{grid-template-columns:1fr}.c3-deep .steps,.c3-deep .steps.five{grid-template-columns:1fr 1fr}.c3-stats{grid-template-columns:1fr;gap:20px}.c3-stats li{border-left:0;padding:0}.c3-imp{grid-template-columns:1fr;gap:28px}.c3-four li:nth-child(odd){border-left:0;padding-left:0}.c3-figs figure,.c3-figs figure:nth-child(even){grid-template-columns:1fr;gap:20px}.c3-figs figure:nth-child(even) a{order:0}.c3-figs figure a{order:2}.c3-agents{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.c3-big b{white-space:normal;font-size:clamp(52px,15vw,72px)}.c3-alist{grid-template-columns:1fr}.c3-layers .ly{grid-template-columns:1fr;gap:10px}.c3-bars li{grid-template-columns:1fr auto;gap:8px 12px}.c3-bars .tr{grid-column:1/-1;order:3}.c3-bars .pc{text-align:left}.c3-bh .lg i:first-child{margin-left:0}.c3-ps{grid-template-columns:1fr;gap:48px}.c3-agents{grid-template-columns:1fr}.c3-ed,.c3-stack,.c3-safe{grid-template-columns:1fr;gap:32px}.c3-flow{grid-template-columns:1fr}.c3-hero{padding-top:64px}.c3-sec{padding-top:64px}}
+
+a.pf-zoom{display:block;cursor:zoom-in}
+#pf-lb{position:fixed;inset:0;background:rgba(10,24,23,.92);display:none;align-items:center;justify-content:center;padding:24px;z-index:50;cursor:zoom-out}
+#pf-lb.on{display:flex}
+#pf-lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+#pf-lb button{position:absolute;top:16px;right:20px;background:none;border:0;color:#fff;font:600 16px Inter,system-ui,sans-serif;cursor:pointer;padding:8px}
+</style>
+</head>
+<body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
+<header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
+<main><div class="c3">
+<section class="c3-hero"><p class="c3-tag">Developer tooling · Claude Code · Open source</p><h1>Claude Code set up for a team, with rules that hold every time</h1><p class="c3-sub">A repository configured the way an engineering team would share Claude Code: team rules and the test command in git, rules that load only for the files they cover, a read-only review skill and a hook that blocks edits to secrets.</p>
+<p class="c3-client"><b>Type:</b> Open-source project on a small fictional Python shop</p></section>
+<section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Results</h2>
+<div class="c3-imp"><div class="c3-big"><b>Refused</b><span>Asking Claude to change a fake key in .env with the hook on. Without the hook, the same request went through</span></div>
+<ul class="c3-stats"><li><b>Exit 2</b><span>The hook's answer to an edit of .env, by the Edit tool or a shell command, so the edit never runs</span></li><li><b>Exit 0</b><span>Its answer to an ordinary file such as store/orders.py, so normal work isn't slowed down</span></li><li><b>40 / 40</b><span>Unit tests passing, run with the command written in CLAUDE.md</span></li></ul></div>
+</section>
+<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/claude-code-hook.jpg" aria-label="Open full size: The shared setup and the hook"><img src="../../images/work/claude-code-hook.jpg" alt="The shared setup files, the hook blocking two edits to .env and allowing an ordinary file, and 40 tests passing." loading="lazy"></a><figcaption><h3>The shared setup and the hook</h3><p>What is shared in git, what stays local, and the hook's answer to three tool calls.</p></figcaption></figure></div><p class="c3-note">Real output from the repository. Click the screen to see it full size.</p></section>
+<section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Letting an AI coding tool work on a team's repository raises practical questions. Does it know the team's rules? Can it be kept away from secrets? Can its settings be shared without sharing anyone's personal preferences or keys?</p><p class="c3-lead">A rule written only in a prompt can be argued around. Some rules have to hold every time.</p></div>
+<div><h2>Solution</h2><p class="c3-lead">Team rules, the test command and shared tools live in the repository, so every developer's Claude Code behaves the same way. Personal settings and secrets stay out of git. Anything that must hold every time is a hook that runs before each tool call.</p></div></section>
+<section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I set up the repository, wrote the rules, the review skill and the hook, and tested the hook directly with sample tool calls.</p>
+<div class="c3-diagram"><svg viewBox="0 0 1200 342" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Claude Code set up for a team, with rules that hold every time" font-family="Inter,system-ui,sans-serif">
+<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
+<g class="nd" style="animation-delay:0.0s">
+<text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Shared in git</text>
+<rect x="40" y="44" width="197" height="178" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Team setup</text>
+<line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
+<text x="72" y="121" font-size="13" fill="#3A4757">CLAUDE.md: test</text>
+<text x="72" y="138" font-size="13" fill="#3A4757">command and team</text>
+<text x="72" y="155" font-size="13" fill="#3A4757">rules</text>
+<circle cx="62" cy="175" r="3" fill="#0E7C6B"/>
+<text x="72" y="179" font-size="13" fill="#3A4757">.mcp.json: shared MCP</text>
+<text x="72" y="196" font-size="13" fill="#3A4757">server</text>
+</g>
+<path class="ln" style="animation-delay:0.1s" d="M240 133.0 L268 133.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.12s">
+<text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Loaded when needed</text>
+<rect x="271" y="44" width="197" height="178" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="289" y="78" font-size="16.5" font-weight="700" fill="#13233A">Path-scoped rules</text>
+<line x1="289" y1="101" x2="450" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="293" cy="117" r="3" fill="#0E7C6B"/>
+<text x="303" y="121" font-size="13" fill="#3A4757">Test rules load only</text>
+<text x="303" y="138" font-size="13" fill="#3A4757">for tests/**/*.py</text>
+</g>
+<path class="ln" style="animation-delay:0.22s" d="M471 133.0 L499 133.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.24s">
+<text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Claude Code</text>
+<rect x="502" y="44" width="197" height="178" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="520" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Proposes a tool</text>
+<text x="520" y="99" font-size="16.5" font-weight="700" fill="#FFFFFF">call</text>
+<line x1="520" y1="122" x2="680" y2="122" stroke="#2E4560" stroke-width="1"/>
+<circle cx="524" cy="138" r="3" fill="#7FD1BF"/>
+<text x="534" y="142" font-size="13" fill="#C7D3DD">Edit, Write or Bash</text>
+</g>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 133.0 L729 133.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.36s">
+<text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">PreToolUse hook</text>
+<rect x="732" y="44" width="197" height="178" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">Checks every call</text>
+<line x1="750" y1="101" x2="911" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="754" cy="117" r="3" fill="#0E7C6B"/>
+<text x="764" y="121" font-size="13" fill="#3A4757">An edit to .env:</text>
+<text x="764" y="138" font-size="13" fill="#3A4757">blocked, exit 2</text>
+<circle cx="754" cy="158" r="3" fill="#0E7C6B"/>
+<text x="764" y="162" font-size="13" fill="#3A4757">Anything else:</text>
+<text x="764" y="179" font-size="13" fill="#3A4757">allowed, exit 0</text>
+</g>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 133.0 L960 133.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.48s">
+<text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Review skill</text>
+<rect x="963" y="44" width="197" height="178" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">Read-only</text>
+<line x1="981" y1="101" x2="1142" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="985" cy="117" r="3" fill="#0E7C6B"/>
+<text x="995" y="121" font-size="13" fill="#3A4757">Runs in a separate</text>
+<text x="995" y="138" font-size="13" fill="#3A4757">agent</text>
+<circle cx="985" cy="158" r="3" fill="#0E7C6B"/>
+<text x="995" y="162" font-size="13" fill="#3A4757">Read, Grep and Glob</text>
+<text x="995" y="179" font-size="13" fill="#3A4757">only</text>
+</g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="256" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="291" text-anchor="middle" font-size="13.5" fill="#24313F">Secrets and personal settings (.env, .claude/settings.local.json) are ignored by git  ·  40 unit tests</text></g>
+</svg></div>
+
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly hl"><p class="ln2">AI coding tool<span class="lyd">The tool the team shares one setup for</span></p><ul><li>Claude Code</li></ul></div><div class="ly"><p class="ln2">Project memory<span class="lyd">Team rules and the test command, plus rules that load only for matching files</span></p><ul><li>CLAUDE.md</li><li>Path-scoped rules in .claude/rules</li></ul></div><div class="ly"><p class="ln2">Skills<span class="lyd">A code review that reads but never edits</span></p><ul><li>review: read-only, runs in a separate agent</li></ul></div><div class="ly"><p class="ln2">Hooks<span class="lyd">Blocks edits to .env before the tool runs</span></p><ul><li>PreToolUse hook in Python</li><li>Registered in .claude/settings.json</li></ul></div><div class="ly"><p class="ln2">Integrations<span class="lyd">The same tools for every developer</span></p><ul><li>MCP over HTTP: Claude Code documentation server</li><li>Shared in .mcp.json</li></ul></div><div class="ly"><p class="ln2">Code and tests<span class="lyd">The fictional shop and its 40 tests</span></p><ul><li>Python</li><li>unittest</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Hook blocks .env edits by Edit, Write and shell commands</li><li>Review skill limited to Read, Grep and Glob</li><li>Secrets and personal settings ignored by git</li><li>Hook tested with sample JSON, no model needed</li></ul></div></div></div></section>
+<section class="c3-sec c3-deep"><h2>Under the hood</h2><p class="c3-lead">Everything below is taken from the open-source repository.</p><h3>The hook and the review skill</h3><div class="calls code"><div class="call"><h4>The PreToolUse hook</h4><p class="lbl">.claude/hooks/protect_env.py</p><pre>data = json.load(sys.stdin)
+tool = data.get(&quot;tool_name&quot;, &quot;&quot;)
+inp = data.get(&quot;tool_input&quot;, {})
+
+if tool in (&quot;Edit&quot;, &quot;Write&quot;):
+    hit = os.path.basename(inp.get(&quot;file_path&quot;, &quot;&quot;)) == &quot;.env&quot;
+elif tool == &quot;Bash&quot;:
+    cmd = inp.get(&quot;command&quot;, &quot;&quot;)
+    hit = re.search(r&quot;(^|[\s/\&quot;&#x27;=&lt;&gt;|;&amp;])\.env(\s|$|[\&quot;&#x27;;&amp;|])&quot;, cmd) is not None
+else:
+    hit = False
+
+if hit:
+    print(&quot;Blocked: .env files are protected by a team hook.&quot;, file=sys.stderr)
+    sys.exit(2)
+sys.exit(0)</pre><p class="cap">Exit code 2 tells Claude Code to stop the tool call and show the message. The shell check catches commands such as sed or echo that write to .env.</p></div><div class="call"><h4>A review that can't edit</h4><p class="lbl">.claude/skills/review/SKILL.md (front matter)</p><pre>---
+name: review
+description: Reviews code for logic bugs, missing tests
+  and money rounding errors. Use when asked to review code.
+context: fork
+agent: Explore
+allowed-tools: Read, Grep, Glob
+---</pre><p class="cap">The skill runs in a separate agent with read-only tools, and reports findings as a table of location, issue and severity.</p></div></div><h3>What is shared, and what isn't</h3><div class="sep"><div><h4>CLAUDE.md</h4><p>The test command and two team rules: prices in USD rounded to 2 decimal places, and a unit test for every new function.</p></div><div><h4>Path-scoped rules</h4><p>The test rules declare paths: tests/**/*.py, so they load only when Claude works on a test file.</p></div><div><h4>Shared MCP server</h4><p>.mcp.json adds the Claude Code documentation server for everyone who clones the repository.</p></div><div><h4>Kept out of git</h4><p>.env and .claude/settings.local.json are in .gitignore, so secrets and personal preferences never get shared.</p></div></div></section>
+<section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>Rules that must hold are hooks</h3><p>A hook runs before every Edit, Write or Bash call and blocks any that touches .env, whatever the prompt says.</p></div><div><h3>A review that can't change code</h3><p>The review skill runs in a separate agent with read-only tools, so it reports findings instead of editing.</p></div><div><h3>Nothing personal in git</h3><p>Secrets and personal settings are ignored by git; only the team's settings are shared.</p></div></div></section>
+<section class="c3-cta"><h2>Rolling out Claude Code to a team?</h2><p>Let's set it up so your team's rules hold every time, and nobody's secrets end up in git.</p><p><b>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</b></p></section>
+</div></main>
+<footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="pf-lb" role="dialog" aria-modal="true" aria-label="Full-size screenshot"><button type="button">Close</button><img alt=""></div><script>
+(function(){var lb=document.getElementById('pf-lb'),im=lb.querySelector('img'),last;
+function close(){lb.classList.remove('on');im.removeAttribute('src');if(last)last.focus();}
+document.querySelectorAll('a.pf-zoom').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();last=a;im.src=a.href;im.alt=a.querySelector('img').alt;lb.classList.add('on');lb.querySelector('button').focus();});});
+lb.addEventListener('click',close);document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close();});})();
+</script><script id="c3js">
+(function(){var d=document.querySelector('.c3-diagram');if(!d||!('IntersectionObserver' in window))return;
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){d.classList.add('anim');o.disconnect();}});},{threshold:.25});o.observe(d);})();
+</script>
+</body>
+</html>

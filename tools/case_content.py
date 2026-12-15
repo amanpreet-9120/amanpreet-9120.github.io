@@ -609,3 +609,6 @@ for _p in PROJECTS:
     _p.update(STACKS.get(_p["slug"], {}))
     _p.update(DEEP.get(_p["slug"], {}))
     _p.update(ARCH.get(_p["slug"], {}))
+
+from case_content_oss import OSS  # noqa: E402
+PROJECTS.extend(OSS)

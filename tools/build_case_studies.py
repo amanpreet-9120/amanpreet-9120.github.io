@@ -49,7 +49,13 @@ def clean(html):
 def build(p, version):
     v = VERSIONS[version]
     path = v["dir"] / f"{p['slug']}.html"
+    if not path.exists():  # new project: start from an existing page shell
+        shell = (v["dir"] / "claims-extraction.html").read_text(encoding="utf-8")
+        shell = re.sub(r"<title>.*?</title>", f"<title>{p['card']} | Amanpreet Kaur</title>", shell, count=1)
+        path.write_text(shell, encoding="utf-8")
     html = clean(path.read_text(encoding="utf-8"))
+    desc = re.sub(r"<[^>]+>", "", p["sub"]).replace('"', "&quot;")
+    html = re.sub(r'<meta content="[^"]*" name="description"/>', lambda m: f'<meta content="{desc}" name="description"/>', html, count=1)
     q = dict(p)
     if version == "upwork":  # no links that leave the site
         q["links"] = [(l, h) for l, h in p.get("links", []) if not h.startswith("http")]
