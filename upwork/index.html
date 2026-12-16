@@ -26,6 +26,8 @@ header .name{color:#fff;font-family:Inter, system-ui, sans-serif;font-weight:700
 header nav{display:flex;gap:22px;margin-left:auto}
 header nav a{color:#DDF3EC;text-decoration:none;font-size:15px;font-weight:500}
 header nav a:hover{color:#fff}
+header nav a,header .name,header .btn{white-space:nowrap}
+@media (max-width:960px){header nav{display:none}}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:11px 20px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none}
 .btn.primary{background:var(--mint);color:var(--ink)}
 .btn.ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
@@ -173,7 +175,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 <body>
 <header><div class="wrap">
   <a class="name" href="#top">Amanpreet Kaur</a>
-  <nav aria-label="Sections"><a href="#services">Services</a><a href="#testimonials">Testimonials</a><a href="#work">Work</a><a href="#methods">Patterns</a><a href="#experience">Experience</a><a href="#skills">Tech</a></nav>
+  <nav aria-label="Sections"><a href="#services">Services</a><a href="#testimonials">Testimonials</a><a href="#work">Work</a><a href="#methods">Approach</a><a href="#experience">Experience</a><a href="#skills">Tech stack</a></nav>
 </div></header>
 
 <main id="top">
@@ -358,7 +360,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <h2>Technologies</h2>
+  <h2>Tech stack</h2>
   <div class="tech">
     <div><b>AI agents and automation</b><span>LangGraph, LangChain, CrewAI, MCP, LangSmith, n8n, Make, Zapier</span></div>
     <div><b>Language models</b><span>Claude, OpenAI GPT, Gemini; Azure AI, AWS Bedrock, Vertex AI</span></div>
