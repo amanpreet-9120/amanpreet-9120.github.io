@@ -580,3 +580,22 @@ _ad.update(
             ("No verdict", "Founder-story ads had only 30 sales, too few to judge, so the report draws no conclusion instead of guessing.")],
     impact_note="Sample data for a made-up brand, not client results. The findings show differences between ad types, not proof of what caused them.",
 )
+
+# Presented as a method, like the other patterns: sample data mentioned once.
+_ad.update(
+    meta=("Format", "Open-source reference implementation"),
+    impact_title="What the method catches",
+    impact=[("$26 <small>vs $59</small>", "Ads with the cheapest sales can bring the least valuable customers. In the reference run, discount ads' customers were worth less than half the average over 60 days."),
+            ("4 stages", "Every ad checked at hook, hold, click and conversion, so you know exactly where it loses people."),
+            ("No verdict", "Ad types without enough sales are not judged. The report says so instead of guessing."),
+            ("In code", "Every number is calculated by code. AI only labels the creative.")],
+    impact_note="Reference run on sample data; results on your own data will differ.",
+    fig_note="From the open-source reference build. Click a screen to see it full size.",
+    sections=[dict(title="Why AI evaluation matters", paras=[
+        "Every ad is labelled with its angle, hook, format, persona and emotion. Those labels decide which group each ad's results count towards, so a labeling mistake quietly changes the conclusions, even when every calculation after it is correct.",
+        "That's why labels are checked against a hand-labelled set before the analysis is trusted. A simple keyword approach got 39 of 60 labels right, and with those labels the discount finding disappeared and weak hooks were blamed on the wrong ads."])],
+    prod=[("Your ad account and attribution", "Connect the real ad account and match its attribution settings, so the numbers agree with what your team already sees."),
+          ("UTM coverage checked first", "Measure how many orders can be joined to an ad before relying on value by angle."),
+          ("Controlled tests to confirm", "Use the analysis to choose what to test, then confirm with lift tests before shifting big budgets."),
+          ("Labels from the videos", "Transcripts and sampled frames from each ad, labelled into the same taxonomy, plus a daily scheduled run into BigQuery or Postgres.")],
+)
