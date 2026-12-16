@@ -527,3 +527,46 @@ OSS.append(dict(
     card_text="Ad-level results pulled daily into one database, every ad labelled with a fixed taxonomy, linked to customer value through UTMs, and a weekly report built on statistics in code.",
     card_res="Ads judged on customer value, with no verdict on thin data",
 ))
+
+
+# Creative analytics: business-led story, findings up front, evaluation and limitations spelt out.
+_ad = OSS[-1]
+_ad.update(
+    title="Know which ad creatives bring profitable customers, not just cheap conversions",
+    sub="A daily analytics pipeline that connects Meta ad performance to customer value. AI labels each ad's creative angle, and statistics in code find the winning creatives, the funnel drop-offs and what to test next.",
+    meta=("Format", "Open-source reference implementation on synthetic sample data"),
+    impact_title="What the sample analysis found",
+    impact=[("$26", "60-day value per customer from discount-led ads, the angle with the lowest cost per purchase ($19.75)"),
+            ("$55-$63", "60-day value per customer for the other angles with enough data to judge"),
+            ("4 ads", "Ingredient-science ads flagged for losing people at the hook"),
+            ("No verdict", "Founder-story ads: 30 purchases, below the minimum of 50, so no conclusion is drawn")],
+    impact_note="Illustrative findings from a synthetic dataset for a made-up brand, not real client results. "
+                "They are observational comparisons between angles, not causal lift measurements: audience mix, "
+                "spend allocation, campaign objectives and attribution can all shape them.",
+    figures=[("ads-weekly-report.jpg", "A weekly creative report table by angle: cost per purchase, conversion, 60-day value, 60-day ROAS and chargebacks, with verdicts and key learnings.",
+              "Creative performance vs customer value", "The angle with the cheapest purchases brings the least valuable customers."),
+             ("ads-funnel.jpg", "A funnel table by ad showing hook, hold, click and conversion rates, with the weak stage highlighted against the median ad.",
+              "Creative funnel diagnosis", "Hook, hold, click and conversion, with the stage that falls furthest below the median ad."),
+             ("ads-evidence.jpg", "Conversion rate by angle with 95% ranges against the account-wide rate, and the founder-story angle refused for too little data.",
+              "Evidence-based decisions", "Verdicts only when the 95% range clears the account-wide rate; thin data is refused.")],
+    fig_note="Real output from the open-source reference build, run on synthetic sample data for a made-up brand. Click a screen to see it full size.",
+    card_text="A daily pipeline that connects ad performance to customer value: AI labels each ad's creative angle, and statistics in code find winning creatives, funnel drop-offs and what to test next.",
+    card_res="Finds which creatives bring profitable customers, not just cheap conversions",
+    layers=[("Ad ingestion", ["Meta Marketing API"], "Ad-level daily insights, pagination, retries, and the last 3 days re-pulled"),
+            ("Customer data", ["E-commerce orders", "UTM tags"], "Orders joined to ads through utm_content"),
+            ("Database", ["SQLite (reference build)"], "BigQuery or Postgres are proposed for production, not implemented here"),
+            ("AI classification", ["LLM with structured output", "Reference build uses Claude"], "Labels creative only, through a schema built from the taxonomy"),
+            ("Analytics", ["Python", "Wilson and normal 95% intervals"], "Every rate, value and verdict calculated in code"),
+            ("Evaluation", ["Hand-labelled set: 12 ads, 5 fields, 60 labels", "23 automated tests"], "Labels checked before use; tests need no keys or network"),
+            ("Reporting", ["Weekly Markdown report"], "Learnings and next tests produced by fixed rules")],
+    sections=[
+        dict(title="Why AI evaluation matters", paras=[
+            "Every ad is labelled with five fields (angle, hook type, format, persona and emotion) from a fixed list. Those labels decide which group each ad's results count towards, so a labeling mistake quietly changes the conclusions even when every calculation after it is correct.",
+            "To show this, the repository includes a simple keyword labeler as a baseline. Against the hand-labelled set it gets 39 of 60 labels right. With those labels, the discount finding disappears and the weak hooks are blamed on the wrong angle.",
+            "The model labeler can only answer with the listed values, is validated in code and gets one repair attempt. In this reference build it is tested with simulated model responses, and its accuracy against the hand-labelled set is reported whenever the pipeline runs with a model key. The 39 of 60 figure is the keyword baseline, not the model."]),
+        dict(title="Limitations", cards=[
+            ("Observational, not causal", "Differences between angles are comparisons, not proof that an angle caused them. Lift tests are needed for that."),
+            ("Synthetic data", "The brand, ads, orders and findings are made up, with patterns planted on purpose. Real data is noisier."),
+            ("Attribution", "Results depend on how complete UTM tagging is and on each account's attribution window."),
+            ("Tested without a live account", "The Meta API client is tested against recorded-style responses, not a live ad account. Labels come from scripts, not the videos themselves.")])],
+)

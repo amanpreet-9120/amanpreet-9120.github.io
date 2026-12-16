@@ -506,6 +506,12 @@ def render(p, img, cta):
                      + (f'<p class="c3-links">{lk}</p>' if lk else "") + "".join(parts) + "</section>")
     problem = "".join(f'<p class="c3-lead">{x}</p>' for x in p["problem"])
     extra = ""
+    for sec in p.get("sections", []):   # free sections: a title, paragraphs, and optional title/text cards
+        body = "".join(f'<p class="c3-lead">{x}</p>' for x in sec.get("paras", []))
+        if sec.get("cards"):
+            cls = "c3-safe c3-two" if len(sec["cards"]) % 2 == 0 else "c3-safe"
+            body += f'<div class="{cls}">' + "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in sec["cards"]) + "</div>"
+        extra += f'<section class="c3-sec"><h2>{sec["title"]}</h2>{body}</section>'
     if p.get("applies"):
         extra += '<section class="c3-sec"><h2>Where this applies</h2><div class="c3-safe">' + "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in p["applies"]) + "</div></section>"
     if p.get("prod"):
