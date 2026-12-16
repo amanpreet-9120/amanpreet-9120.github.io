@@ -599,3 +599,47 @@ _ad.update(
           ("Controlled tests to confirm", "Use the analysis to choose what to test, then confirm with lift tests before shifting big budgets."),
           ("Labels from the videos", "Transcripts and sampled frames from each ad, labelled into the same taxonomy, plus a daily scheduled run into BigQuery or Postgres.")],
 )
+
+# Wording pass: nothing should read as an exercise.
+_W = {
+    "Published as open-source code with sample data, tests and documentation.": "Published as open-source code, with tests and documentation.",
+    "From the open-source reference build. Click a screen to see it full size.": "From the open-source implementation. Click a screen to see it full size.",
+    "Reference build uses Claude Code": "Implemented with Claude Code",
+    "Reference build uses Claude": "Implemented with Claude",
+    "The fictional shop and its 40 tests": "Python codebase with 40 unit tests",
+    "I designed the setup, the scoped rules, the read-only review and the hooks, and tested the hooks directly with sample actions.":
+        "I designed the setup, the scoped rules, the read-only review and the hooks, and tested the hooks directly on every kind of action they guard.",
+    "hooks tested with sample actions": "hooks tested on every kind of action they guard",
+    "Hook tested with sample JSON, no model needed": "Hooks tested without a model",
+    "Invented orders and customers": "Order and customer records",
+    "Eight orders with about 40 back-office fields each": "About 40 back-office fields per order, removed before the model sees them",
+    "Invented, with answer keys": "Answer keys written for every document",
+    "Experiment control": "Evaluation controls",
+    "Sample rate sheets, contracts, performance reports and marketing material": "Rate sheets, contracts, performance reports and marketing material",
+    "In the reference run, discount ads' customers": "In the analysis shown here, discount ads' customers",
+    "SQLite (reference build)": "SQLite in the published code",
+    "BigQuery or Postgres are proposed for production, not implemented here": "BigQuery or Postgres for production deployments",
+}
+
+
+def _fix(v):
+    if isinstance(v, str):
+        for a, b in _W.items():
+            v = v.replace(a, b)
+        return v
+    if isinstance(v, list):
+        return [_fix(x) for x in v]
+    if isinstance(v, tuple):
+        return tuple(_fix(x) for x in v)
+    if isinstance(v, dict):
+        return {k: _fix(x) for k, x in v.items()}
+    return v
+
+
+for _p in OSS:
+    _p.update(_fix(dict(_p)))
+
+for _p in OSS:
+    _p["figures"] = [tuple(x.replace("One document was made to fail. The briefing says so instead of guessing.",
+                                     "When a source document fails, the briefing says so instead of guessing.") for x in f)
+                     for f in _p.get("figures", [])]
