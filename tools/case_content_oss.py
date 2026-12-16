@@ -570,3 +570,13 @@ _ad.update(
             ("Attribution", "Results depend on how complete UTM tagging is and on each account's attribution window."),
             ("Tested without a live account", "The Meta API client is tested against recorded-style responses, not a live ad account. Labels come from scripts, not the videos themselves.")])],
 )
+
+# Plainer findings (the $59 is the customer-weighted average of the four other judged angles: $58.90).
+_ad.update(
+    impact_title="What the analysis found",
+    impact=[("$26 <small>vs $59</small>", "Discount ads brought the cheapest sales, but those customers were worth $26 each over 60 days, less than half the $59 average from the other ads."),
+            ("$19.75", "Cost per sale from discount ads, the lowest of any angle. Judged on cost alone, they look like the winners."),
+            ("4 ads", "Ingredient-science ads that lost viewers in the first seconds. Their openings need fixing."),
+            ("No verdict", "Founder-story ads had only 30 sales, too few to judge, so the report draws no conclusion instead of guessing.")],
+    impact_note="Sample data for a made-up brand, not client results. The findings show differences between ad types, not proof of what caused them.",
+)
