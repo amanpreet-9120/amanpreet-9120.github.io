@@ -67,6 +67,13 @@ body{background:#F8F8F5}
 .c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .c3-hero{padding:96px 0 56px}
 .c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
+.c3-hero.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.c3-hero.split h1{font-size:clamp(36px,3.9vw,54px);line-height:1.06}
+.c3-shot{margin:0}
+.c3-shot img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 44px rgba(15,46,44,.18)}
+.c3-shot figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:#55595F}
+.c3-shot figcaption b{color:#0F2E2C;font-weight:600}
+@media (max-width:1000px){.c3-hero.split{grid-template-columns:1fr;gap:36px}}
 .c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
 .c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
 .c3-client b{color:#13233A;font-weight:600}
@@ -232,13 +239,13 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Reusable pattern · AI coding assistants · Open source</p><h1>A team setup for AI coding assistants, with rules that hold every time</h1><p class="c3-sub">Shared rules, scoped instructions, read-only reviews and hooks that protect secrets, all kept in the repository so every developer's assistant works the same way.</p>
-<p class="c3-client"><b>Format:</b> Open-source reference implementation</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/claude-code-team-workflow">View the code</a></p></section>
+<section class="c3-hero split"><div class="c3-htext"><p class="c3-tag">Reusable pattern · AI coding assistants · Open source</p><h1>A team setup for AI coding assistants, with rules that hold every time</h1><p class="c3-sub">Shared rules, scoped instructions, read-only reviews and hooks that protect secrets, all kept in the repository so every developer's assistant works the same way.</p>
+<p class="c3-client"><b>Format:</b> Open-source reference implementation</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/claude-code-team-workflow">View the code</a></p></div><figure class="c3-shot"><a class="pf-zoom" href="../images/work/claude-code-hook.jpg" aria-label="Open full size: The shared setup and the hook"><img src="../images/work/claude-code-hook.jpg" alt="The shared setup files, the hook blocking two edits to .env and allowing an ordinary file, and 40 tests passing."></a><figcaption><b>The shared setup and the hook.</b> What is shared in git, what stays local, and the hook's answer to three tool calls.</figcaption></figure></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What it guarantees</h2>
 <div class="c3-imp"><div class="c3-big"><b>Every time</b><span>Edits to secret files are blocked before they run, whatever the assistant is asked to do</span></div>
 <ul class="c3-stats"><li><b>One setup</b><span>Rules, test commands, review skills and tools shared by the whole team through the repository</span></li><li><b>Read-only</b><span>Code reviews run in a separate agent that can read the code but never change it</span></li><li><b>Nothing personal</b><span>Secrets and personal settings stay out of version control</span></li></ul></div>
 <p class="c3-foot">Published as open-source code, with tests and documentation.</p></section>
-<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/claude-code-hook.jpg" aria-label="Open full size: The shared setup and the hook"><img src="../images/work/claude-code-hook.jpg" alt="The shared setup files, the hook blocking two edits to .env and allowing an ordinary file, and 40 tests passing." loading="lazy"></a><figcaption><h3>The shared setup and the hook</h3><p>What is shared in git, what stays local, and the hook's answer to three tool calls.</p></figcaption></figure></div><p class="c3-note">From the open-source implementation. Click a screen to see it full size.</p></section>
+
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Teams adopting AI coding assistants need them to follow the team's rules, stay away from secrets and share one setup without sharing anyone's personal keys.</p><p class="c3-lead">A rule written only in a prompt can be argued around. Some rules have to hold every time.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">Team rules, scoped instructions and shared tools live in the repository. Anything that must always hold is a hook that checks each action before it runs, so it doesn't depend on the prompt.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I designed the setup, the scoped rules, the read-only review and the hooks, and tested the hooks directly on every kind of action they guard.</p>

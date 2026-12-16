@@ -67,6 +67,13 @@ body{background:#F8F8F5}
 .c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .c3-hero{padding:96px 0 56px}
 .c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
+.c3-hero.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.c3-hero.split h1{font-size:clamp(36px,3.9vw,54px);line-height:1.06}
+.c3-shot{margin:0}
+.c3-shot img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 44px rgba(15,46,44,.18)}
+.c3-shot figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:#55595F}
+.c3-shot figcaption b{color:#0F2E2C;font-weight:600}
+@media (max-width:1000px){.c3-hero.split{grid-template-columns:1fr;gap:36px}}
 .c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
 .c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
 .c3-client b{color:#13233A;font-weight:600}
@@ -232,13 +239,13 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Clinics · Voice AI</p><h1>A voice receptionist that answers every call on the first ring</h1><p class="c3-sub">A voice agent answers inbound calls, runs patient intake, checks the live calendar and books the appointment, handing off to staff when needed.</p>
-<p class="c3-client"><b>Type:</b> Product build, configurable per clinic</p></section>
+<section class="c3-hero split"><div class="c3-htext"><p class="c3-tag">Clinics · Voice AI</p><h1>A voice receptionist that answers every call on the first ring</h1><p class="c3-sub">A voice agent answers inbound calls, runs patient intake, checks the live calendar and books the appointment, handing off to staff when needed.</p>
+<p class="c3-client"><b>Type:</b> Product build, configurable per clinic</p></div><figure class="c3-shot"><a class="pf-zoom" href="../images/work/voice-receptionist-dashboard.jpg" aria-label="Open full size: The staff dashboard"><img src="../images/work/voice-receptionist-dashboard.jpg" alt="A clinic's live call dashboard. A list of the day's calls shows bookings, one call sent to staff and one caller told to contact emergency services."></a><figcaption><b>The staff dashboard.</b> After an evening call: intake, urgency check, booking and confirmation, with nothing left for staff to do.</figcaption></figure></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What it does</h2>
 <div class="c3-imp"><div class="c3-big"><b>24/7</b><span>Calls answered on the first ring</span></div>
 <ul class="c3-stats"><li><b>Live calendar</b><span>Checks availability and books the slot</span></li><li><b>Emergencies</b><span>Callers told to contact emergency services right away</span></li><li><b>Hand-offs</b><span>Calls it can't resolve go to staff with a summary</span></li></ul></div>
 </section>
-<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/voice-receptionist-dashboard.jpg" aria-label="Open full size: The staff dashboard"><img src="../images/work/voice-receptionist-dashboard.jpg" alt="A clinic's live call dashboard. A list of the day's calls shows bookings, one call sent to staff and one caller told to contact emergency services." loading="lazy"></a><figcaption><h3>The staff dashboard</h3><p>After an evening call: intake, urgency check, booking and confirmation, with nothing left for staff to do.</p></figcaption></figure></div><p class="c3-note">Example screen with a made-up clinic and callers. Click the screen to see it full size.</p></section>
+
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Calls outside office hours went to voicemail, and front-desk staff spent much of the day on scheduling calls.</p><p class="c3-lead">Each receptionist collected intake details differently.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">A voice agent that answers every call, runs the same intake each time, judges urgency, matches the caller to the right doctor and books the slot. Staff see every call, transcript and booking on a live dashboard.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built it as a product, configurable per clinic: doctors, opening hours and triage rules.</p>

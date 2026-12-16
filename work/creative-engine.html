@@ -67,6 +67,13 @@ body{background:#F8F8F5}
 .c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .c3-hero{padding:96px 0 56px}
 .c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
+.c3-hero.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.c3-hero.split h1{font-size:clamp(36px,3.9vw,54px);line-height:1.06}
+.c3-shot{margin:0}
+.c3-shot img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 44px rgba(15,46,44,.18)}
+.c3-shot figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:#55595F}
+.c3-shot figcaption b{color:#0F2E2C;font-weight:600}
+@media (max-width:1000px){.c3-hero.split{grid-template-columns:1fr;gap:36px}}
 .c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
 .c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
 .c3-client b{color:#13233A;font-weight:600}
@@ -232,13 +239,13 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Marketing creative engine · Multi-agent AI</p><h1>From one brief to finished, on-brand campaign assets in under an hour</h1><p class="c3-sub">Five AI agents work like a creative team: they check the brief, learn from past winners, write the copy, design the image and check it before delivery.</p>
-<p class="c3-client"><b>Used by:</b> The client's marketing team, for real campaigns</p></section>
+<section class="c3-hero split"><div class="c3-htext"><p class="c3-tag">Marketing creative engine · Multi-agent AI</p><h1>From one brief to finished, on-brand campaign assets in under an hour</h1><p class="c3-sub">Five AI agents work like a creative team: they check the brief, learn from past winners, write the copy, design the image and check it before delivery.</p>
+<p class="c3-client"><b>Used by:</b> The client's marketing team, for real campaigns</p></div><figure class="c3-shot"><a class="pf-zoom" href="../images/work/creative-engine-campaign.jpg" aria-label="Open full size: One brief, a full campaign"><img src="../images/work/creative-engine-campaign.jpg" alt="A creative studio web app. The brief for an autumn sale on the left, and the finished social posts, banners and email headers on the right."></a><figcaption><b>One brief, a full campaign.</b> 12 checked assets in 39 minutes. Two were redone for logo spacing before the team saw them.</figcaption></figure></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
 <div class="c3-imp"><div class="c3-big"><b>Under 1 hour</b><span>From brief to finished assets, down from several days</span></div>
 <ul class="c3-stats"><li><b>10-25</b><span>Finished assets from each brief</span></li><li><b>5</b><span>Specialist agents</span></li><li><b>Every asset</b><span>Checked for clarity and size before delivery</span></li></ul></div>
 </section>
-<section class="c3-sec"><h2>Inside the system</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/creative-engine-campaign.jpg" aria-label="Open full size: One brief, a full campaign"><img src="../images/work/creative-engine-campaign.jpg" alt="A creative studio web app. The brief for an autumn sale on the left, and the finished social posts, banners and email headers on the right." loading="lazy"></a><figcaption><h3>One brief, a full campaign</h3><p>12 checked assets in 39 minutes. Two were redone for logo spacing before the team saw them.</p></figcaption></figure></div><p class="c3-note">Example screen with a made-up brand. Click the screen to see it full size.</p></section>
+
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Producing dozens of variations of an asset for one campaign was impractical, and banners, social posts and emails needed heavy designer time.</p><p class="c3-lead">Logo placement, call-to-action style and layout were inconsistent.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">The team writes a short brief in plain English. Five agents turn it into finished social, banner and email assets in the exact size each channel needs, grounded in the client's past best performers.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the agent team, the brand memory and the quality-check step.</p>

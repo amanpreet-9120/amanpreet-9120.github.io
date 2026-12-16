@@ -68,6 +68,13 @@ body{background:#F8F8F5}
 .c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .c3-hero{padding:96px 0 56px}
 .c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
+.c3-hero.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.c3-hero.split h1{font-size:clamp(36px,3.9vw,54px);line-height:1.06}
+.c3-shot{margin:0}
+.c3-shot img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 44px rgba(15,46,44,.18)}
+.c3-shot figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:#55595F}
+.c3-shot figcaption b{color:#0F2E2C;font-weight:600}
+@media (max-width:1000px){.c3-hero.split{grid-template-columns:1fr;gap:36px}}
 .c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
 .c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
 .c3-client b{color:#13233A;font-weight:600}
@@ -233,13 +240,13 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Reusable pattern · Document AI · Open source</p><h1>Accuracy testing for AI document extraction that catches invented values</h1><p class="c3-sub">Every field scored on its own, invented values counted separately from missing ones, every quote checked against the source, and doubtful values sent to a person.</p>
-<p class="c3-client"><b>Format:</b> Open-source reference implementation</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/document-extraction-accuracy">View the code</a></p></section>
+<section class="c3-hero split"><div class="c3-htext"><p class="c3-tag">Reusable pattern · Document AI · Open source</p><h1>Accuracy testing for AI document extraction that catches invented values</h1><p class="c3-sub">Every field scored on its own, invented values counted separately from missing ones, every quote checked against the source, and doubtful values sent to a person.</p>
+<p class="c3-client"><b>Format:</b> Open-source reference implementation</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/document-extraction-accuracy">View the code</a></p></div><figure class="c3-shot"><a class="pf-zoom" href="../../images/work/extraction-contract.jpg" aria-label="Open full size: One field, two instructions"><img src="../../images/work/extraction-contract.jpg" alt="One contract field under two instructions: the strict one cites the wrong clause and is scored as a fabrication; with worked examples it is correct."></a><figcaption><b>One field, two instructions.</b> The quotes were real, so only field-by-field scoring caught the invented clause reference.</figcaption></figure></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What the method catches</h2>
 <div class="c3-imp"><div class="c3-big"><b>Invented values</b><span>Scored separately from misses, so they can't hide inside an overall accuracy score</span></div>
 <ul class="c3-stats"><li><b>Every quote</b><span>Checked word for word against the section of the document it cites</span></li><li><b>Frozen rules</b><span>Review rules fixed before testing, so results can't be tuned to the answers</span></li><li><b>Human review</b><span>Doubtful values routed to a person instead of passed through</span></li></ul></div>
 <p class="c3-foot">Published as open-source code, with tests and documentation.</p></section>
-<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/extraction-contract.jpg" aria-label="Open full size: One field, two instructions"><img src="../../images/work/extraction-contract.jpg" alt="One contract field under two instructions: the strict one cites the wrong clause and is scored as a fabrication; with worked examples it is correct." loading="lazy"></a><figcaption><h3>One field, two instructions</h3><p>The quotes were real, so only field-by-field scoring caught the invented clause reference.</p></figcaption></figure></div><p class="c3-note">From the open-source implementation. Click a screen to see it full size.</p></section>
+
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">A model that reads contracts and invoices will sometimes fill in a value the document doesn't contain, and a plain accuracy score hides this.</p><p class="c3-lead">An invented value is worse than a missing one, because people trust a field that is filled in.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">Fields that may be absent are allowed to be empty. Scoring separates invented, mismatched and missing values, code checks every quote against the source, and the rules for routing doubtful values to a person are fixed before any test data is created.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I wrote the documents, the answer keys, the extraction instructions, the scoring and the routing rules, and kept a held-out set the instructions never saw.</p>

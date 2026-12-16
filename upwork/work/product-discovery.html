@@ -68,6 +68,13 @@ body{background:#F8F8F5}
 .c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .c3-hero{padding:96px 0 56px}
 .c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
+.c3-hero.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.c3-hero.split h1{font-size:clamp(36px,3.9vw,54px);line-height:1.06}
+.c3-shot{margin:0}
+.c3-shot img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 44px rgba(15,46,44,.18)}
+.c3-shot figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:#55595F}
+.c3-shot figcaption b{color:#0F2E2C;font-weight:600}
+@media (max-width:1000px){.c3-hero.split{grid-template-columns:1fr;gap:36px}}
 .c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
 .c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
 .c3-client b{color:#13233A;font-weight:600}
@@ -233,13 +240,13 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Conversational product discovery · E-commerce</p><h1>Finding the right product in under 2 minutes, by conversation</h1><p class="c3-sub">An AI advisor inside a promotional merchandise platform. Buyers describe what they need, refine it in chat, and the product panel updates instantly.</p>
-<p class="c3-client"><b>Client:</b> A promotional merchandise platform</p></section>
+<section class="c3-hero split"><div class="c3-htext"><p class="c3-tag">Conversational product discovery · E-commerce</p><h1>Finding the right product in under 2 minutes, by conversation</h1><p class="c3-sub">An AI advisor inside a promotional merchandise platform. Buyers describe what they need, refine it in chat, and the product panel updates instantly.</p>
+<p class="c3-client"><b>Client:</b> A promotional merchandise platform</p></div><figure class="c3-shot"><a class="pf-zoom" href="../../images/work/product-discovery-brief.jpg" aria-label="Open full size: A buyer's brief"><img src="../../images/work/product-discovery-brief.jpg" alt="A merchandise website with a product advisor chat. The buyer asks for eco-friendly gifts for 200 staff, under 15 dollars each, and matching products appear."></a><figcaption><b>A buyer's brief.</b> The advisor turns the brief into filters and shows matching products straight away.</figcaption></figure></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
 <div class="c3-imp"><div class="c3-big"><b>Under 2 min</b><span>To find the right product, down from up to 10</span></div>
 <ul class="c3-stats"><li><b>70,000</b><span>Products searchable in plain English</span></li><li><b>200+</b><span>Suppliers</span></li><li><b>7</b><span>Hard filters always applied</span></li></ul></div>
 <p class="c3-foot">Times observed from real buyers using the platform.</p></section>
-<section class="c3-sec"><h2>Inside the system</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/product-discovery-brief.jpg" aria-label="Open full size: A buyer's brief"><img src="../../images/work/product-discovery-brief.jpg" alt="A merchandise website with a product advisor chat. The buyer asks for eco-friendly gifts for 200 staff, under 15 dollars each, and matching products appear." loading="lazy"></a><figcaption><h3>A buyer's brief</h3><p>The advisor turns the brief into filters and shows matching products straight away.</p></figcaption></figure><figure><a class="pf-zoom" href="../../images/work/product-discovery-refine.jpg" aria-label="Open full size: Refining in conversation"><img src="../../images/work/product-discovery-refine.jpg" alt="The buyer types make it red. A colour filter is added while the other filters stay." loading="lazy"></a><figcaption><h3>Refining in conversation</h3><p>"Make it red" changes one filter. Price, quantity, delivery date and eco-friendly stay.</p></figcaption></figure></div><p class="c3-note">Example screens with a made-up store and products. Click any screen to see it full size.</p></section>
+<section class="c3-sec"><h2>Inside the system</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/product-discovery-refine.jpg" aria-label="Open full size: Refining in conversation"><img src="../../images/work/product-discovery-refine.jpg" alt="The buyer types make it red. A colour filter is added while the other filters stay." loading="lazy"></a><figcaption><h3>Refining in conversation</h3><p>"Make it red" changes one filter. Price, quantity, delivery date and eco-friendly stay.</p></figcaption></figure></div><p class="c3-note">Example screens with a made-up store and products. Click any screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">70,000 products from 200+ suppliers, and filters alone can't capture a brief like "eco-friendly gifts for 200 staff, under $15, by March".</p><p class="c3-lead">Changing one detail meant resubmitting the form and losing the context.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">An AI advisor, written in Python, that turns a buyer's brief into a product search. What the buyer wants is kept separate from hard limits like price, quantity and delivery date, so each follow-up refines the same search instead of starting over.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built it directly on the model and vector search APIs, without an orchestration framework, for speed and full control.</p>

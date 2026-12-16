@@ -68,6 +68,13 @@ body{background:#F8F8F5}
 .c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .c3-hero{padding:96px 0 56px}
 .c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
+.c3-hero.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.c3-hero.split h1{font-size:clamp(36px,3.9vw,54px);line-height:1.06}
+.c3-shot{margin:0}
+.c3-shot img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 44px rgba(15,46,44,.18)}
+.c3-shot figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:#55595F}
+.c3-shot figcaption b{color:#0F2E2C;font-weight:600}
+@media (max-width:1000px){.c3-hero.split{grid-template-columns:1fr;gap:36px}}
 .c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
 .c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
 .c3-client b{color:#13233A;font-weight:600}
@@ -233,13 +240,13 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Reusable pattern · Multi-agent AI · Open source</p><h1>Multi-agent research briefings that show what couldn't be checked</h1><p class="c3-sub">One agent per source group, merging and freshness checks in code, and a briefing that separates confirmed facts from gaps, conflicts and out-of-date figures.</p>
-<p class="c3-client"><b>Format:</b> Open-source reference implementation</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/multi-agent-research-briefing">View the code</a></p></section>
+<section class="c3-hero split"><div class="c3-htext"><p class="c3-tag">Reusable pattern · Multi-agent AI · Open source</p><h1>Multi-agent research briefings that show what couldn't be checked</h1><p class="c3-sub">One agent per source group, merging and freshness checks in code, and a briefing that separates confirmed facts from gaps, conflicts and out-of-date figures.</p>
+<p class="c3-client"><b>Format:</b> Open-source reference implementation</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/multi-agent-research-briefing">View the code</a></p></div><figure class="c3-shot"><a class="pf-zoom" href="../../images/work/research-briefing.jpg" aria-label="Open full size: A briefing that names its gaps"><img src="../../images/work/research-briefing.jpg" alt="A carrier comparison briefing that lists a failed document, an incomplete comparison and an unconfirmed figure, with a table marking what could not be checked, what was not found and what is stale."></a><figcaption><b>A briefing that names its gaps.</b> When a source document fails, the briefing says so instead of guessing.</figcaption></figure></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What it guarantees</h2>
 <div class="c3-imp"><div class="c3-big"><b>Every gap</b><span>Named in the briefing: a failed source is marked as could not be checked, never guessed</span></div>
 <ul class="c3-stats"><li><b>Side by side</b><span>Conflicting figures are shown with their sources; the model doesn't pick one</span></li><li><b>Dated</b><span>Every figure is labelled current, ageing or stale</span></li><li><b>Parallel</b><span>One agent per source group, merged in code</span></li></ul></div>
 <p class="c3-foot">Published as open-source code, with tests and documentation.</p></section>
-<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/research-briefing.jpg" aria-label="Open full size: A briefing that names its gaps"><img src="../../images/work/research-briefing.jpg" alt="A carrier comparison briefing that lists a failed document, an incomplete comparison and an unconfirmed figure, with a table marking what could not be checked, what was not found and what is stale." loading="lazy"></a><figcaption><h3>A briefing that names its gaps</h3><p>When a source document fails, the briefing says so instead of guessing.</p></figcaption></figure></div><p class="c3-note">From the open-source implementation. Click a screen to see it full size.</p></section>
+
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Comparing options means reading many documents, some out of date, some unreadable and some contradicting each other.</p><p class="c3-lead">A model asked to summarise them in one go will quietly fill the gaps, and the reader can't tell a checked fact from a guess.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">A coordinator runs one helper agent per source group in parallel. Each reads only its own documents through a read-only source server. Merging, freshness and conflict checks happen in code, and only the merged findings reach the model that writes the briefing.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the coordinator, the helper agents, the read-only MCP source server, the merge and freshness logic, and the checks that score each briefing.</p>

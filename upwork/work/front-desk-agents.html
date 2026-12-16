@@ -68,6 +68,13 @@ body{background:#F8F8F5}
 .c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .c3-hero{padding:96px 0 56px}
 .c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
+.c3-hero.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.c3-hero.split h1{font-size:clamp(36px,3.9vw,54px);line-height:1.06}
+.c3-shot{margin:0}
+.c3-shot img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 44px rgba(15,46,44,.18)}
+.c3-shot figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:#55595F}
+.c3-shot figcaption b{color:#0F2E2C;font-weight:600}
+@media (max-width:1000px){.c3-hero.split{grid-template-columns:1fr;gap:36px}}
 .c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
 .c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
 .c3-client b{color:#13233A;font-weight:600}
@@ -233,13 +240,13 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero"><p class="c3-tag">Healthcare · Agentic AI</p><h1>Front desk agents for physical therapy clinics</h1><p class="c3-sub">Agents turn faxed referrals into draft patient records and answer routine patient texts. Staff approve anything that matters.</p>
-<p class="c3-client"><b>Type:</b> Product build on made-up patients, no real health data</p></section>
+<section class="c3-hero split"><div class="c3-htext"><p class="c3-tag">Healthcare · Agentic AI</p><h1>Front desk agents for physical therapy clinics</h1><p class="c3-sub">Agents turn faxed referrals into draft patient records and answer routine patient texts. Staff approve anything that matters.</p>
+<p class="c3-client"><b>Type:</b> Product build on made-up patients, no real health data</p></div><figure class="c3-shot"><a class="pf-zoom" href="../../images/work/front-desk-review.jpg" aria-label="Open full size: Reading a poor fax"><img src="../../images/work/front-desk-review.jpg" alt="Review screen: the faxed referral on the left, extracted fields on the right, with uncertain fields highlighted."></a><figcaption><b>Reading a poor fax.</b> A handwritten, poor-quality fax. The agent couldn't read the date of birth, so it left it empty and highlighted it instead of guessing.</figcaption></figure></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Results</h2>
 <div class="c3-imp"><div class="c3-big"><b>93%</b><span>Of fields read correctly on 60 sample faxes, by OCR alone</span></div>
 <ul class="c3-stats"><li><b>88%</b><span>Of routine patient messages handled without staff, in trials</span></li><li><b>0</b><span>Misread fields slipped through: every one was highlighted</span></li><li><b>0</b><span>Duplicate records after forced restarts and retries</span></li></ul></div>
 </section>
-<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/front-desk-review.jpg" aria-label="Open full size: Reading a poor fax"><img src="../../images/work/front-desk-review.jpg" alt="Review screen: the faxed referral on the left, extracted fields on the right, with uncertain fields highlighted." loading="lazy"></a><figcaption><h3>Reading a poor fax</h3><p>A handwritten, poor-quality fax. The agent couldn't read the date of birth, so it left it empty and highlighted it instead of guessing.</p></figcaption></figure><figure><a class="pf-zoom" href="../../images/work/front-desk-inbox.jpg" aria-label="Open full size: Rescheduling by text"><img src="../../images/work/front-desk-inbox.jpg" alt="Patient messages: the assistant offers three open slots and books the one the patient picks." loading="lazy"></a><figcaption><h3>Rescheduling by text</h3><p>The assistant offers real open slots and books only the one the patient confirms.</p></figcaption></figure></div><p class="c3-note">Made-up patients and providers. Click any screen to see it full size.</p></section>
+<section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/front-desk-inbox.jpg" aria-label="Open full size: Rescheduling by text"><img src="../../images/work/front-desk-inbox.jpg" alt="Patient messages: the assistant offers three open slots and books the one the patient picks." loading="lazy"></a><figcaption><h3>Rescheduling by text</h3><p>The assistant offers real open slots and books only the one the patient confirms.</p></figcaption></figure></div><p class="c3-note">Made-up patients and providers. Click any screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Front desks re-type faxed referrals into the patient record system, and many are poor scans or handwritten.</p><p class="c3-lead">The same questions about hours, parking and what to bring take up much of the day, and agents that touch patient records need approvals and an audit trail.</p></div>
 <div><h2>Solution</h2><p class="c3-lead">Agents read faxed referrals into draft patient records for staff to approve, and answer routine patient texts only from the clinic's policy documents. Clinical, upset, urgent and billing messages go straight to staff.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built it end to end: fax reading, the agents, a shared MCP tool server and the staff app, with release checks on hand-checked sample cases.</p>

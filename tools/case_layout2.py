@@ -11,6 +11,13 @@ body{background:#F8F8F5}
 .c3-tag{margin:0 0 18px;font-size:15.5px;font-weight:700;color:#0E7C6B}
 .c3-hero{padding:96px 0 56px}
 .c3-hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-0.03em;margin:0;max-width:980px}
+.c3-hero.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.c3-hero.split h1{font-size:clamp(36px,3.9vw,54px);line-height:1.06}
+.c3-shot{margin:0}
+.c3-shot img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 44px rgba(15,46,44,.18)}
+.c3-shot figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:#55595F}
+.c3-shot figcaption b{color:#0F2E2C;font-weight:600}
+@media (max-width:1000px){.c3-hero.split{grid-template-columns:1fr;gap:36px}}
 .c3-sub{margin:24px 0 0;font-size:clamp(19px,1.9vw,23px);line-height:1.5;color:#3A4757;max-width:720px}
 .c3-client{margin:28px 0 0;font-size:15.5px;color:#5B6675}
 .c3-client b{color:#13233A;font-weight:600}
@@ -440,9 +447,15 @@ def render(p, img, cta):
     meta = p.get("meta", ("Client", p.get("client", "")))
     links = "".join(f'<a class="c3-link" href="{h}">{l}</a>' for l, h in p.get("links", []))
     links_html = f'<p class="c3-links">{links}</p>' if links else ""
+    all_figs = p.get("figures", [])
+    hero_fig = ""
+    if all_figs:   # the first screenshot sits beside the headline, so visitors see the product straight away
+        f, alt, t, cap = all_figs[0]
+        hero_fig = (f'<figure class="c3-shot"><a class="pf-zoom" href="{img}{f}" aria-label="Open full size: {t}">'
+                    f'<img src="{img}{f}" alt="{alt}"></a><figcaption><b>{t}.</b> {cap}</figcaption></figure>')
     figs = "".join(
         f'<figure><a class="pf-zoom" href="{img}{f}" aria-label="Open full size: {t}"><img src="{img}{f}" alt="{alt}" loading="lazy"></a><figcaption><h3>{t}</h3><p>{cap}</p></figcaption></figure>'
-        for f, alt, t, cap in p.get("figures", []))
+        for f, alt, t, cap in all_figs[1:])
     demo = ""
     if figs:
         lead = f'<p class="c3-lead">{p["demo_lead"]}</p>' if p.get("demo_lead") else ""
@@ -521,8 +534,8 @@ def render(p, img, cta):
     else:
         btn = f"<p><b>{cta[3]}</b></p>" if cta[3] else ""
     return f"""<div class="c3">
-<section class="c3-hero"><p class="c3-tag">{p['tag']}</p><h1>{p['title']}</h1><p class="c3-sub">{p['sub']}</p>
-<p class="c3-client"><b>{meta[0]}:</b> {meta[1]}</p>{links_html}</section>
+<section class="c3-hero{' split' if hero_fig else ''}"><div class="c3-htext"><p class="c3-tag">{p['tag']}</p><h1>{p['title']}</h1><p class="c3-sub">{p['sub']}</p>
+<p class="c3-client"><b>{meta[0]}:</b> {meta[1]}</p>{links_html}</div>{hero_fig}</section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">{p.get('impact_title', 'Business impact')}</h2>
 <div class="c3-imp"><div class="c3-big"><b>{big[0]}</b><span>{big[1]}</span></div>
 {right}</div>
