@@ -643,3 +643,6 @@ for _p in OSS:
     _p["figures"] = [tuple(x.replace("One document was made to fail. The briefing says so instead of guessing.",
                                      "When a source document fails, the briefing says so instead of guessing.") for x in f)
                      for f in _p.get("figures", [])]
+
+# Card name makes "Meta" visible.
+_ad.update(method="Creative analytics for Meta ads", card="Creative analytics for Meta ads")
