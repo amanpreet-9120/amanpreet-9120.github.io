@@ -138,8 +138,10 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 @media (max-width:900px){.engs{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.engs{grid-template-columns:1fr}}
 .svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-.svc{display:block;border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:#fff;text-decoration:none;color:inherit;transition:border-color .2s}
-.svc:hover{border-color:var(--teal)}
+.svc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:#fff}
+.svc .how{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.svc .shown{margin:auto 0 0;padding-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.svc .shown a{color:var(--teal);font-weight:600;text-decoration:none}.svc .shown a:hover{text-decoration:underline}
 .svc h3{font-size:17.5px;line-height:1.3;margin:0;color:var(--ink)}
 .svc p{margin:8px 0 0;color:var(--body);font-size:15px;line-height:1.5}
 .tech{margin-top:24px;border-top:1px solid var(--line)}
@@ -196,12 +198,12 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
 <section id="services"><div class="wrap">
   <h2>What I help businesses build</h2>
   <div class="svcs">
-    <a class="svc" href="work/back-office-agents.html"><h3>Production AI agents and multi-agent systems</h3><p>Agents that take real work off a team, with a central orchestrator and people approving what matters.</p></a>
-    <a class="svc" href="work/sales-assistant.html"><h3>Enterprise MCP servers and integrations</h3><p>Connect AI to CRMs, data warehouses, email and internal tools, with read and write access kept apart.</p></a>
-    <a class="svc" href="work/claims-extraction.html"><h3>RAG and document intelligence</h3><p>Search, extraction and review over contracts, claims, invoices and product catalogues, with every value traced to its source.</p></a>
-    <a class="svc" href="work/vendor-negotiations.html"><h3>AI-powered workflow automation</h3><p>End-to-end workflows across email, documents and business systems, from intake to approval.</p></a>
-    <a class="svc" href="#methods"><h3>AI architecture and technical advisory</h3><p>Architecture reviews, model and tool choices, guardrails and a delivery plan your team can run with.</p></a>
-    <a class="svc" href="#results"><h3>Predictive modelling and machine learning</h3><p>Risk scores, response models and analytics with XGBoost and GBM, from data to a model the business uses.</p></a>
+    <div class="svc"><h3>Production AI agents and multi-agent systems</h3><p>Agents that take real work off a team, with a central orchestrator and people approving what matters.</p><p class="how">Central orchestrator and specialist agents, Python services with FastAPI and job queues, provider fallback, retries, tracing and cost per call.</p><p class="shown">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/creative-engine.html">Creative engine</a>, <a href="work/multi-agent-research-briefing.html">Multi-agent research</a></p></div>
+    <div class="svc"><h3>Enterprise MCP servers and integrations</h3><p>Connect AI to CRMs, data warehouses, email and internal tools, with read and write access kept apart.</p><p class="how">Read and write tools labelled, with a preview before any change. Outlook, HubSpot, Google Drive, Gmail and supplier APIs, with token-based access.</p><p class="shown">Shown in: <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/vendor-negotiations.html">Vendor negotiations</a></p></div>
+    <div class="svc"><h3>RAG and document intelligence</h3><p>Search, extraction and review over contracts, claims, invoices and product catalogues, with every value traced to its source.</p><p class="how">Embeddings and filtered vector search, with extraction scored against answer keys and invented values counted separately.</p><p class="shown">Shown in: <a href="work/product-discovery.html">Product discovery</a>, <a href="work/claims-extraction.html">Claims extraction</a>, <a href="work/document-extraction-accuracy.html">Extraction accuracy testing</a></p></div>
+    <div class="svc"><h3>AI-powered workflow automation</h3><p>End-to-end workflows across email, documents and business systems, from intake to approval.</p><p class="how">Approval queues, preview-then-confirm and per-user data access, so people decide what matters.</p><p class="shown">Shown in: <a href="work/vendor-negotiations.html">Vendor negotiations</a>, <a href="work/front-desk-agents.html">Front desk agents</a>, <a href="work/support-agent-guardrails.html">Agent guardrails</a></p></div>
+    <div class="svc"><h3>AI architecture and technical advisory</h3><p>Architecture reviews, model and tool choices, guardrails and a delivery plan your team can run with.</p><p class="how">Evaluation and release gates, guardrails enforced in code, and Claude Code setups for engineering teams.</p><p class="shown">Shown in: <a href="#methods">Reusable AI patterns</a>, <a href="work/claude-code-team-workflow.html">Team setup for AI coding assistants</a></p></div>
+    <div class="svc"><h3>Predictive modelling and machine learning</h3><p>Risk scores, response models and analytics with XGBoost and GBM, from data to a model the business uses.</p><p class="how">GBM models at American Express, XGBoost and credit risk models for banks, and creative analytics with statistics in code.</p><p class="shown">Shown in: <a href="#results">Machine learning results</a>, <a href="work/ad-creative-analytics.html">Creative analytics</a></p></div>
   </div>
   <h3 class="engh">Ways to start</h3>
   <p class="intro">Not every project starts with a full build. You can also work with me in these ways.</p>
@@ -287,19 +289,6 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   </div>
 </div></section>
 
-<section id="results"><div class="wrap">
-  <h2>Results from data and machine learning work</h2>
-  <p class="intro">Models and analysis I've delivered for banks, lenders and clients over the years.</p>
-  <div class="results">
-    <div><b>61% Gini</b><strong>Loan marketing targeting</strong><p>Up from 56%: an XGBoost response model for a large US bank that cut wasted direct-mail spend.</p><small>Indus Insights</small></div>
-    <div><b>7,000+</b><strong>Features in a behavioural risk model</strong><p>Built from performance and bureau data for a leading Indian lender's consumer durables loans.</p><small>Indus Insights</small></div>
-    <div><b>~$10B</b><strong>Card and loan portfolios</strong><p>Default and loss models for a leading UK bank, built during a 2-year secondment at its UK headquarters.</p><small>Inductis</small></div>
-    <div><b>−7%</b><strong>Credit default rate</strong><p>A first-payment default model rebuilt with new variables and algorithms. Accuracy rose 4 percentage points.</p><small>Client project</small></div>
-    <div><b>$30M+</b><strong>Revenue opportunity</strong><p>Found for a major US car-rental company through cross-brand analysis.</p><small>American Express</small></div>
-    <div><b>~2M</b><strong>Cardmembers targeted</strong><p>A GBM model to target merchant offers, including Hilton, Apple and Farfetch.</p><small>American Express</small></div>
-  </div>
-</div></section>
-
 <section id="methods"><div class="wrap">
   <p class="kick">Reusable AI patterns</p>
   <h2>How I make AI agents safe and reliable</h2>
@@ -333,6 +322,19 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   </div>
 </div></section>
 
+<section id="results"><div class="wrap">
+  <h2>Results from data and machine learning work</h2>
+  <p class="intro">Models and analysis I've delivered for banks, lenders and clients over the years.</p>
+  <div class="results">
+    <div><b>61% Gini</b><strong>Loan marketing targeting</strong><p>Up from 56%: an XGBoost response model for a large US bank that cut wasted direct-mail spend.</p><small>Indus Insights</small></div>
+    <div><b>7,000+</b><strong>Features in a behavioural risk model</strong><p>Built from performance and bureau data for a leading Indian lender's consumer durables loans.</p><small>Indus Insights</small></div>
+    <div><b>~$10B</b><strong>Card and loan portfolios</strong><p>Default and loss models for a leading UK bank, built during a 2-year secondment at its UK headquarters.</p><small>Inductis</small></div>
+    <div><b>−7%</b><strong>Credit default rate</strong><p>A first-payment default model rebuilt with new variables and algorithms. Accuracy rose 4 percentage points.</p><small>Client project</small></div>
+    <div><b>$30M+</b><strong>Revenue opportunity</strong><p>Found for a major US car-rental company through cross-brand analysis.</p><small>American Express</small></div>
+    <div><b>~2M</b><strong>Cardmembers targeted</strong><p>A GBM model to target merchant offers, including Hilton, Apple and Farfetch.</p><small>American Express</small></div>
+  </div>
+</div></section>
+
 <section id="experience"><div class="wrap">
   <h2>Experience</h2>
   <div class="jobs">
@@ -352,22 +354,6 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   <div class="edu">
     <div><b>MBA, Strategy and Finance</b><span>Indian School of Business, 2017-18</span></div>
     <div><b>BEng, Information Technology</b><span>Delhi College of Engineering, 2009-13</span></div>
-  </div>
-</div></section>
-
-<section id="capabilities"><div class="wrap">
-  <h2>Engineering capabilities</h2>
-  <p class="intro">What I do hands-on, with the case studies that show it.</p>
-  <div class="skills caps">
-    <div><h3>Agent architecture and orchestration</h3><p>Multi-agent systems with a central orchestrator, specialist agents and human approval.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/creative-engine.html">Creative engine</a>, <a href="work/multi-agent-research-briefing.html">Multi-agent research</a></p></div>
-    <div><h3>MCP servers and tool design</h3><p>Tools Claude can use safely: read and write tools labelled, with a preview before any change.</p><p class="proof">Shown in: <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/claims-extraction.html">Claims extraction</a>, <a href="work/multi-agent-research-briefing.html">Multi-agent research</a></p></div>
-    <div><h3>Python backends and APIs</h3><p>Python services with FastAPI, job queues and workers behind the agents.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/front-desk-agents.html">Front desk agents</a></p></div>
-    <div><h3>RAG and vector retrieval</h3><p>Embeddings, filtered vector search and relevance cut-offs over large catalogues.</p><p class="proof">Shown in: <a href="work/product-discovery.html">Product discovery</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a></p></div>
-    <div><h3>Integrations and authentication</h3><p>Outlook via Microsoft Graph, HubSpot, read-only Google Drive and Gmail, supplier APIs and websites, token-based access.</p><p class="proof">Shown in: <a href="work/vendor-negotiations.html">Vendor negotiations</a>, <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/claims-extraction.html">Claims extraction</a></p></div>
-    <div><h3>AI evaluation and testing</h3><p>Scoring against an answer key, planted mistakes, release gates and tests through a real MCP client.</p><p class="proof">Shown in: <a href="work/claims-extraction.html">Claims extraction</a>, <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/front-desk-agents.html">Front desk agents</a>, <a href="work/document-extraction-accuracy.html">Extraction accuracy testing</a>, <a href="work/support-agent-guardrails.html">Agent guardrails</a></p></div>
-    <div><h3>Reliability and observability</h3><p>Provider fallback with circuit breakers, retries, tracing, cost per call and redacted logs.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/vendor-negotiations.html">Vendor negotiations</a></p></div>
-    <div><h3>Human-in-the-loop and governance</h3><p>Approval queues, preview-then-confirm, per-user data access and masked figures.</p><p class="proof">Shown in: <a href="work/back-office-agents.html">Back-office agents</a>, <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/support-agent-guardrails.html">Agent guardrails</a></p></div>
-    <div><h3>AI coding assistants for teams</h3><p>A shared setup for a team's codebase: rules in the repository, scoped instructions, read-only reviews and hooks that hold every time.</p><p class="proof">Shown in: <a href="work/claude-code-team-workflow.html">Team setup for AI coding assistants</a></p></div>
   </div>
 </div></section>
 
