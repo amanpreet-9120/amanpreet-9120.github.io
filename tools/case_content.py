@@ -612,3 +612,13 @@ for _p in PROJECTS:
 
 from case_content_oss import OSS  # noqa: E402
 PROJECTS.extend(OSS)
+
+for _p in PROJECTS:
+    if _p.get("slug") == "creative-engine":
+        _p["solution"] = (_p["solution"] + " The same pattern works for paid social: the brief can come from last week's "
+                          "winning ads, and every asset is checked before anyone sees it.")
+        _p["applies"] = [
+            ("E-commerce and DTC brands", "Many ad variations from one brief, in the brand's voice and grounded in past winners."),
+            ("Performance marketing teams", "Fresh creatives every week without waiting days for a designer, each checked for size and clarity before it ships."),
+            ("Agencies", "Each client's brand rules saved once, so every asset follows them."),
+        ]
