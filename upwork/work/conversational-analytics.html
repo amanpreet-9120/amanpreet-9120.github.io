@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="noindex, nofollow" name="robots"/>
 <title>Conversational analytics | Amanpreet Kaur</title>
-<meta content="The AI assistant inside Visight, a business analytics platform, where I work as Senior AI Engineer. People ask about their data in their own words, follow up in the same conversation, and ask why something changed. Every answer comes from the customer's own data." name="description"/>
+<meta content="As Senior AI Engineer at Visight, I build the agent behind its conversational analytics: multi-turn, multilingual, and grounded in each customer's own semantic model." name="description"/>
 <link href="../../favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -240,57 +240,92 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <body style="margin:0;font-family:Inter,system-ui,sans-serif;color:#0F2E2C;background:#fff">
 <header class="pf-top"><div><a class="name" href="../">Amanpreet Kaur</a><a href="../#work">All projects</a></div></header>
 <main><div class="c3">
-<section class="c3-hero split"><div class="c3-htext"><p class="c3-tag">Conversational analytics · Analytics SaaS</p><h1>Ask your data a question in plain language, and get an answer you can trust</h1><p class="c3-sub">The AI assistant inside Visight, a business analytics platform, where I work as Senior AI Engineer. People ask about their data in their own words, follow up in the same conversation, and ask why something changed. Every answer comes from the customer's own data.</p>
+<section class="c3-hero split"><div class="c3-htext"><p class="c3-tag">Conversational analytics · AI agent engineering</p><h1>A production analytics agent that turns plain-language questions into checked SQL answers</h1><p class="c3-sub">As Senior AI Engineer at Visight, I build the agent behind its conversational analytics: multi-turn, multilingual, and grounded in each customer's own semantic model.</p>
 <p class="c3-client"><b>Role:</b> Senior AI Engineer at <a href="https://visight.com" target="_blank" rel="noopener">Visight</a>, a business analytics platform</p></div><figure class="c3-shot"><a class="pf-zoom" href="../../images/work/analytics-chat.jpg" aria-label="Open full size: Asking in plain language"><img src="../../images/work/analytics-chat.jpg" alt="A user asks how weekend sales did by region last month. The assistant answers with the total and a bar chart of four regions, then the user asks why East dropped."></a><figcaption><b>Asking in plain language.</b> Follow-up questions keep the context of the conversation.</figcaption></figure></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">Business impact</h2>
-<div class="c3-imp"><div class="c3-big"><b>Live</b><span>In use by Visight's customers</span></div>
-<ul class="c3-stats"><li><b>Follow-ups</b><span>Questions in the user's own words, with follow-ups that keep the context</span></li><li><b>Tested</b><span>"Why" questions are tested against the data before a cause is reported</span></li><li><b>Any schema</b><span>Works on each customer's own data model, in many languages</span></li></ul></div>
+<div class="c3-imp"><div class="c3-big"><b>29,000+</b><span>Automated tests in the codebase, run on every change</span></div>
+<ul class="c3-stats"><li><b>21</b><span>Evaluation suites that score the agent before a change ships</span></li><li><b>Any schema</b><span>One agent across every customer's own semantic model</span></li><li><b>Live</b><span>In use by Visight's customers</span></li></ul></div>
 </section>
-<section class="c3-sec"><h2>Inside the system</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/analytics-investigation.jpg" aria-label="Open full size: Investigating a "why" question"><img src="../../images/work/analytics-investigation.jpg" alt="An investigation of why weekend sales dropped in East. Two causes held, two were ruled out and one had not enough data." loading="lazy"></a><figcaption><h3>Investigating a "why" question</h3><p>Each likely cause is tested against the data before it is reported.</p></figcaption></figure></div><p class="c3-note">Example screens with sample retail data. Click any screen to see it full size.</p></section>
+<section class="c3-sec"><h2>Inside the system</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../../images/work/analytics-investigation.jpg" aria-label="Open full size: Investigating a "why" question"><img src="../../images/work/analytics-investigation.jpg" alt="An investigation of why weekend sales dropped in East. Two causes held, two were ruled out and one had not enough data." loading="lazy"></a><figcaption><h3>Investigating a "why" question</h3><p>Each likely cause is tested against the data before it is reported.</p></figcaption></figure><figure><a class="pf-zoom" href="../../images/work/analytics-evaluation.jpg" aria-label="Open full size: Measuring every change"><img src="../../images/work/analytics-evaluation.jpg" alt="An evaluation run comparing three prompt revisions on seven sample questions. Revision B passes all seven and ships; revision A broke one case." loading="lazy"></a><figcaption><h3>Measuring every change</h3><p>Each revision is scored on the same cases before it ships.</p></figcaption></figure></div><p class="c3-note">Example screens with sample retail data. Click any screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Business users want answers from their data without writing queries or waiting for an analyst.</p><p class="c3-lead">A language model on its own can pick the wrong measure, lose track of a follow-up, or sound sure about a cause it never checked.</p></div>
-<div><h2>Solution</h2><p class="c3-lead">One assistant answers every turn of the conversation. It understands the question against the customer's own data model, checks its approach before any query runs, and answers with the figures and a chart. For a "why" question it tests the likely causes against the data and reports only the ones that hold up.</p></div></section>
+<div><h2>Solution</h2><p class="c3-lead">One agent handles every turn of the conversation. It maps the question onto the customer's semantic model, plans the query and validates the plan and the SQL before anything runs, then answers with the figures and a chart. For a "why" question it tests the likely causes against the data and reports only the ones that hold up. Every change to the agent is scored on evaluation suites before it ships.</p></div></section>
 <section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the conversational assistant: how it understands and answers each turn, the investigations behind "why" questions, the chat on reports and dashboards, and the evaluation suites that score every change.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ask your data a question in plain language, and get an answer you can trust" font-family="Inter,system-ui,sans-serif">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
-<g class="nd" style="animation-delay:0.0s"><rect x="40" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="58" y="70" font-size="13" font-weight="700" fill="#0E7C6B">01</text>
-<text x="58" y="96" font-size="16" font-weight="700" fill="#13233A">Question</text>
-<text x="58" y="120" font-size="13.5" fill="#5B6675">In the user's own words</text>
-<text x="58" y="138" font-size="13.5" fill="#5B6675">and language</text>
+<div class="c3-diagram"><svg viewBox="0 0 1200 387" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: A production analytics agent that turns plain-language questions into checked SQL answers" font-family="Inter,system-ui,sans-serif">
+<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
+<g class="nd" style="animation-delay:0.0s">
+<text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Semantic model</text>
+<rect x="40" y="44" width="197" height="223" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">The customer's data</text>
+<text x="58" y="99" font-size="16.5" font-weight="700" fill="#13233A">model</text>
+<line x1="58" y1="122" x2="219" y2="122" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="62" cy="138" r="3" fill="#0E7C6B"/>
+<text x="72" y="142" font-size="13" fill="#3A4757">Tables, measures and</text>
+<text x="72" y="159" font-size="13" fill="#3A4757">relationships</text>
+<circle cx="62" cy="179" r="3" fill="#0E7C6B"/>
+<text x="72" y="183" font-size="13" fill="#3A4757">Read from metadata,</text>
+<text x="72" y="200" font-size="13" fill="#3A4757">not hard-coded</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M239 104.0 L267 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.15s"><rect x="271" y="40" width="195" height="128" rx="12" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="289" y="70" font-size="13" font-weight="700" fill="#7FD1BF">02</text>
-<text x="289" y="96" font-size="16" font-weight="700" fill="#FFFFFF">Understand</text>
-<text x="289" y="120" font-size="13.5" fill="#C7D3DD">Mapped to the customer's</text>
-<text x="289" y="138" font-size="13.5" fill="#C7D3DD">data model</text>
+<path class="ln" style="animation-delay:0.1s" d="M240 155.5 L268 155.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.12s">
+<text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Agent orchestration</text>
+<rect x="271" y="44" width="197" height="223" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="289" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">LangGraph</text>
+<line x1="289" y1="101" x2="450" y2="101" stroke="#2E4560" stroke-width="1"/>
+<circle cx="293" cy="117" r="3" fill="#7FD1BF"/>
+<text x="303" y="121" font-size="13" fill="#C7D3DD">Multi-turn state with</text>
+<text x="303" y="138" font-size="13" fill="#C7D3DD">checkpoints</text>
+<circle cx="293" cy="158" r="3" fill="#7FD1BF"/>
+<text x="303" y="162" font-size="13" fill="#C7D3DD">Tools the agent can</text>
+<text x="303" y="179" font-size="13" fill="#C7D3DD">call</text>
 </g>
-<path class="ln" style="animation-delay:0.25s" d="M470 104.0 L498 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.3s"><rect x="502" y="40" width="195" height="128" rx="12" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
-<text x="520" y="70" font-size="13" font-weight="700" fill="#0E7C6B">03</text>
-<text x="520" y="96" font-size="16" font-weight="700" fill="#13233A">Check</text>
-<text x="520" y="120" font-size="13.5" fill="#5B6675">The approach is checked</text>
-<text x="520" y="138" font-size="13.5" fill="#5B6675">before anything runs</text>
+<path class="ln" style="animation-delay:0.22s" d="M471 155.5 L499 155.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.24s">
+<text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Planning and validation</text>
+<rect x="502" y="44" width="197" height="223" rx="14" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
+<text x="520" y="78" font-size="16.5" font-weight="700" fill="#13233A">Before anything</text>
+<text x="520" y="99" font-size="16.5" font-weight="700" fill="#13233A">runs</text>
+<line x1="520" y1="122" x2="680" y2="122" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="524" cy="138" r="3" fill="#0E7C6B"/>
+<text x="534" y="142" font-size="13" fill="#3A4757">Plan checked against</text>
+<text x="534" y="159" font-size="13" fill="#3A4757">the question</text>
+<circle cx="524" cy="179" r="3" fill="#0E7C6B"/>
+<text x="534" y="183" font-size="13" fill="#3A4757">SQL parsed and</text>
+<text x="534" y="200" font-size="13" fill="#3A4757">validated</text>
+<circle cx="524" cy="220" r="3" fill="#0E7C6B"/>
+<text x="534" y="224" font-size="13" fill="#3A4757">Asks when the</text>
+<text x="534" y="241" font-size="13" fill="#3A4757">question is unclear</text>
 </g>
-<path class="ln" style="animation-delay:0.4s" d="M702 104.0 L730 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.44999999999999996s"><rect x="734" y="40" width="195" height="128" rx="12" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
-<text x="752" y="70" font-size="13" font-weight="700" fill="#0E7C6B">04</text>
-<text x="752" y="96" font-size="16" font-weight="700" fill="#13233A">Query</text>
-<text x="752" y="120" font-size="13.5" fill="#5B6675">Runs on the customer's</text>
-<text x="752" y="138" font-size="13.5" fill="#5B6675">data</text>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 155.5 L729 155.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.36s">
+<text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">SQL execution</text>
+<rect x="732" y="44" width="197" height="223" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">On the customer's</text>
+<text x="750" y="99" font-size="16.5" font-weight="700" fill="#13233A">warehouse</text>
+<line x1="750" y1="122" x2="911" y2="122" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="754" cy="138" r="3" fill="#0E7C6B"/>
+<text x="764" y="142" font-size="13" fill="#3A4757">Every figure from an</text>
+<text x="764" y="159" font-size="13" fill="#3A4757">executed query</text>
 </g>
-<path class="ln" style="animation-delay:0.5499999999999999s" d="M933 104.0 L961 104.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-<g class="nd" style="animation-delay:0.6s"><rect x="965" y="40" width="195" height="128" rx="12" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
-<text x="983" y="70" font-size="13" font-weight="700" fill="#7FD1BF">05</text>
-<text x="983" y="96" font-size="16" font-weight="700" fill="#FFFFFF">Answer</text>
-<text x="983" y="120" font-size="13.5" fill="#C7D3DD">Figures, a chart, and</text>
-<text x="983" y="138" font-size="13.5" fill="#C7D3DD">next questions</text>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 155.5 L960 155.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<g class="nd" style="animation-delay:0.48s">
+<text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Answer and evaluation</text>
+<rect x="963" y="44" width="197" height="223" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<text x="981" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">What the user sees</text>
+<line x1="981" y1="101" x2="1142" y2="101" stroke="#2E4560" stroke-width="1"/>
+<circle cx="985" cy="117" r="3" fill="#7FD1BF"/>
+<text x="995" y="121" font-size="13" fill="#C7D3DD">Figures, chart and</text>
+<text x="995" y="138" font-size="13" fill="#C7D3DD">next questions</text>
+<circle cx="985" cy="158" r="3" fill="#7FD1BF"/>
+<text x="995" y="162" font-size="13" fill="#C7D3DD">Scored by evaluation</text>
+<text x="995" y="179" font-size="13" fill="#C7D3DD">suites</text>
 </g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="301" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="336" text-anchor="middle" font-size="13.5" fill="#24313F">Python  ·  LangGraph with Postgres checkpoints  ·  FastAPI  ·  Pydantic  ·  sqlglot for SQL validation  ·  OpenAI and Gemini  ·  Cloud Run</text></g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs each turn of the conversation</span></p><ul><li>Python</li><li>LangGraph</li><li>FastAPI</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Understand the question and write the answer</span></p><ul><li>OpenAI GPT</li><li>Google Gemini</li></ul></div><div class="ly"><p class="ln2">Quality<span class="lyd">Every change is measured before it ships</span></p><ul><li>Evaluation suites</li><li>Automated tests</li></ul></div><div class="ly"><p class="ln2">Deployment<span class="lyd">Where the service runs</span></p><ul><li>Google Cloud</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Quality and reliability</p><ul><li>Evaluation suites run on every change to the assistant</li><li>Real conversations reviewed and turned into test cases</li><li>Works in many languages, with no language-specific rules</li><li>Automated tests across the whole service</li></ul></div></div></div></section>
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly hl"><p class="ln2">Agent runtime and orchestration<span class="lyd">Runs each turn, with conversation state in Postgres checkpoints</span></p><ul><li>Python</li><li>LangGraph</li><li>FastAPI</li><li>Pydantic</li></ul></div><div class="ly hl"><p class="ln2">AI models<span class="lyd">Understand the question and write the answer</span></p><ul><li>OpenAI GPT</li><li>Google Gemini</li></ul></div><div class="ly"><p class="ln2">Data and SQL<span class="lyd">Map questions to the customer's data and validate every query</span></p><ul><li>Semantic models</li><li>sqlglot</li><li>Postgres</li></ul></div><div class="ly"><p class="ln2">Quality<span class="lyd">Every change is measured before it ships</span></p><ul><li>Evaluation suites</li><li>pytest</li></ul></div><div class="ly"><p class="ln2">Deployment<span class="lyd">Where the service runs and how it is watched</span></p><ul><li>Google Cloud Run</li><li>Cloud Logging and Monitoring</li><li>Secret Manager</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Quality and reliability</p><ul><li>Evaluation suites run on every change to the agent</li><li>Real conversations reviewed and turned into test cases</li><li>SQL parsed and validated before execution</li><li>A 29,000+ test suite across the service</li></ul></div></div></div></section>
 
-<section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>Answers come from the data</h3><p>Every figure in an answer comes from a query on the customer's data, not from the model.</p></div><div><h3>Checked before it runs</h3><p>The approach to each question is checked first. When a question is unclear, the assistant asks instead of guessing.</p></div><div><h3>Sensitive data handled carefully</h3><p>Customer data stays under the platform's controls, with strict rules on what reaches an AI model.</p></div></div></section>
+<section class="c3-sec"><h2>Engineering challenges</h2><p class="c3-lead">The hard part of conversational analytics is not writing SQL. It is getting the right answer reliably, for any customer's data, across a whole conversation.</p><div class="c3-safe c3-two"><div><h3>Schema-agnostic</h3><p>One agent works on any customer's data model. It reasons over the semantic model's metadata, with no table or column names hard-coded.</p></div><div><h3>Grounded answers</h3><p>Every figure in an answer comes from an executed query, never from the model.</p></div><div><h3>Validated before execution</h3><p>The plan and the SQL are checked before anything runs. When a question is ambiguous, the agent asks a clarifying question instead of guessing.</p></div><div><h3>Multi-turn context</h3><p>Follow-ups such as "and only for the North region?" carry over the state of the conversation.</p></div><div><h3>Multilingual</h3><p>Users ask in their own language, with no language-specific rules or keyword lists.</p></div><div><h3>Cost and latency</h3><p>Prompts are structured to reuse the model's prompt cache, and the first reply streams quickly.</p></div></div></section><section class="c3-sec"><h2>AI guardrails</h2><div class="c3-safe"><div><h3>Answers come from the data</h3><p>Every figure comes from a query on the customer's data, not from the model.</p></div><div><h3>Checked before it runs</h3><p>The approach to each question is validated first, and unclear questions get a clarifying question.</p></div><div><h3>Measured before it ships</h3><p>Prompt and code changes are scored on evaluation suites against the current version.</p></div></div></section>
 <section class="c3-cta"><h2>Have a similar project in mind?</h2><p>Let's talk about how AI could work for your team, while keeping your people in control.</p><p><b>Reply to my proposal on Upwork and I'll walk you through how this could work for your team.</b></p></section>
 </div></main>
 <footer class="pf-foot"><span>© 2026 Amanpreet Kaur · Gurgaon, India</span><a href="../#work">Back to all projects</a></footer>

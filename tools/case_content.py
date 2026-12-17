@@ -687,3 +687,62 @@ _CA["meta"] = ("Role", 'Senior AI Engineer at <a href="https://visight.com" targ
 _CA["sub"] = ("The AI assistant inside Visight, a business analytics platform, where I work as Senior AI Engineer. People ask about their data in their own words, "
               "follow up in the same conversation, and ask why something changed. Every answer comes from the customer's own data.")
 _CA["impact"][0] = ("Live", "In use by Visight's customers")
+
+# Technical rewrite (approved 2026-12-17). Generic techniques and tools only, no Visight-specific design.
+_CA["title"] = "A production analytics agent that turns plain-language questions into checked SQL answers"
+_CA["sub"] = ("As Senior AI Engineer at Visight, I build the agent behind its conversational analytics: multi-turn, "
+              "multilingual, and grounded in each customer's own semantic model.")
+_CA["tag"] = "Conversational analytics · AI agent engineering"
+_CA["solution"] = ("One agent handles every turn of the conversation. It maps the question onto the customer's semantic model, "
+                   "plans the query and validates the plan and the SQL before anything runs, then answers with the figures and a chart. "
+                   "For a \"why\" question it tests the likely causes against the data and reports only the ones that hold up. "
+                   "Every change to the agent is scored on evaluation suites before it ships.")
+_CA.pop("stages", None)
+_CA["arch"] = [
+    ("Semantic model", "The customer's data model", ["Tables, measures and relationships", "Read from metadata, not hard-coded"]),
+    ("Agent orchestration", "LangGraph", ["Multi-turn state with checkpoints", "Tools the agent can call"], "ai"),
+    ("Planning and validation", "Before anything runs", ["Plan checked against the question", "SQL parsed and validated", "Asks when the question is unclear"], "human"),
+    ("SQL execution", "On the customer's warehouse", ["Every figure from an executed query"]),
+    ("Answer and evaluation", "What the user sees", ["Figures, chart and next questions", "Scored by evaluation suites"], "ai"),
+]
+_CA["arch_band"] = "Python  ·  LangGraph with Postgres checkpoints  ·  FastAPI  ·  Pydantic  ·  sqlglot for SQL validation  ·  OpenAI and Gemini  ·  Cloud Run"
+_CA["impact"] = [
+    ("29,000+", "Automated tests in the codebase, run on every change"),
+    ("21", "Evaluation suites that score the agent before a change ships"),
+    ("Any schema", "One agent across every customer's own semantic model"),
+    ("Live", "In use by Visight's customers"),
+]
+_CA["sections"] = [{
+    "title": "Engineering challenges",
+    "paras": ["The hard part of conversational analytics is not writing SQL. It is getting the right answer reliably, for any customer's data, across a whole conversation."],
+    "cards": [
+        ("Schema-agnostic", "One agent works on any customer's data model. It reasons over the semantic model's metadata, with no table or column names hard-coded."),
+        ("Grounded answers", "Every figure in an answer comes from an executed query, never from the model."),
+        ("Validated before execution", "The plan and the SQL are checked before anything runs. When a question is ambiguous, the agent asks a clarifying question instead of guessing."),
+        ("Multi-turn context", "Follow-ups such as \"and only for the North region?\" carry over the state of the conversation."),
+        ("Multilingual", "Users ask in their own language, with no language-specific rules or keyword lists."),
+        ("Cost and latency", "Prompts are structured to reuse the model's prompt cache, and the first reply streams quickly."),
+    ],
+}]
+_CA["safe"] = [
+    ("Answers come from the data", "Every figure comes from a query on the customer's data, not from the model."),
+    ("Checked before it runs", "The approach to each question is validated first, and unclear questions get a clarifying question."),
+    ("Measured before it ships", "Prompt and code changes are scored on evaluation suites against the current version."),
+]
+_CA["controls"] = [
+    "Evaluation suites run on every change to the agent",
+    "Real conversations reviewed and turned into test cases",
+    "SQL parsed and validated before execution",
+    "A 29,000+ test suite across the service",
+]
+_CA["layers"] = [
+    ("Agent runtime and orchestration", ["Python", "LangGraph", "FastAPI", "Pydantic"], "Runs each turn, with conversation state in Postgres checkpoints"),
+    ("AI models", ["OpenAI GPT", "Google Gemini"], "Understand the question and write the answer"),
+    ("Data and SQL", ["Semantic models", "sqlglot", "Postgres"], "Map questions to the customer's data and validate every query"),
+    ("Quality", ["Evaluation suites", "pytest"], "Every change is measured before it ships"),
+    ("Deployment", ["Google Cloud Run", "Cloud Logging and Monitoring", "Secret Manager"], "Where the service runs and how it is watched"),
+]
+_CA["figures"].append(("analytics-evaluation.jpg",
+    "An evaluation run comparing three prompt revisions on seven sample questions. Revision B passes all seven and ships; revision A broke one case.",
+    "Measuring every change",
+    "Each revision is scored on the same cases before it ships."))
