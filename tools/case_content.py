@@ -622,3 +622,62 @@ for _p in PROJECTS:
             ("Performance marketing teams", "Fresh creatives every week without waiting days for a designer, each checked for size and clarity before it ships."),
             ("Agencies", "Each client's brand rules saved once, so every asset follows them."),
         ]
+
+_CA = {
+    "slug": "conversational-analytics",
+    "card": "Conversational analytics",
+    "client": "A business analytics platform",
+    "tag": "Conversational analytics · Analytics SaaS",
+    "title": "Ask your data a question in plain language, and get an answer you can trust",
+    "sub": "The AI assistant inside a business analytics platform. People ask about their data in their own words, follow up in the same conversation, and ask why something changed. Every answer comes from the customer's own data.",
+    "problem": [
+        "Business users want answers from their data without writing queries or waiting for an analyst.",
+        "A language model on its own can pick the wrong measure, lose track of a follow-up, or sound sure about a cause it never checked.",
+    ],
+    "solution": "One assistant answers every turn of the conversation. It understands the question against the customer's own data model, checks its approach before any query runs, and answers with the figures and a chart. For a \"why\" question it tests the likely causes against the data and reports only the ones that hold up.",
+    "stages": [
+        ("Question", "In the user's own words and language"),
+        ("Understand", "Mapped to the customer's data model", "ai"),
+        ("Check", "The approach is checked before anything runs", "human"),
+        ("Query", "Runs on the customer's data"),
+        ("Answer", "Figures, a chart, and next questions", "ai"),
+    ],
+    "impact": [
+        ("Live", "In use by the platform's customers"),
+        ("Follow-ups", "Questions in the user's own words, with follow-ups that keep the context"),
+        ("Tested", "\"Why\" questions are tested against the data before a cause is reported"),
+        ("Any schema", "Works on each customer's own data model, in many languages"),
+    ],
+    "safe": [
+        ("Answers come from the data", "Every figure in an answer comes from a query on the customer's data, not from the model."),
+        ("Checked before it runs", "The approach to each question is checked first. When a question is unclear, the assistant asks instead of guessing."),
+        ("Sensitive data handled carefully", "Customer data stays under the platform's controls, with strict rules on what reaches an AI model."),
+    ],
+    "controls_title": "Quality and reliability",
+    "controls": [
+        "Evaluation suites run on every change to the assistant",
+        "Real conversations reviewed and turned into test cases",
+        "Works in many languages, with no language-specific rules",
+        "Automated tests across the whole service",
+    ],
+    "built": "I built the conversational assistant: how it understands and answers each turn, the investigations behind \"why\" questions, the chat on reports and dashboards, and the evaluation suites that score every change.",
+    "layers": [
+        ("Agent runtime and orchestration", ["Python", "LangGraph", "FastAPI"], "Runs each turn of the conversation"),
+        ("AI models", ["OpenAI GPT", "Google Gemini"], "Understand the question and write the answer"),
+        ("Quality", ["Evaluation suites", "Automated tests"], "Every change is measured before it ships"),
+        ("Deployment", ["Google Cloud"], "Where the service runs"),
+    ],
+    "fig_note": "Example screens with sample retail data. Click any screen to see it full size.",
+    "figures": [
+        ("analytics-chat.jpg",
+         "A user asks how weekend sales did by region last month. The assistant answers with the total and a bar chart of four regions, then the user asks why East dropped.",
+         "Asking in plain language",
+         "Follow-up questions keep the context of the conversation."),
+        ("analytics-investigation.jpg",
+         "An investigation of why weekend sales dropped in East. Two causes held, two were ruled out and one had not enough data.",
+         "Investigating a \"why\" question",
+         "Each likely cause is tested against the data before it is reported."),
+    ],
+}
+_i = next(i for i, p in enumerate(PROJECTS) if p["slug"] == "mcp-bigquery")
+PROJECTS.insert(_i + 1, _CA)

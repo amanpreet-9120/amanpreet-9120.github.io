@@ -60,6 +60,7 @@ h2{font-size:clamp(30px,3.6vw,42px);line-height:1.12}
 .card h3 a{color:inherit;text-decoration:none}
 .card h3 a:hover{color:var(--teal);text-decoration:underline}
 .card > a img{transition:opacity .2s}.card > a:hover img{opacity:.9}
+@media (min-width:1100px){.work .card:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row}.work .card:last-child:nth-child(3n+1) > a{flex:0 0 calc((100% - 48px)/3*2 + 24px)}.work .card:last-child:nth-child(3n+1) img{height:100%;border-bottom:0;border-right:1px solid var(--line)}}
 .card p{margin:8px 0 0;color:var(--body);font-size:15.5px}
 .card .conn{margin-top:10px;font-size:14px;color:var(--muted)}
 .card .conn b{color:var(--ink);font-weight:600}
@@ -258,6 +259,12 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
       <p class="res">Answers in seconds instead of a day through an analyst</p>
       <p class="conn"><b>Connects to:</b> Google BigQuery, Claude over MCP, LangGraph on Cloud Run, OpenAI GPT and Vertex AI Gemini, Qdrant, Postgres, LangSmith tracing</p>
       <a class="more" href="work/mcp-bigquery.html">Read the full case study</a></div></article>
+    <article class="card"><a href="work/conversational-analytics.html" tabindex="-1" aria-hidden="true"><img src="images/analytics-card.jpg" alt="An analytics assistant answering how weekend sales did by region, with a bar chart" loading="lazy"></a>
+      <div class="in"><p class="st"><span class="status s-prod">In production</span></p><p class="tag">Analytics SaaS · Conversational AI</p><h3><a href="work/conversational-analytics.html">Conversational analytics</a></h3>
+      <p>The AI assistant inside a business analytics platform: people ask about their data in plain language, follow up, and ask why something changed.</p>
+      <p class="res">"Why" questions tested against the data before a cause is reported</p>
+      <p class="conn"><b>Connects to:</b> The customer's own data model, LangGraph and FastAPI on Google Cloud, OpenAI GPT and Google Gemini, evaluation suites</p>
+      <a class="more" href="work/conversational-analytics.html">Read the full case study</a></div></article>
     <article class="card"><a href="work/product-discovery.html" tabindex="-1" aria-hidden="true"><img src="../images/product.jpg" alt="A product advisor refining a search when the buyer types make it red" loading="lazy"></a>
       <div class="in"><p class="st"><span class="status s-prod">In production</span></p><p class="tag">E-commerce · Conversational AI</p><h3><a href="work/product-discovery.html">Conversational product discovery</a></h3>
       <p>An AI advisor across 70,000 products from 200+ suppliers. Buyers refine with a phrase like "make it red" instead of starting over.</p>
@@ -341,7 +348,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   <h2>Experience</h2>
   <div class="jobs">
     <div class="job"><div class="when">May 2023 - present<br>Gurgaon, working remotely</div><div><h3>Independent AI consultant <span>Self-employed</span></h3>
-      <ul><li>Design and build AI agents, document intelligence and machine learning systems for growing businesses and professional firms.</li><li>70+ clients across the US, UK, Europe and Asia-Pacific since 2023. I scope and build every system hands-on.</li><li>Built ad-level data pipelines from the Meta Marketing API into a database for a client's marketing reporting.</li><li>Systems in production include vendor negotiation agents, a Claude and HubSpot sales assistant, and analytics inside Claude over BigQuery.</li></ul></div></div>
+      <ul><li>Design and build AI agents, document intelligence and machine learning systems for growing businesses and professional firms.</li><li>70+ clients across the US, UK, Europe and Asia-Pacific since 2023. I scope and build every system hands-on.</li><li>Built ad-level data pipelines from the Meta Marketing API into a database for a client's marketing reporting.</li><li>Systems in production include vendor negotiation agents, a Claude and HubSpot sales assistant, analytics inside Claude over BigQuery, and the conversational analytics assistant of a business analytics platform.</li></ul></div></div>
     <div class="job"><div class="when">Jan 2024 - Jun 2025<br>Gurgaon<br>Contract, alongside independent work</div><div><h3>Microsoft <span>Program Manager (Contract)</span></h3>
       <ul><li>Led AI adoption with partner firms, designing and scaling generative AI solutions on Azure AI.</li><li>Integrated AI workflows with 15+ law firms, including agents that answer questions over legal documents.</li><li>Built Azure AI agents for customer support automation and content generation.</li><li>Built Power BI dashboards tracking marketing, sales, loan leads and support tickets against SLA.</li></ul></div></div>
     <div class="job"><div class="when">Aug 2022 - May 2023<br>Gurgaon</div><div><h3>Google <span>Technical Program Manager, Google Cloud Storage</span></h3>
