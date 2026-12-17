@@ -242,18 +242,18 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <section class="c3-hero split"><div class="c3-htext"><p class="c3-tag">Reusable pattern · Ad analytics · Open source</p><h1>Know which ad creatives bring profitable customers, not just cheap conversions</h1><p class="c3-sub">A daily analytics pipeline that connects Meta ad performance to customer value. AI labels each ad's creative angle, and statistics in code find the winning creatives, the funnel drop-offs and what to test next. Every test is a hypothesis, and every verdict feeds the next script.</p>
 <p class="c3-client"><b>Format:</b> Open-source reference implementation</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/ad-creative-analytics-pipeline">View the code</a></p></div><figure class="c3-shot"><a class="pf-zoom" href="../images/work/ads-weekly-report.jpg" aria-label="Open full size: Creative performance vs customer value"><img src="../images/work/ads-weekly-report.jpg" alt="A weekly creative report table by angle: cost per purchase, conversion, 60-day value, 60-day ROAS and chargebacks, with verdicts and key learnings."></a><figcaption><b>Creative performance vs customer value.</b> The angle with the cheapest purchases brings the least valuable customers.</figcaption></figure></section>
 <section class="c3-impact" aria-labelledby="imp"><h2 id="imp" class="c3-kicker">What the method catches</h2>
-<div class="c3-imp"><div class="c3-big"><b>$26 <small>vs $59</small></b><span>Ads with the cheapest sales can bring the least valuable customers. In the analysis shown here, discount ads' customers were worth less than half the average over 60 days.</span></div>
+<div class="c3-imp"><div class="c3-big"><b>$26 <small>vs $59</small></b><span>Ads with the cheapest sales can bring the least valuable customers. In the analysis shown here, discount ads' customers were worth $26 over 60 days, less than half the $59 average for the other angles.</span></div>
 <ul class="c3-stats"><li><b>4 stages</b><span>Every ad checked at hook, hold, click and conversion, so you know exactly where it loses people.</span></li><li><b>No verdict</b><span>Ad types without enough sales are not judged. The report says so instead of guessing.</span></li><li><b>In code</b><span>Every number is calculated by code. AI only labels the creative.</span></li></ul></div>
 <p class="c3-foot">Reference run on sample data; results on your own data will differ.</p></section>
 <section class="c3-sec"><h2>See it working</h2><div class="c3-figs"><figure><a class="pf-zoom" href="../images/work/ads-funnel.jpg" aria-label="Open full size: Creative funnel diagnosis"><img src="../images/work/ads-funnel.jpg" alt="A funnel table by ad showing hook, hold, click and conversion rates, with the weak stage highlighted against the median ad." loading="lazy"></a><figcaption><h3>Creative funnel diagnosis</h3><p>Hook, hold, click and conversion, with the stage that falls furthest below the median ad.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/ads-evidence.jpg" aria-label="Open full size: Evidence-based decisions"><img src="../images/work/ads-evidence.jpg" alt="Conversion rate by angle with 95% ranges against the account-wide rate, and the founder-story angle refused for too little data." loading="lazy"></a><figcaption><h3>Evidence-based decisions</h3><p>Verdicts only when the 95% range clears the account-wide rate; thin data is refused.</p></figcaption></figure><figure><a class="pf-zoom" href="../images/work/ads-hypotheses.jpg" aria-label="Open full size: Hypotheses tested, ideas screened"><img src="../images/work/ads-hypotheses.jpg" alt="A table of five hypotheses with confirmed, rejected and not-enough-data verdicts and their evidence, and three competitor ideas rejected for product fit with their reasons." loading="lazy"></a><figcaption><h3>Hypotheses tested, ideas screened</h3><p>Each test is a registered hypothesis with a verdict from code; ideas that don't fit the product are rejected before writing.</p></figcaption></figure></div><p class="c3-note">From the open-source implementation. Click a screen to see it full size.</p></section>
 <section class="c3-sec c3-ps"><div><h2>Problem statement</h2><p class="c3-lead">Ad platforms report cost per purchase. They don't tell you which creative angles bring customers who stay, or exactly where an ad loses people.</p><p class="c3-lead">When an AI model is asked to analyse ad results, it can sound confident about differences that are just noise.</p></div>
-<div><h2>Solution</h2><p class="c3-lead">A daily pipeline pulls ad-level results, re-pulling recent days as late purchases are attributed, and stores them with scripts and orders in one database. A model labels each ad with a fixed taxonomy, checked against hand labels. Code works out the funnel, customer value by angle and the evidence rules, and the weekly report draws only the conclusions those numbers support.</p></div></section>
-<section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the ingestion, the database, the labeling with its check, the statistics, the evidence rules and the weekly report, with tests that need no keys.</p>
-<div class="c3-diagram"><svg viewBox="0 0 1200 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Know which ad creatives bring profitable customers, not just cheap conversions" font-family="Inter,system-ui,sans-serif">
+<div><h2>Solution</h2><p class="c3-lead">A daily pipeline pulls ad-level results, re-pulling recent days as late purchases are attributed, and stores them with scripts and orders in one database. A model labels each ad with a fixed taxonomy, checked against hand labels. Code works out the funnel and customer value by angle, screens competitor ideas for product fit, and gives each registered hypothesis a verdict. The verdicts become the brief for the next script.</p></div></section>
+<section class="c3-sec"><h2>Architecture</h2><p class="c3-lead">I built the ingestion, the database, the labeling with its check, the statistics, the product-fit check, the hypothesis verdicts and learnings library, and the weekly report, with 34 tests that run on every push.</p>
+<div class="c3-diagram"><svg viewBox="0 0 1200 366" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture: Know which ad creatives bring profitable customers, not just cheap conversions" font-family="Inter,system-ui,sans-serif">
 <defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8A96A3"/></marker></defs>
 <g class="nd" style="animation-delay:0.0s">
 <text x="40" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Ad platform</text>
-<rect x="40" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="40" y="44" width="197" height="202" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="58" y="78" font-size="16.5" font-weight="700" fill="#13233A">Ad-level results</text>
 <line x1="58" y1="101" x2="219" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="62" cy="117" r="3" fill="#0E7C6B"/>
@@ -263,10 +263,10 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="72" y="162" font-size="13" fill="#3A4757">Last 3 days re-pulled</text>
 <text x="72" y="179" font-size="13" fill="#3A4757">each run</text>
 </g>
-<path class="ln" style="animation-delay:0.1s" d="M240 124.5 L268 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.1s" d="M240 145.0 L268 145.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.12s">
 <text x="271" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">One database</text>
-<rect x="271" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="271" y="44" width="197" height="202" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="289" y="78" font-size="16.5" font-weight="700" fill="#13233A">Results, scripts,</text>
 <text x="289" y="99" font-size="16.5" font-weight="700" fill="#13233A">orders</text>
 <line x1="289" y1="122" x2="450" y2="122" stroke="#E1E7E5" stroke-width="1"/>
@@ -274,10 +274,10 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="303" y="142" font-size="13" fill="#3A4757">Orders joined to ads</text>
 <text x="303" y="159" font-size="13" fill="#3A4757">by UTM</text>
 </g>
-<path class="ln" style="animation-delay:0.22s" d="M471 124.5 L499 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.22s" d="M471 145.0 L499 145.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.24s">
 <text x="502" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Language model</text>
-<rect x="502" y="44" width="197" height="161" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
+<rect x="502" y="44" width="197" height="202" rx="14" fill="#13233A" stroke="#13233A" stroke-width="1.5"/>
 <text x="520" y="78" font-size="16.5" font-weight="700" fill="#FFFFFF">Labels each ad</text>
 <line x1="520" y1="101" x2="680" y2="101" stroke="#2E4560" stroke-width="1"/>
 <circle cx="524" cy="117" r="3" fill="#7FD1BF"/>
@@ -287,10 +287,10 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <text x="534" y="162" font-size="13" fill="#C7D3DD">Checked against hand</text>
 <text x="534" y="179" font-size="13" fill="#C7D3DD">labels</text>
 </g>
-<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 124.5 L729 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.33999999999999997s" d="M701 145.0 L729 145.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.36s">
 <text x="732" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Statistics in code</text>
-<rect x="732" y="44" width="197" height="161" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
+<rect x="732" y="44" width="197" height="202" rx="14" fill="#FFFFFF" stroke="#C9D2D0" stroke-width="1.5"/>
 <text x="750" y="78" font-size="16.5" font-weight="700" fill="#13233A">Funnel and value</text>
 <line x1="750" y1="101" x2="911" y2="101" stroke="#E1E7E5" stroke-width="1"/>
 <circle cx="754" cy="117" r="3" fill="#0E7C6B"/>
@@ -298,23 +298,27 @@ a.pf-zoom{display:block;cursor:zoom-in}
 <circle cx="754" cy="141" r="3" fill="#0E7C6B"/>
 <text x="764" y="145" font-size="13" fill="#3A4757">95% intervals</text>
 </g>
-<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 124.5 L960 124.5" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<path class="ln" style="animation-delay:0.45999999999999996s" d="M932 145.0 L960 145.0" stroke="#8A96A3" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
 <g class="nd" style="animation-delay:0.48s">
-<text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Weekly report</text>
-<rect x="963" y="44" width="197" height="161" rx="14" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
-<text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">For the creative</text>
-<text x="981" y="99" font-size="16.5" font-weight="700" fill="#13233A">team</text>
-<line x1="981" y1="122" x2="1142" y2="122" stroke="#E1E7E5" stroke-width="1"/>
-<circle cx="985" cy="138" r="3" fill="#0E7C6B"/>
-<text x="995" y="142" font-size="13" fill="#3A4757">Learnings and next</text>
-<text x="995" y="159" font-size="13" fill="#3A4757">tests from fixed</text>
-<text x="995" y="176" font-size="13" fill="#3A4757">rules</text>
+<text x="963" y="30" font-size="12.5" font-weight="700" fill="#0E7C6B">Learning loop</text>
+<rect x="963" y="44" width="197" height="202" rx="14" fill="#FFF4E0" stroke="#EBCB8B" stroke-width="1.5"/>
+<text x="981" y="78" font-size="16.5" font-weight="700" fill="#13233A">Hypotheses and fit</text>
+<line x1="981" y1="101" x2="1142" y2="101" stroke="#E1E7E5" stroke-width="1"/>
+<circle cx="985" cy="117" r="3" fill="#0E7C6B"/>
+<text x="995" y="121" font-size="13" fill="#3A4757">Product fit before</text>
+<text x="995" y="138" font-size="13" fill="#3A4757">writing</text>
+<circle cx="985" cy="158" r="3" fill="#0E7C6B"/>
+<text x="995" y="162" font-size="13" fill="#3A4757">Verdicts in a</text>
+<text x="995" y="179" font-size="13" fill="#3A4757">learnings library</text>
+<circle cx="985" cy="199" r="3" fill="#0E7C6B"/>
+<text x="995" y="203" font-size="13" fill="#3A4757">Brief for the next</text>
+<text x="995" y="220" font-size="13" fill="#3A4757">script</text>
 </g>
-<g class="nd" style="animation-delay:0.6s"><rect x="40" y="239" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
-<text x="600" y="274" text-anchor="middle" font-size="13.5" fill="#24313F">Python and SQL  ·  retries and backoff on the ads API  ·  23 tests with no keys or network</text></g>
+<g class="nd" style="animation-delay:0.6s"><rect x="40" y="280" width="1120" height="58" rx="12" fill="#F3F8F6" stroke="#BFDCD4" stroke-width="1.5"/>
+<text x="600" y="315" text-anchor="middle" font-size="13.5" fill="#24313F">Python and SQL  ·  retries and backoff on the ads API  ·  brief, hypotheses and ideas loaded from JSON  ·  34 tests, CI on every push</text></g>
 </svg></div>
 
-<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Ad ingestion<span class="lyd">Ad-level daily insights, pagination, retries, and the last 3 days re-pulled</span></p><ul><li>Meta Marketing API</li></ul></div><div class="ly"><p class="ln2">Customer data<span class="lyd">Orders joined to ads through utm_content</span></p><ul><li>E-commerce orders</li><li>UTM tags</li></ul></div><div class="ly"><p class="ln2">Database<span class="lyd">BigQuery or Postgres for production deployments</span></p><ul><li>SQLite in the published code</li></ul></div><div class="ly hl"><p class="ln2">AI classification<span class="lyd">Labels creative only, through a schema built from the taxonomy</span></p><ul><li>LLM with structured output</li><li>Implemented with Claude</li></ul></div><div class="ly"><p class="ln2">Analytics<span class="lyd">Every rate, value and verdict calculated in code</span></p><ul><li>Python</li><li>Wilson and normal 95% intervals</li></ul></div><div class="ly"><p class="ln2">Evaluation<span class="lyd">Labels checked before use; tests need no keys or network</span></p><ul><li>Hand-labelled set: 12 ads, 5 fields, 60 labels</li><li>34 automated tests</li></ul></div><div class="ly"><p class="ln2">Reporting<span class="lyd">Learnings and next tests produced by fixed rules</span></p><ul><li>Weekly Markdown report</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Statistics calculated in code, never by the model</li><li>Minimum sample sizes before any verdict</li><li>Recent days re-pulled as purchases are attributed</li><li>Labels validated against the taxonomy, with one repair</li><li>Label accuracy checked against hand labels</li></ul></div></div></div></section>
+<div class="c3-tech"><h3>Technology stack</h3><div class="c3-arch"><div class="c3-layers"><div class="ly"><p class="ln2">Integrations<span class="lyd">Ad-level daily insights with a 3-day refresh; orders joined to ads; competitor ideas imported for screening</span></p><ul><li>Meta Marketing API</li><li>E-commerce orders with UTM tags</li><li>Spy-tool exports (JSON)</li></ul></div><div class="ly"><p class="ln2">Database<span class="lyd">BigQuery or Postgres for production deployments</span></p><ul><li>SQLite in the published code</li></ul></div><div class="ly hl"><p class="ln2">AI classification<span class="lyd">Labels creative only, through a schema built from the taxonomy</span></p><ul><li>LLM with structured output</li><li>Implemented with Claude</li></ul></div><div class="ly"><p class="ln2">Analytics<span class="lyd">Every rate, value and verdict calculated in code</span></p><ul><li>Python</li><li>Wilson and normal 95% intervals</li></ul></div><div class="ly"><p class="ln2">Evaluation<span class="lyd">Labels checked before use; tests need no keys or network</span></p><ul><li>Hand-labelled set: 12 ads, 5 fields, 60 labels</li><li>34 automated tests</li></ul></div><div class="ly"><p class="ln2">Reporting<span class="lyd">Learnings and next tests produced by fixed rules</span></p><ul><li>Weekly Markdown report</li></ul></div></div><div class="c3-ctrl"><p class="ln2">Reliability and governance</p><ul><li>Statistics calculated in code, never by the model</li><li>Minimum sample sizes before any verdict</li><li>Recent days re-pulled as purchases are attributed</li><li>Labels validated against the taxonomy, with one repair</li><li>Label accuracy checked against hand labels</li><li>Hypotheses registered before results come in</li><li>Product fit checked before any script is written</li><li>Nothing learned from thin data</li></ul></div></div></div></section>
 <section class="c3-sec c3-deep"><h2>A look at the code</h2><p class="c3-lead">From the open-source repository.</p><p class="c3-links"><a class="c3-link" href="https://github.com/amanpreet-9120/ad-creative-analytics-pipeline">View the code on GitHub</a></p><h3>Decided in code, not by the model</h3><div class="calls code"><div class="call"><h4>An evidence rule</h4><p class="lbl">pipeline/stats.py (shortened)</p><pre>lo, hi = wilson(purchases, clicks)
 enough = purchases &gt;= MIN_PURCHASES
 if not enough:
@@ -332,7 +336,15 @@ def window(con, today, first_day):
     if last is None:
         return first_day, today
     since = date.fromisoformat(last) - timedelta(days=REFRESH_DAYS - 1)
-    return max(since.isoformat(), first_day), today</pre><p class="cap">Each run re-pulls the last few days, so purchases attributed late correct the earlier numbers instead of being lost.</p></div></div></section>
+    return max(since.isoformat(), first_day), today</pre><p class="cap">Each run re-pulls the last few days, so purchases attributed late correct the earlier numbers instead of being lost.</p></div><div class="call"><h4>A hypothesis verdict</h4><p class="lbl">pipeline/hypotheses.py (shortened)</p><pre>e = evidence[h[&quot;metric&quot;]].get(h[&quot;angle&quot;])
+if e is None or e[&quot;verdict&quot;] == &quot;not enough data&quot;:
+    verdict = &quot;not enough data&quot;
+elif e[&quot;verdict&quot;] == h[&quot;expect&quot;]:
+    verdict = &quot;confirmed&quot;
+else:
+    verdict = &quot;rejected&quot;
+if verdict != &quot;not enough data&quot;:   # nothing is learned from thin data
+    save_learning(h, verdict, e)</pre><p class="cap">Each hypothesis names its angle, metric and expected direction before results come in. Code gives the verdict, and only verdicts with enough data reach the learnings library.</p></div></div></section>
 <section class="c3-sec"><h2>Hypotheses, product fit and learning</h2><p class="c3-lead">Testing ads is only useful if the system learns from the results. So every test starts as a written hypothesis, such as "discount ads bring customers worth more than average", registered before the results come in. Code then marks it confirmed, rejected or not enough data, with the numbers behind the verdict.</p><p class="c3-lead">Ideas taken from competitor ads are checked against the brand's product brief before any script is written. An angle that relies on an ingredient the product doesn't have, or a claim the brand can't make, is rejected with the reason recorded.</p><p class="c3-lead">Verdicts and rejections go into a learnings library. Before the next script is written, the library becomes its brief: what worked, what didn't, which ideas didn't fit and what never to claim. Results from thin data are never learned from.</p></section><section class="c3-sec"><h2>Why AI evaluation matters</h2><p class="c3-lead">Every ad is labelled with its angle, hook, format, persona and emotion. Those labels decide which group each ad's results count towards, so a labeling mistake quietly changes the conclusions, even when every calculation after it is correct.</p><p class="c3-lead">That's why labels are checked against a hand-labelled set before the analysis is trusted. A simple keyword approach got 39 of 60 labels right, and with those labels the discount finding disappeared and weak hooks were blamed on the wrong ads.</p></section><section class="c3-sec"><h2>Where this applies</h2><div class="c3-safe"><div><h3>E-commerce and DTC brands</h3><p>Paid social at volume, where creative decides results.</p></div><div><h3>Performance marketing agencies</h3><p>One weekly report per client, built the same way every time.</p></div><div><h3>Subscription businesses</h3><p>Ads judged on retention and chargebacks, not only on the first order.</p></div></div></section><section class="c3-sec"><h2>How I'd take it to production</h2><div class="c3-safe c3-two"><div><h3>Your ad account and attribution</h3><p>Connect the real ad account and match its attribution settings, so the numbers agree with what your team already sees.</p></div><div><h3>UTM coverage checked first</h3><p>Measure how many orders can be joined to an ad before relying on value by angle.</p></div><div><h3>Controlled tests to confirm</h3><p>Use the analysis to choose what to test, then confirm with lift tests before shifting big budgets.</p></div><div><h3>Labels from the videos</h3><p>Transcripts and sampled frames from each ad, labelled into the same taxonomy, plus a daily scheduled run into BigQuery or Postgres.</p></div></div></section><section class="c3-sec"><h2>The guardrails</h2><div class="c3-safe"><div><h3>Numbers come from code</h3><p>The model labels creative. Every rate, value and verdict is worked out in code and can be traced back.</p></div><div><h3>No verdict on thin data</h3><p>Angles and ads below the minimum sample size are reported as "not enough data", with no learning drawn.</p></div><div><h3>Labels are checked first</h3><p>A labeling mistake files ads under the wrong angle and quietly changes the conclusions, so labels are scored before they're used.</p></div></div></section>
 <section class="c3-cta"><h2>Want this in your own system?</h2><p>Let's talk about applying the same approach to your data and your team.</p><a href="../index.html#contact">Discuss an AI automation project</a></section>
 </div></main>

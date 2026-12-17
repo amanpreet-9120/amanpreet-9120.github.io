@@ -660,3 +660,28 @@ _ad["sections"] = [dict(title="Hypotheses, product fit and learning", paras=[
 _ad["layers"] = [(l[0], [x.replace("23 automated tests", "34 automated tests") for x in l[1]]) + tuple(l[2:]) for l in _ad["layers"]]
 _ad["sub"] = _ad["sub"].replace("find the winning creatives, the funnel drop-offs and what to test next.",
                                 "find the winning creatives, the funnel drop-offs and what to test next. Every test is a hypothesis, and every verdict feeds the next script.")
+
+# Review for Malik's team: the loop shows in the architecture, numbers agree everywhere.
+_ad["arch"] = [("Ad platform", "Ad-level results", ["One row per ad per day", "Last 3 days re-pulled each run"]),
+               ("One database", "Results, scripts, orders", ["Orders joined to ads by UTM"]),
+               ("Language model", "Labels each ad", ["Fixed taxonomy as the answer schema", "Checked against hand labels"], "ai"),
+               ("Statistics in code", "Funnel and value", ["Minimum sample sizes", "95% intervals"]),
+               ("Learning loop", "Hypotheses and fit", ["Product fit before writing", "Verdicts in a learnings library", "Brief for the next script"], "human")]
+_ad["arch_band"] = "Python and SQL  ·  retries and backoff on the ads API  ·  brief, hypotheses and ideas loaded from JSON  ·  34 tests, CI on every push"
+_ad["built"] = ("I built the ingestion, the database, the labeling with its check, the statistics, the product-fit check, "
+                "the hypothesis verdicts and learnings library, and the weekly report, with 34 tests that run on every push.")
+_ad["controls"] = list(_ad["controls"]) + ["Hypotheses registered before results come in", "Product fit checked before any script is written", "Nothing learned from thin data"]
+_ad["impact"] = [(a, b.replace("In the analysis shown here, discount ads' customers were worth less than half the average over 60 days.",
+                                "In the analysis shown here, discount ads' customers were worth $26 over 60 days, less than half the $59 average for the other angles."))
+                 if a.startswith("$26") else (a, b) for a, b in _ad["impact"]]
+_ad["layers"] = [(("Integrations", ["Meta Marketing API", "E-commerce orders with UTM tags", "Spy-tool exports (JSON)"], "Ad-level daily insights with a 3-day refresh; orders joined to ads; competitor ideas imported for screening")
+                  if l[0] == "Ad ingestion" else l) for l in _ad["layers"] if l[0] != "Customer data"]
+_ad["deep"] = dict(_ad["deep"], blocks=[dict(_ad["deep"]["blocks"][0], items=list(_ad["deep"]["blocks"][0]["items"]) + [(
+    "A hypothesis verdict", "pipeline/hypotheses.py (shortened)",
+    'e = evidence[h["metric"]].get(h["angle"])\nif e is None or e["verdict"] == "not enough data":\n    verdict = "not enough data"\nelif e["verdict"] == h["expect"]:\n    verdict = "confirmed"\nelse:\n    verdict = "rejected"\nif verdict != "not enough data":   # nothing is learned from thin data\n    save_learning(h, verdict, e)',
+    "Each hypothesis names its angle, metric and expected direction before results come in. Code gives the verdict, and only verdicts with enough data reach the learnings library.")])])
+
+_ad["solution"] = ("A daily pipeline pulls ad-level results, re-pulling recent days as late purchases are attributed, and stores them "
+                   "with scripts and orders in one database. A model labels each ad with a fixed taxonomy, checked against hand labels. "
+                   "Code works out the funnel and customer value by angle, screens competitor ideas for product fit, and gives each "
+                   "registered hypothesis a verdict. The verdicts become the brief for the next script.")
