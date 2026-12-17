@@ -646,3 +646,17 @@ for _p in OSS:
 
 # Card name makes "Meta" visible.
 _ad.update(method="Creative analytics for Meta ads", card="Creative analytics for Meta ads")
+
+# Hypotheses, product fit and learning (added to the repository).
+_ad["figures"] = list(_ad["figures"]) + [(
+    "ads-hypotheses.jpg",
+    "A table of five hypotheses with confirmed, rejected and not-enough-data verdicts and their evidence, and three competitor ideas rejected for product fit with their reasons.",
+    "Hypotheses tested, ideas screened",
+    "Each test is a registered hypothesis with a verdict from code; ideas that don't fit the product are rejected before writing.")]
+_ad["sections"] = [dict(title="Hypotheses, product fit and learning", paras=[
+    "Testing ads is only useful if the system learns from the results. So every test starts as a written hypothesis, such as \"discount ads bring customers worth more than average\", registered before the results come in. Code then marks it confirmed, rejected or not enough data, with the numbers behind the verdict.",
+    "Ideas taken from competitor ads are checked against the brand's product brief before any script is written. An angle that relies on an ingredient the product doesn't have, or a claim the brand can't make, is rejected with the reason recorded.",
+    "Verdicts and rejections go into a learnings library. Before the next script is written, the library becomes its brief: what worked, what didn't, which ideas didn't fit and what never to claim. Results from thin data are never learned from."])] + list(_ad["sections"])
+_ad["layers"] = [(l[0], [x.replace("23 automated tests", "34 automated tests") for x in l[1]]) + tuple(l[2:]) for l in _ad["layers"]]
+_ad["sub"] = _ad["sub"].replace("find the winning creatives, the funnel drop-offs and what to test next.",
+                                "find the winning creatives, the funnel drop-offs and what to test next. Every test is a hypothesis, and every verdict feeds the next script.")
