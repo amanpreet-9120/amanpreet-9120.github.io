@@ -681,3 +681,9 @@ _CA = {
 }
 _i = next(i for i, p in enumerate(PROJECTS) if p["slug"] == "mcp-bigquery")
 PROJECTS.insert(_i + 1, _CA)
+
+_CA["client"] = "Visight"
+_CA["meta"] = ("Role", 'Senior AI Engineer at <a href="https://visight.com" target="_blank" rel="noopener">Visight</a>, a business analytics platform')
+_CA["sub"] = ("The AI assistant inside Visight, a business analytics platform, where I work as Senior AI Engineer. People ask about their data in their own words, "
+              "follow up in the same conversation, and ask why something changed. Every answer comes from the customer's own data.")
+_CA["impact"][0] = ("Live", "In use by Visight's customers")
