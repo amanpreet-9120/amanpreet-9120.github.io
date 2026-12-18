@@ -746,3 +746,8 @@ _CA["figures"].append(("analytics-evaluation.jpg",
     "An evaluation run comparing three prompt revisions on seven sample questions. Revision B passes all seven and ships; revision A broke one case.",
     "Measuring every change",
     "Each revision is scored on the same cases before it ships."))
+
+# Visight is a client, not an employer (2026-12-18).
+_CA["meta"] = ("Client", '<a href="https://visight.com" target="_blank" rel="noopener">Visight</a>, a business analytics platform')
+_CA["sub"] = ("For my client Visight, a business analytics platform, I build the agent behind its conversational analytics: multi-turn, "
+              "multilingual, and grounded in each customer's own semantic model.")
