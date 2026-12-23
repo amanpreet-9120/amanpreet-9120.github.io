@@ -205,7 +205,7 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
     <div class="svc"><h3>Enterprise MCP servers and integrations</h3><p>Connect AI to CRMs, data warehouses, email and internal tools, with read and write access kept apart.</p><p class="how">Read and write tools labelled, with a preview before any change. Outlook, HubSpot, the Meta Marketing API, Google Drive, Gmail and supplier APIs, with token-based access.</p><p class="shown">Shown in: <a href="work/sales-assistant.html">Sales assistant</a>, <a href="work/mcp-bigquery.html">BigQuery analytics</a>, <a href="work/vendor-negotiations.html">Vendor negotiations</a></p></div>
     <div class="svc"><h3>RAG and document intelligence</h3><p>Search, extraction and review over contracts, claims, invoices and product catalogues, with every value traced to its source.</p><p class="how">Embeddings and filtered vector search, with extraction scored against answer keys and invented values counted separately.</p><p class="shown">Shown in: <a href="work/product-discovery.html">Product discovery</a>, <a href="work/claims-extraction.html">Claims extraction</a>, <a href="work/document-extraction-accuracy.html">Extraction accuracy testing</a></p></div>
     <div class="svc"><h3>AI-powered workflow automation</h3><p>End-to-end workflows across email, documents and business systems, from intake to approval.</p><p class="how">Approval queues, preview-then-confirm and per-user data access, so people decide what matters.</p><p class="shown">Shown in: <a href="work/vendor-negotiations.html">Vendor negotiations</a>, <a href="work/front-desk-agents.html">Front desk agents</a>, <a href="work/support-agent-guardrails.html">Agent guardrails</a></p></div>
-    <div class="svc"><h3>AI architecture and technical advisory</h3><p>Architecture reviews, model and tool choices, guardrails and a delivery plan your team can run with.</p><p class="how">Evaluation and release gates, guardrails enforced in code, and Claude Code setups for engineering teams.</p><p class="shown">Shown in: <a href="#methods">Reusable AI patterns</a>, <a href="work/claude-code-team-workflow.html">Team setup for AI coding assistants</a></p></div>
+    <div class="svc"><h3>AI architecture and technical advisory</h3><p>Architecture reviews, model and tool choices, guardrails and a delivery plan your team can run with.</p><p class="how">Evaluation and release gates, guardrails enforced in code, and a delivery plan with the controls each step needs.</p><p class="shown">Shown in: <a href="work/conversational-analytics.html">Conversational analytics</a>, <a href="#methods">Reusable AI patterns</a></p></div>
     <div class="svc"><h3>Data pipelines and machine learning</h3><p>Daily pipelines from ad platforms, CRMs and other APIs into one database, plus risk and response models.</p><p class="how">Meta Marketing API ingestion with late-attribution refresh, UTM joins to orders, statistics in code, and GBM and XGBoost models.</p><p class="shown">Shown in: <a href="work/ad-creative-analytics.html">Creative analytics</a>, <a href="#results">Machine learning results</a></p></div>
   </div>
   <h3 class="engh">Ways to start</h3>
@@ -295,6 +295,12 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
       <p class="res">Several days to 10-25 finished assets in under an hour</p>
       <p class="conn"><b>Connects to:</b> CrewAI agents, Gemini for text and images, ChromaDB for past winning assets, FastAPI, OpenCV and Pillow for sizing checks</p>
       <a class="more" href="work/creative-engine.html">Read the full case study</a></div></article>
+    <article class="card"><a href="work/school-analytics-hub.html" tabindex="-1" aria-hidden="true"><img src="../images/power-bi-attendance.jpg" alt="An attendance report for one school, shown against the network average" loading="lazy"></a>
+      <div class="in"><p class="st"><span class="status s-prod">In production</span></p><p class="tag">Education · Analytics</p><h3><a href="work/school-analytics-hub.html">School analytics hub</a></h3>
+      <p>A network of schools reporting from one shared model, where each school sees only its own de-identified students and the network sees the whole picture.</p>
+      <p class="res">5+ schools on one model, 6 report areas, security applied per organisation</p>
+      <p class="conn"><b>Connects to:</b> Power BI Service, SQL sources from each school, Power Query, DAX, row-level security per organisation</p>
+      <a class="more" href="work/school-analytics-hub.html">Read the full case study</a></div></article>
   </div>
 </div></section>
 
@@ -303,11 +309,6 @@ footer{padding:40px 0 48px;color:var(--muted);font-size:14px}
   <h2>How I make AI agents safe and reliable</h2>
   <p class="intro">Practical engineering patterns I use to make AI systems secure, predictable and reliable in production. Each pattern is backed by working, open-source code you can inspect and run.</p>
   <div class="methods">
-    <article><p class="mtag">AI coding assistants</p><h3><a href="work/claude-code-team-workflow.html">Team setup for AI coding assistants</a></h3>
-      <p>Shared rules and tools in the repository, instructions that load only where they apply, read-only code reviews, and hooks that block access to secrets.</p>
-      <p class="res">Secrets blocked through code-enforced access controls</p>
-      <p class="conn"><b>Applies to:</b> Product teams, Regulated and security-minded teams, Teams with CI</p>
-      <a class="more" href="work/claude-code-team-workflow.html">See how it works</a></article>
     <article><p class="mtag">Customer-facing agents</p><h3><a href="work/support-agent-guardrails.html">Guardrails for agents that act for customers</a></h3>
       <p>An agent that can take real actions, with verification, lockouts, spending limits and the removal of internal data all enforced in code.</p>
       <p class="res">Business rules enforced independently of model instructions</p>
